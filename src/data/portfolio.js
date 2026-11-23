@@ -13,7 +13,7 @@ export const PROFILE = {
   school: 'Nanyang Technological University, Singapore',
   location: 'Singapore',
   email: 'chloeechuajy@gmail.com',
-  github: 'https://github.com/your-username', // TODO: replace with your GitHub URL
+  github: 'https://github.com/chloechuajy',
   linkedin: 'https://linkedin.com/in/your-username', // TODO: replace with your LinkedIn URL
   instagram: 'https://instagram.com/clamstank', // optional: your crochet account!
   bio: [
