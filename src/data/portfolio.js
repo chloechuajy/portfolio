@@ -1,8 +1,51 @@
 // =============================================================================
 // CHLOE'S NOTEBOOK PORTFOLIO DATA
-// Edit this file to add new projects to your archive, update fav songs,
-// tweak your WIP list, or add your GitHub & LinkedIn links!
+// Edit this file to change fonts, add new projects to your archive,
+// update fav songs, tweak your WIP list, or edit your washi footer!
 // =============================================================================
+
+// Change `preset` to try any curated font pairing instantly:
+//   'cozy-scrapbook'    -> Gaegu + Nunito + DM Mono (your current Figma look)
+//   'editorial-journal' -> Instrument Serif + DM Sans + Gaegu notes + DM Mono (cindyly.design-inspired)
+//   'soft-moleskine'    -> Fraunces + Plus Jakarta Sans + Caveat notes + JetBrains Mono
+//   'studio-zine'       -> Cormorant Garamond + DM Sans + Gaegu notes + DM Mono
+//   'custom'            -> Uses the `custom` font strings below!
+export const FONT_PRESETS = {
+  'cozy-scrapbook': {
+    display: "'Gaegu', cursive",
+    body: "'Nunito', -apple-system, BlinkMacSystemFont, sans-serif",
+    hand: "'Gaegu', cursive",
+    mono: "'DM Mono', ui-monospace, monospace",
+  },
+  'editorial-journal': {
+    display: "'Instrument Serif', Georgia, serif",
+    body: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    hand: "'Gaegu', cursive",
+    mono: "'DM Mono', ui-monospace, monospace",
+  },
+  'soft-moleskine': {
+    display: "'Fraunces', Georgia, serif",
+    body: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    hand: "'Caveat', cursive",
+    mono: "'JetBrains Mono', ui-monospace, monospace",
+  },
+  'studio-zine': {
+    display: "'Cormorant Garamond', Georgia, serif",
+    body: "'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    hand: "'Gaegu', cursive",
+    mono: "'DM Mono', ui-monospace, monospace",
+  },
+};
+
+export const TYPOGRAPHY = {
+  preset: 'editorial-journal', // <-- swap preset name here!
+  custom: {
+    display: "'Newsreader', Georgia, serif",
+    body: "'Nunito', sans-serif",
+    hand: "'Gaegu', cursive",
+    mono: "'DM Mono', monospace",
+  },
+};
 
 export const PROFILE = {
   name: 'Chloe Chua',
@@ -17,8 +60,8 @@ export const PROFILE = {
   linkedin: 'https://linkedin.com/in/your-username', // TODO: replace with your LinkedIn URL
   instagram: 'https://instagram.com/clamstank', // optional: your crochet account!
   bio: [
-    "Hi, I'm Chloe — an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering, thoughtful UI/UX design, and handmade crafts.",
-    "This notebook is my living archive: part engineering log, part design sketchbook, and part craft journal. Flip through the tabs to explore everything I've built, designed, and stitched together.",
+    "I'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).",
+    "This notebook is an archive of my journey at NTU and beyond! I chose a notebook layout because I love journaling myself — and it felt only right since this is kind of my technical journal? Hope you have fun exploring!",
   ],
   quickFacts: [
     { label: 'Studying', value: 'B.Eng Information Engineering & Media @ NTU' },
@@ -280,6 +323,14 @@ export const WIP_PROJECTS = [
 
 export const FAV_SONGS = [
   {
+    id: 'song-0',
+    title: 'Selfless',
+    artist: 'The Strokes',
+    mood: 'all-time favorite',
+    duration: '3:42',
+    note: 'The guitar riff & vocals hit every single time — forever on repeat.',
+  },
+  {
     id: 'song-1',
     title: 'Glue Song',
     artist: 'beabadoobee',
@@ -310,5 +361,103 @@ export const FAV_SONGS = [
     mood: 'coding sprint energy',
     duration: '2:34',
     note: 'Instant tempo boost when shipping features before a deadline.',
+  },
+];
+
+// =============================================================================
+// WASHI-TAPE FOOTER TEXT (edit this to write your own footer message!)
+// =============================================================================
+export const FOOTER_WASHI_TEXT = 'updated 12/26';
+
+// =============================================================================
+// ABOUT PAGE — WASHI-TAPED PHOTO & MINI .TXT NOTE CARDS
+// Drop your own image into public/assets/ and set photoUrl: '/assets/me.jpg'
+// =============================================================================
+export const ABOUT_PHOTO = {
+  photoUrl: '/assets/korea-exchange.jpg',
+  dateStamp: '',
+  caption: 'summer exchange in korea!',
+};
+
+export const NOTE_CARDS = [
+  {
+    filename: 'currently.txt',
+    lines: [
+      'final year IEM @ NTU (graduating 2027)',
+      'building my project archive & FYP',
+      'exploring AI/RAG + human-centered UX',
+    ],
+  },
+  {
+    filename: 'after-hours.txt',
+    lines: [
+      'crocheting plushies for @clamstank',
+      'curating cozy coding playlists',
+      'hunting for good matcha & stationery',
+    ],
+  },
+];
+
+// =============================================================================
+// JOURNAL TO-DO CARD (interactive checkboxes!)
+// =============================================================================
+export const INITIAL_TODOS = [
+  { id: 'todo-1', text: 'build my portfolio', done: true },
+  { id: 'todo-2', text: 'get an internship', done: false },
+  { id: 'todo-3', text: 'resist the urge to buy yarn', done: false },
+  { id: 'todo-4', text: 'continue creating', done: false },
+];
+
+// =============================================================================
+// WORK LOG (SCALABLE FOR FUTURE INTERNSHIPS & ROLES!)
+// Add a new object to this array whenever you start a new internship or role.
+// =============================================================================
+export const WORK_ENTRIES = [
+  {
+    id: 'vector-infotech',
+    index: '#01',
+    company: 'Vector InfoTech',
+    logo: '/assets/vector-logo.png',
+    role: 'Sales & AI Solutions Intern',
+    period: 'Jan 2026 – Jun 2026',
+    status: 'Completed',
+    category: 'Internship',
+    comingSoon: false,
+    summary:
+      'Six-month Professional Internship bridging commercial pre-sales and hands-on AI solutions — working directly with clients while building internal prototypes.',
+    highlights: [
+      'Supported end-to-end ==pre-sales & client pitches== — joining client meetings, uncovering pain points, and preparing ==quotations, proposals & tender submissions==.',
+      'Translated AI, cybersecurity, and digital twin solutions into clear business value, and supported ==Singapore grant proposals== (==EDG, ECI, IMDA, PSG==).',
+      'Built an ==AI workflow automation POC== from scratch using ==n8n + Ollama== to classify Gmail threads, extract action items, and auto-generate team to-do lists.',
+      'Tested an ==OpenSearch RAG== chatbot pipeline (Docker & Postman) and migrated the company’s financial vault from ==AWS to on-premise FastAPI==.',
+    ],
+    tags: [
+      'Pre-Sales',
+      'OpenSearch RAG',
+      'Grants & Tenders',
+      'n8n',
+      'Ollama',
+      'Client Pitches',
+      'FastAPI',
+      'Docker',
+    ],
+    takeaway:
+      'getting to meet so many people and getting experience from both the technical and commercial side',
+  },
+  {
+    id: 'next-chapter-1',
+    index: '#02',
+    company: 'Coming Soon',
+    logo: null,
+    role: 'Next Internship / Grad Role',
+    period: '2027',
+    status: 'Coming Soon',
+    category: 'Open',
+    comingSoon: true,
+    summary:
+      'Saving this page for my next chapter — currently exploring software engineering, AI solutions, and UI/UX roles where code meets people and thoughtful design.',
+    highlights: [],
+    tags: ['Software Engineering', 'AI / Solutions', 'UI/UX'],
+    takeaway: 'always happy to chat if you think we’d build great things together!',
   },
 ];

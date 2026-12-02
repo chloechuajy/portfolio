@@ -1,50 +1,233 @@
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import React, { useEffect, useRef, useState } from 'react';
+import { Maximize2, Minimize2, RotateCcw, Square, X } from 'lucide-react';
 
 const SUGGESTED_CHIPS = [
   'tell me about chloe’s FYP',
   'tell me about chloe’s experience at her last internship',
-  'tell me about the crochet app',
+  'tell me about the clamstank crochet rebrand',
 ];
 
-function getChloaiAnswer(rawQuestion) {
-  const q = rawQuestion.toLowerCase();
+function renderFormattedText(text) {
+  if (!text) return null;
+  const lines = text.split('\n');
 
-  if (q.includes('fyp') || q.includes('final year')) {
-    return "Chloe is currently a final-year Information Engineering & Media student at NTU (graduating June 2027), exploring projects at the intersection of AI, software engineering, and human-centered UI/UX. Check out her Project Archive inside the notebook for her latest builds like DeciWise (a full-stack AI simulation platform)!";
-  }
-  if (q.includes('intern') || q.includes('vector') || q.includes('work') || q.includes('experience')) {
-    return "At Vector Infotech Pte. Ltd (Jan – Jun 2026), Chloe was a Sales & AI Solutions Intern. She contributed to an internal Python-based RAG chatbot prototype, worked on API integration, Postman testing, and Docker containerisation, and partnered with clients on technical proposals and AI solution decks.";
-  }
-  if (q.includes('crochet') || q.includes('yarn') || q.includes('clamstank') || q.includes('craft')) {
-    return "Outside of code, Chloe runs @clamstank — her crochet account and ongoing digital case study! She's exploring how tactile craft storytelling, handmade drops, and stitch tracking can live inside a warm, playful web & app experience.";
-  }
-  if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('code')) {
-    return "Chloe works across Python, Java, JavaScript, SQL, React, MongoDB, REST APIs, Docker, RAG/ML, and Figma — plus she holds both the Google Data Analytics and Google UX Design Professional Certificates.";
-  }
-  if (q.includes('contact') || q.includes('email') || q.includes('reach') || q.includes('hire')) {
-    return `You can reach Chloe anytime at ${PROFILE.email}, or flip to the Contact tab inside her notebook for her GitHub, LinkedIn, and @clamstank crochet links!`;
-  }
-  if (q.includes('song') || q.includes('music') || q.includes('play')) {
-    return "Click 'play' in the top nav (or flip to the Extras tab) to see what's currently on Chloe's desk and her favorite songs on repeat!";
-  }
+  const formatInline = (line, keyPrefix) => {
+    const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+    return parts.map((part, idx) => {
+      if (part.startsWith('**') && part.endsWith('**')) {
+        return <strong key={`${keyPrefix}-b-${idx}`}>{part.slice(2, -2)}</strong>;
+      }
+      if (part.startsWith('`') && part.endsWith('`')) {
+        return (
+          <code key={`${keyPrefix}-c-${idx}`} className="chloai-inline-code">
+            {part.slice(1, -1)}
+          </code>
+        );
+      }
+      return <React.Fragment key={`${keyPrefix}-t-${idx}`}>{part}</React.Fragment>;
+    });
+  };
 
-  return "Hi! I'm chloai — Chloe's little notebook assistant. Chloe is a final-year Information Engineering & Media student at NTU who builds at the intersection of code, UI/UX design, and crochet (@clamstank). Ask me about her internship, projects, skills, or crochet work!";
+  return lines.map((line, i) => {
+    const trimmed = line.trim();
+    if (!trimmed) return <div key={`br-${i}`} className="chloai-para-gap" />;
+    if (trimmed.startsWith('- ') || trimmed.startsWith('• ')) {
+      return (
+        <div key={`li-${i}`} className="chloai-bullet-line">
+          <span className="chloai-bullet-dot" aria-hidden="true">•</span>
+          <span>{formatInline(trimmed.slice(2), `li-${i}`)}</span>
+        </div>
+      );
+    }
+    return (
+      <p key={`p-${i}`} className="chloai-msg-para">
+        {formatInline(line, `p-${i}`)}
+      </p>
+    );
+  });
 }
 
 export default function ChloaiBar({ showChips = false }) {
   const [question, setQuestion] = useState('');
-  const [chloaiReply, setChloaiReply] = useState(null);
+  const [messages, setMessages] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isStreaming, setIsStreaming] = useState(false);
 
-  const submitQuestion = (qText) => {
+  const abortRef = useRef(null);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    if (scrollRef.current && isOpen) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, isOpen, isExpanded]);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+    };
+  }, []);
+
+  const stopStreaming = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setIsStreaming(false);
+  };
+
+  const clearChat = () => {
+    stopStreaming();
+    setMessages([]);
+    setIsOpen(false);
+  };
+
+  const submitQuestion = async (qText) => {
     const trimmed = qText.trim();
-    if (!trimmed) return;
-    setQuestion(trimmed);
-    setChloaiReply({
-      question: trimmed,
-      answer: getChloaiAnswer(trimmed),
-    });
+    if (!trimmed || isStreaming) return;
+
+    const userMsg = {
+      id: `u-${Date.now()}`,
+      role: 'user',
+      content: trimmed,
+    };
+    const assistantId = `a-${Date.now() + 1}`;
+    const assistantPlaceholder = {
+      id: assistantId,
+      role: 'assistant',
+      content: '',
+      sources: [],
+      streaming: true,
+    };
+
+    const nextHistory = [...messages, userMsg];
+    setMessages([...nextHistory, assistantPlaceholder]);
+    setQuestion('');
+    setIsOpen(true);
+    setIsStreaming(true);
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          messages: nextHistory.map((m) => ({
+            role: m.role,
+            content: m.content,
+          })),
+        }),
+      });
+
+      if (!response.ok || !response.body) {
+        throw new Error(`Could not reach chloai (${response.status})`);
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let currentEvent = 'message';
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split(/\r?\n/);
+        buffer = lines.pop() || '';
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            currentEvent = 'message';
+            continue;
+          }
+          if (line.startsWith('event:')) {
+            currentEvent = line.slice(6).trim();
+            continue;
+          }
+          if (!line.startsWith('data:')) continue;
+
+          let payload;
+          try {
+            payload = JSON.parse(line.slice(5).trim());
+          } catch {
+            continue;
+          }
+
+          if (currentEvent === 'sources') {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId
+                  ? { ...m, sources: payload.sources || [], mode: payload.mode }
+                  : m
+              )
+            );
+          } else if (currentEvent === 'delta' && payload.text) {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId
+                  ? { ...m, content: m.content + payload.text }
+                  : m
+              )
+            );
+          } else if (currentEvent === 'error') {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId
+                  ? {
+                      ...m,
+                      content:
+                        payload.message ||
+                        'Oops — chloai ran into a hiccup. Please try again!',
+                      isError: true,
+                      streaming: false,
+                    }
+                  : m
+              )
+            );
+          } else if (currentEvent === 'done') {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantId ? { ...m, streaming: false } : m
+              )
+            );
+          }
+        }
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId ? { ...m, streaming: false } : m
+          )
+        );
+      } else {
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === assistantId
+              ? {
+                  ...m,
+                  content:
+                    "Hmm, I couldn't connect to chloai's backend right now. Try again in a moment!",
+                  isError: true,
+                  streaming: false,
+                }
+              : m
+          )
+        );
+      }
+    } finally {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === assistantId ? { ...m, streaming: false } : m
+        )
+      );
+      setIsStreaming(false);
+      abortRef.current = null;
+    }
   };
 
   const handleAskSubmit = (e) => {
@@ -54,29 +237,113 @@ export default function ChloaiBar({ showChips = false }) {
 
   return (
     <section className="figma-chloai" aria-label="Ask chloai">
-      {chloaiReply && (
-        <div className="chloai-reply-card" role="status">
+      {isOpen && messages.length > 0 && (
+        <div
+          className={`chloai-reply-card chloai-chat-drawer${isExpanded ? ' is-expanded' : ''}`}
+          role="region"
+          aria-label="chloai conversation"
+        >
           <div className="chloai-reply-head">
             <span className="chloai-reply-q">
               <span className="figma-mini-star" aria-hidden="true">
                 <img src="/figma/star.png" alt="" draggable={false} />
               </span>
-              {chloaiReply.question}
+              <span>chloai</span>
+              <span className="chloai-status-pill">
+                {isStreaming ? 'thinking…' : 'notebook RAG'}
+              </span>
             </span>
-            <button
-              type="button"
-              className="chloai-reply-close"
-              onClick={() => setChloaiReply(null)}
-              aria-label="Close answer"
-            >
-              <X size={14} />
-            </button>
+
+            <div className="chloai-head-actions">
+              <button
+                type="button"
+                className="chloai-reply-close"
+                onClick={() => setIsExpanded((v) => !v)}
+                aria-label={isExpanded ? 'Collapse chat' : 'Expand chat'}
+                title={isExpanded ? 'Collapse' : 'Expand'}
+              >
+                {isExpanded ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+              </button>
+              <button
+                type="button"
+                className="chloai-reply-close"
+                onClick={clearChat}
+                aria-label="Clear conversation"
+                title="Clear chat"
+              >
+                <RotateCcw size={13} />
+              </button>
+              <button
+                type="button"
+                className="chloai-reply-close"
+                onClick={() => setIsOpen(false)}
+                aria-label="Minimize chat"
+                title="Minimize"
+              >
+                <X size={14} />
+              </button>
+            </div>
           </div>
-          <p className="chloai-reply-a">{chloaiReply.answer}</p>
+
+          <div className="chloai-thread" ref={scrollRef} aria-live="polite">
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`chloai-turn chloai-turn-${msg.role}${msg.isError ? ' is-error' : ''}`}
+              >
+                {msg.role === 'user' ? (
+                  <div className="chloai-bubble-user">{msg.content}</div>
+                ) : (
+                  <div className="chloai-bubble-assistant">
+                    <div className="chloai-reply-a">
+                      {msg.content ? (
+                        renderFormattedText(msg.content)
+                      ) : (
+                        <span className="chloai-thinking-dots" aria-label="Thinking">
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                      )}
+                      {msg.streaming && msg.content && (
+                        <span className="chloai-cursor" aria-hidden="true" />
+                      )}
+                    </div>
+
+                    {msg.sources?.length > 0 && (
+                      <div className="chloai-sources" aria-label="Sources used">
+                        <span className="chloai-sources-label">sources</span>
+                        {msg.sources.map((s) => (
+                          <span key={s.source} className="chloai-source-badge">
+                            {s.source}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       )}
 
-      {showChips && (
+      {!isOpen && messages.length > 0 && (
+        <div className="chloai-resume-row">
+          <button
+            type="button"
+            className="chloai-resume-pill"
+            onClick={() => setIsOpen(true)}
+          >
+            <span className="figma-mini-star" aria-hidden="true">
+              <img src="/figma/star.png" alt="" draggable={false} />
+            </span>
+            Resume chat ({Math.ceil(messages.length / 2)})
+          </button>
+        </div>
+      )}
+
+      {showChips && !isOpen && (
         <div className="figma-chips">
           {SUGGESTED_CHIPS.map((chip) => (
             <button
@@ -84,6 +351,7 @@ export default function ChloaiBar({ showChips = false }) {
               type="button"
               className="figma-chip"
               onClick={() => submitQuestion(chip)}
+              disabled={isStreaming}
             >
               {chip}
             </button>
@@ -98,14 +366,31 @@ export default function ChloaiBar({ showChips = false }) {
         <input
           type="text"
           className="figma-ask-input"
-          placeholder="Ask chloai (chloe AI) anything"
+          placeholder={
+            messages.length > 0
+              ? 'Ask a follow-up question…'
+              : 'Ask chloai (chloe AI) anything'
+          }
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           aria-label="Ask chloai (chloe AI) anything"
+          disabled={isStreaming}
         />
-        <button type="submit" className="figma-ask-btn">
-          Ask
-        </button>
+        {isStreaming ? (
+          <button
+            type="button"
+            className="figma-ask-btn chloai-stop-btn"
+            onClick={stopStreaming}
+            aria-label="Stop response"
+          >
+            <Square size={12} fill="currentColor" />
+            Stop
+          </button>
+        ) : (
+          <button type="submit" className="figma-ask-btn" disabled={!question.trim()}>
+            Ask
+          </button>
+        )}
       </form>
     </section>
   );

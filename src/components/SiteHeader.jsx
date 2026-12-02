@@ -1,62 +1,45 @@
 import React from 'react';
+import { PROFILE } from '../data/portfolio';
 
-export default function SiteHeader({ onLogoClick, onNavClick, activeTabId = null }) {
+export default function SiteHeader({ onLogoClick, onResumeClick, activeTabId = null }) {
   return (
     <header className="figma-header">
       <button
         type="button"
-        className="figma-logo-btn"
+        className="custom-logo-btn"
         onClick={onLogoClick}
-        aria-label="Chloe — home"
+        aria-label="Chloe Chua — home"
+        title="inspired by my mom's bedframe ✿"
       >
-        <span className="figma-logo-star">
-          <img src="/figma/star.png" alt="" draggable={false} />
-        </span>
-        <span className="figma-logo-word">
-          <img src="/figma/logo-chloe.png" alt="chloe" draggable={false} />
-        </span>
+        <img
+          src="/assets/chloe-logo.png"
+          alt="chloe chua"
+          className="custom-logo-img"
+          draggable={false}
+        />
       </button>
 
-      <nav className="figma-nav" aria-label="Primary navigation">
+      <nav className="editorial-nav" aria-label="Primary links">
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noreferrer"
+          className="editorial-nav-link"
+        >
+          LINKEDIN
+        </a>
+        <a
+          href={`mailto:${PROFILE.email}`}
+          className="editorial-nav-link"
+        >
+          EMAIL
+        </a>
         <button
           type="button"
-          className={`figma-nav-btn ${activeTabId === 'archive' ? 'is-current' : ''}`}
-          onClick={() => onNavClick('archive')}
-          aria-label="work"
+          className={`editorial-nav-link ${activeTabId === 'work' ? 'is-current' : ''}`}
+          onClick={onResumeClick}
         >
-          <span className="figma-nav-crop nav-crop-work">
-            <img src="/figma/nav-work.png" alt="work" draggable={false} />
-          </span>
-        </button>
-        <button
-          type="button"
-          className={`figma-nav-btn ${activeTabId === 'extras' ? 'is-current' : ''}`}
-          onClick={() => onNavClick('extras')}
-          aria-label="play"
-        >
-          <span className="figma-nav-crop nav-crop-play">
-            <img src="/figma/nav-play.png" alt="play" draggable={false} />
-          </span>
-        </button>
-        <button
-          type="button"
-          className={`figma-nav-btn ${activeTabId === 'about' ? 'is-current' : ''}`}
-          onClick={() => onNavClick('about')}
-          aria-label="about"
-        >
-          <span className="figma-nav-crop nav-crop-about">
-            <img src="/figma/nav-about.png" alt="about" draggable={false} />
-          </span>
-        </button>
-        <button
-          type="button"
-          className={`figma-nav-btn ${activeTabId === 'contact' ? 'is-current' : ''}`}
-          onClick={() => onNavClick('contact')}
-          aria-label="contact"
-        >
-          <span className="figma-nav-crop nav-crop-contact">
-            <img src="/figma/nav-contact.png" alt="contact" draggable={false} />
-          </span>
+          RESUME
         </button>
       </nav>
     </header>

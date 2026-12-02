@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-12-02T17:47:22.496Z",
+  "embeddingModel": null,
+  "chunkCount": 16,
+  "chunks": [
+    {
+      "id": "portfolio-profile",
+      "source": "About Chloe",
+      "category": "Profile",
+      "title": "Chloe Chua — Bio & Contact",
+      "text": "Name: Chloe Chua (handle: chloeechuajy)\nTagline: Somewhere between design, code, and crafts.\nRole: Information Engineering & Media Student at Nanyang Technological University, Singapore (Singapore)\nContact: Email chloeechuajy@gmail.com, GitHub https://github.com/chloechuajy, Instagram https://instagram.com/clamstank\n\nI'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).\nThis notebook is an archive of my journey at NTU and beyond! I chose a notebook layout because I love journaling myself — and it felt only right since this is kind of my technical journal? Hope you have fun exploring!\n\nQuick Facts:\n- Studying: B.Eng Information Engineering & Media @ NTU\n- Graduating: June 2027\n- Currently: Building my project archive & crocheting @clamstank\n- Interests: AI/RAG systems, UI/UX, crochet, good playlists"
+    },
+    {
+      "id": "portfolio-education",
+      "source": "Education & Certs",
+      "category": "Education",
+      "title": "Education & Certifications",
+      "text": "Bachelor of Engineering in Information Engineering and Media at Nanyang Technological University, Singapore (Aug 2023 – Jun 2027). Relevant areas: Software Development · Data Analytics · Machine Learning · UI/UX Design\n\nCertifications: Google Data Analytics Professional Certificate, Google UX Design Professional Certificate."
+    },
+    {
+      "id": "portfolio-exp-0",
+      "source": "Experience · Vector Infotech Pte. Ltd",
+      "category": "Experience",
+      "title": "Sales and AI Solutions Intern at Vector Infotech Pte. Ltd",
+      "text": "Role: Sales and AI Solutions Intern at Vector Infotech Pte. Ltd (Jan 2026 – Jun 2026)\nKey contributions & responsibilities:\n- Supported end-to-end pre-sales activities including client meetings, requirements gathering, technical proposals, quotations, presentations, and tender submissions.\n- Engaged with clients to uncover business pain points and communicate tailored AI and digital technology solutions.\n- Contributed to an internal RAG chatbot prototype for organisational knowledge retrieval.\n- Worked with Python-based AI source code, supporting API integration, endpoint testing (Postman), and Docker containerisation.\n- Refreshed technical and marketing collateral to translate AI capabilities for business stakeholders."
+    },
+    {
+      "id": "portfolio-exp-1",
+      "source": "Experience · Mexican Food Corp. Pte Ltd",
+      "category": "Experience",
+      "title": "Service Crew at Mexican Food Corp. Pte Ltd",
+      "text": "Role: Service Crew at Mexican Food Corp. Pte Ltd (Jun 2024 – Sep 2024)\nKey contributions & responsibilities:\n- Trained 2 new staff members and supported smooth operations during high-volume service hours.\n- Managed cashiering and floor operations simultaneously while resolving customer issues with care."
+    },
+    {
+      "id": "portfolio-project-deciwise",
+      "source": "Project · DeciWise",
+      "category": "Project",
+      "title": "DeciWise — Full-Stack AI Simulation Platform",
+      "text": "Project: DeciWise (Full-Stack AI Simulation Platform)\nCategory: Engineering | Period: Aug 2025 – Nov 2025 | Role: Backend Engineer | Status: Shipped\nSummary: An AI-powered simulation platform designed to help users explore scenarios and sharpen their decision-making through branching analytical profiles.\nHighlights:\n- Designed a flexible MongoDB schema to store complex nested decision nodes and user analytical profiles.\n- Built backend APIs powering the Admin Dashboard, Report Interface, and User Authentication.\n- Implemented robust API validation and error handling for reliable frontend–backend sync during asynchronous AI generation.\n- Validated end-to-end integration and endpoint reliability with Postman test suites.\nTech & Tags: Node.js, MongoDB, REST APIs, AI Integration, Postman\nPersonal note: Learned a ton about handling async AI responses gracefully without breaking nested state."
+    },
+    {
+      "id": "portfolio-project-clamstank",
+      "source": "Project · ClamsTank",
+      "category": "Project",
+      "title": "ClamsTank — Crochet Brand, Craft Log & UX Case Study",
+      "text": "Project: ClamsTank (Crochet Brand, Craft Log & UX Case Study)\nCategory: Crafts | Period: 2026 – Present | Role: Maker & Designer | Status: In Progress\nSummary: My personal crochet account turned digital case study — documenting handmade pieces, visual branding, pattern experiments, and storytelling.\nHighlights:\n- Exploring how tactile craft storytelling translates into a warm, editorial web experience.\n- Developing cohesive visual identity, photography direction, and color palettes for handmade drops.\n- Documenting stitch experiments, yarn pairings, and behind-the-scenes making processes.\nTech & Tags: Crochet, Brand Identity, Case Study, UI/UX, Figma\nPersonal note: My favorite overlap between physical making and digital design."
+    },
+    {
+      "id": "portfolio-project-rag-assistant",
+      "source": "Project · Internal RAG Knowledge Chatbot",
+      "category": "Project",
+      "title": "Internal RAG Knowledge Chatbot — Enterprise Retrieval-Augmented Generation Prototype",
+      "text": "Project: Internal RAG Knowledge Chatbot (Enterprise Retrieval-Augmented Generation Prototype)\nCategory: Engineering | Period: Jan 2026 – Jun 2026 | Role: Sales & AI Solutions Intern @ Vector Infotech | Status: Shipped\nSummary: Contributed to an internal RAG chatbot prototype enabling fast organisational knowledge retrieval across technical and business documents.\nHighlights:\n- Worked directly with Python-based AI source code to support retrieval-augmented generation workflows.\n- Supported API integration, endpoint testing via Postman, and containerisation with Docker.\n- Translated complex AI architecture into clear client-facing technical proposals and solution decks.\nTech & Tags: Python, RAG, Docker, Postman, APIs\nPersonal note: Bridged client conversations with real hands-on Python & Docker implementation."
+    },
+    {
+      "id": "portfolio-project-greenology-apex",
+      "source": "Project · Greenology × Apex Harmony",
+      "category": "Project",
+      "title": "Greenology × Apex Harmony — Therapeutic Plant Environment Design",
+      "text": "Project: Greenology × Apex Harmony (Therapeutic Plant Environment Design)\nCategory: Design | Period: Feb 2021 – Jun 2021 | Role: Design Researcher | Status: Archived\nSummary: A collaborative human-centered design project creating a sensory plant environment to support cognitive stimulation and well-being for dementia residents.\nHighlights:\n- Collaborated in a 21-person team to design an accessible, calming biophilic space.\n- Researched 4 plant varieties for sensory and cognitive benefits, validated with Greenology experts.\n- Synthesized market research and expert feedback into actionable spatial design recommendations.\nTech & Tags: Design Research, Human-Centered Design, Biophilic Space\nPersonal note: Early project that sparked my love for empathetic, research-backed design."
+    },
+    {
+      "id": "portfolio-skills",
+      "source": "Skills & Stack",
+      "category": "Skills",
+      "title": "Technical & Design Skills",
+      "text": "Chloe's skills and tools:\n- Programming: Python, Java, JavaScript, SQL, HTML/CSS\n- Development: React, MongoDB, REST APIs, Docker, Git / GitHub\n- AI & Data: RAG, Machine Learning, Data Analysis, Jupyter Notebook\n- Product & Design: Figma, UI/UX Design, Adobe Illustrator, Canva\n- Tools: Postman, Android Studio, Unity"
+    },
+    {
+      "id": "portfolio-community",
+      "source": "Community",
+      "category": "Community",
+      "title": "Community & Service Learning",
+      "text": "Overseas Service Learning Project — Cambodia (Mar 2022 – May 2022): Engaged with 20 underprivileged Cambodian children, developing cross-cultural communication skills and curating practical supply kits tailored to local needs.\n\nGreenology × Apex Harmony Project (Feb 2021 – Jun 2021): Collaborated with a class of 21 to design a dementia-friendly plant environment; researched 4 plant types for cognitive stimulation with guidance from Greenology experts."
+    },
+    {
+      "id": "portfolio-currently",
+      "source": "Currently & WIP",
+      "category": "Extras",
+      "title": "What Chloe's Currently Working On",
+      "text": "currently.txt:\n- final year IEM @ NTU (graduating 2027)\n- building my project archive & FYP\n- exploring AI/RAG + human-centered UX\n\nafter-hours.txt:\n- crocheting plushies for @clamstank\n- curating cozy coding playlists\n- hunting for good matcha & stationery\n\nWork-in-progress tracker:\n- ClamsTank crochet case study (Crafts & Design, in-progress, 65%): Photographing yarn textures & writing up the brand story.\n- This notebook project archive (Code & Design, in-progress, 85%): Filling in past school & personal projects one page at a time.\n- Next crochet pattern experiment (Crafts, exploring, 25%): Testing pastel pink + sage green colorwork swatches.\n- Refresh resume & GitHub READMEs (Career, exploring, 40%): Cleaning up repos and adding screenshots from DeciWise.\n\nPhoto memory: summer exchange in korea!"
+    },
+    {
+      "id": "portfolio-songs",
+      "source": "Fav Songs",
+      "category": "Extras",
+      "title": "Chloe's Favorite Songs on Repeat",
+      "text": "Chloe's favorite songs on repeat:\n- \"Selfless\" by The Strokes (all-time favorite): The guitar riff & vocals hit every single time — forever on repeat.\n- \"Glue Song\" by beabadoobee (cozy crochet afternoon): Soft, sweet, and instant calm while sketching or stitching.\n- \"From The Start\" by Laufey (late-night Figma sessions): Bossa nova warmth that makes debugging feel way less stressful.\n- \"Japanese Denim\" by Daniel Caesar (rainy Singapore bus rides): Timeless comfort track — always on repeat.\n- \"Super Shy\" by NewJeans (coding sprint energy): Instant tempo boost when shipping features before a deadline."
+    },
+    {
+      "id": "clamstank-0",
+      "source": "ClamsTank Case Study",
+      "category": "Case Study",
+      "title": "ClamsTank Crochet Rebrand (Part 1)",
+      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\nrebranding \n my crochet account\n\nBy Chloe | Nov 2026 | Procreate, Figma\n\nthe problem\n\nclamstank started as a place to post my crochet work, just for fun. Through it I made new friends who loved the same things I did, and I posted consistently. That lasted until the end of 2025, when I started an internship and then went on a summer exchange, and I stopped posting completely. Posting had already started to feel like a chore before then, but I kept going anyway. After all of that, I just couldn’t bring myself to come back.\n\nIt didn’t feel like me anymore.\n\nthe direction\n\nvibe: cozy, playful, authentic\n\nhave a consistent mood throughout my posts, and have more authentic (less staged setup)"
+    },
+    {
+      "id": "clamstank-1",
+      "source": "ClamsTank Case Study",
+      "category": "Case Study",
+      "title": "ClamsTank Crochet Rebrand (Part 2)",
+      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n, authentic\n\nhave a consistent mood throughout my posts, and have more authentic (less staged setup)\n\nclamstank’s identity\n\nthe old combined logo was too busy at small sizes, so I split it into a wordmark, and a mascot\n\nclamstank’s identity\n\ndrew 15 thumbnails in black and white, keeping the moodboard in mind\n\nimproved the top 3:\n\nHas the most playful vibes, and it is big and clear which is good for small sizes\n\nhas crochet built into the letters\n\nCrochet hook in “l” in clam and “t” in stank. Added a yarn ball to cross the t to strengthen crochet motif\n\nthe mascot"
+    },
+    {
+      "id": "clamstank-2",
+      "source": "ClamsTank Case Study",
+      "category": "Case Study",
+      "title": "ClamsTank Crochet Rebrand (Part 3)",
+      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n” in clam and “t” in stank. Added a yarn ball to cross the t to strengthen crochet motif\n\nthe mascot\n\nI kept the clam from the old brand because it's what people already recognised. It's running, with a yarn ball in its mouth and a green yarn “C” looped over it.\n\nNow it has one job: being the profile pic everywhere, plus stickers, highlight covers and reel intros. It still reads at 40px when the wordmark doesn't.\n\nMascot in profile circles at 110px and 40px\n\nthe system\n\nconsistent mood, inconsistent setup\n\n#F7EED9\n\n#EEABA4\n\n#DE746B\n\n#C6E08F\n\n#4A8A46\n\nPhoto do/don't grid: warm daylight on fabric with a pop of colour, vs the old ombre flatlays"
+    },
+    {
+      "id": "clamstank-3",
+      "source": "ClamsTank Case Study",
+      "category": "Case Study",
+      "title": "ClamsTank Crochet Rebrand (Part 4)",
+      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n4A8A46\n\nPhoto do/don't grid: warm daylight on fabric with a pop of colour, vs the old ombre flatlays\n\ndaylight, fabric, a pop of colour. the setup can change, the mood can't\n\nin use\n\nNew Instagram profile on a phone\n\nNew TikTok profile on a phone\n\nIG is the diary, TikTok is reels and process, Telegram is where I sell\n\nclamstank feels like mine again: a place to share what I'm making, messy bits included."
+    }
+  ]
+}

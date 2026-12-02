@@ -1,59 +1,18 @@
 import React, { useRef, useState } from 'react';
 import SiteHeader from './SiteHeader';
 import ChloaiBar from './ChloaiBar';
+import WashiFooter from './WashiFooter';
 
-const INITIAL_FIGMA_STICKERS = [
-  {
-    id: 'yarn',
-    src: '/figma/sticker-yarn.png',
-    alt: 'Yarn basket sticker',
-    x: 15,
-    y: 28,
-    width: 115,
-    height: 115,
-    rotate: -15,
-    z: 2,
-  },
-  {
-    id: 'gingham-star',
-    src: '/figma/sticker-gingham-star.png',
-    alt: 'Yellow gingham star sticker',
-    x: 172,
-    y: 48,
-    width: 127,
-    height: 127,
-    rotate: -15,
-    z: 3,
-  },
-  {
-    id: 'laptop',
-    src: '/figma/sticker-laptop.png',
-    alt: 'Tiny laptop sticker',
-    x: 68,
-    y: 248,
-    width: 92,
-    height: 92,
-    rotate: 0,
-    z: 4,
-  },
-  {
-    id: 'plush',
-    src: '/figma/sticker-plush.png',
-    alt: 'Plush monkey sticker',
-    x: 117,
-    y: 317,
-    width: 203,
-    height: 141,
-    rotate: 0,
-    z: 5,
-  },
+const JOURNAL_TABS = [
+  { id: 'about', label: 'about', color: 'pink' },
+  { id: 'work', label: 'work', color: 'yellow' },
+  { id: 'play', label: 'play', color: 'green' },
+  { id: 'contact', label: 'contact', color: 'rose' },
 ];
 
 export default function FigmaLanding({ onOpenNotebook, isTransitioning }) {
   const notebookStageRef = useRef(null);
-  const [stickers, setStickers] = useState(INITIAL_FIGMA_STICKERS);
-  const [draggingId, setDraggingId] = useState(null);
-  const dragRef = useRef(null);
+  const [charmWiggle, setCharmWiggle] = useState(false);
 
   const triggerOpen = (targetTabId = 'about') => {
     if (isTransitioning) return;
@@ -61,53 +20,11 @@ export default function FigmaLanding({ onOpenNotebook, isTransitioning }) {
     onOpenNotebook(targetTabId, rect);
   };
 
-  const handleStickerPointerDown = (e, sticker) => {
+  const handleCharmClick = (e) => {
     e.stopPropagation();
-    const maxZ = Math.max(...stickers.map((s) => s.z), 2);
-    setStickers((prev) =>
-      prev.map((s) => (s.id === sticker.id ? { ...s, z: maxZ + 1 } : s))
-    );
-    setDraggingId(sticker.id);
-
-    dragRef.current = {
-      id: sticker.id,
-      startX: e.clientX,
-      startY: e.clientY,
-      origX: sticker.x,
-      origY: sticker.y,
-    };
-
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-
-  const handleStickerPointerMove = (e) => {
-    const drag = dragRef.current;
-    if (!drag) return;
-
-    const dx = e.clientX - drag.startX;
-    const dy = e.clientY - drag.startY;
-
-    setStickers((prev) =>
-      prev.map((s) =>
-        s.id === drag.id
-          ? {
-              ...s,
-              x: Math.max(-70, Math.min(300, drag.origX + dx)),
-              y: Math.max(-50, Math.min(410, drag.origY + dy)),
-            }
-          : s
-      )
-    );
-  };
-
-  const handleStickerPointerUp = (e) => {
-    e.stopPropagation();
-    if (!dragRef.current) return;
-    dragRef.current = null;
-    setDraggingId(null);
-    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
+    setCharmWiggle(false);
+    requestAnimationFrame(() => setCharmWiggle(true));
+    setTimeout(() => setCharmWiggle(false), 750);
   };
 
   return (
@@ -115,113 +32,101 @@ export default function FigmaLanding({ onOpenNotebook, isTransitioning }) {
       <div className="figma-shell">
         <SiteHeader
           onLogoClick={() => triggerOpen('about')}
-          onNavClick={(tabId) => triggerOpen(tabId)}
+          onResumeClick={() => triggerOpen('work')}
         />
 
-        {/* Main Hero Row */}
-        <section className="figma-hero">
-          <div className="figma-hero-left">
-            <div className="figma-title-lockup">
-              <img
-                src="/figma/title-shadow.png"
-                alt=""
-                aria-hidden="true"
-                className="figma-title-shadow"
-                draggable={false}
-              />
-              <div className="figma-title-crop">
-                <img
-                  src="/figma/title-text.png"
-                  alt="I am chloe,"
-                  draggable={false}
-                />
-              </div>
-            </div>
-
-            <div className="figma-intro-copy">
-              <p>
-                a final year{' '}
-                <mark className="figma-highlight">information engineering</mark>{' '}
-                <mark className="figma-highlight">&amp; media</mark> student at NTU!
-              </p>
-              <p>probably somewhere between code, design and yarn</p>
-            </div>
+        {/* Centered Editorial Poster Hero: chloe (left-aligned) | Journal + Star + Tabs | chua (right-aligned) */}
+        <section className="centered-hero">
+          {/* Left Flank — aligned with left edge of header & chloai bar */}
+          <div className="hero-flank hero-flank-left">
+            <h1 className="hero-name-word">chloe</h1>
+            <p className="hero-sub-caption">final year @ ntu</p>
           </div>
 
-          <div className="figma-hero-right">
-            <div className="figma-starburst-wrap" aria-hidden="true">
+          {/* Centerpiece: Spinning 8-Point Star + Floral Leather Journal + Middle Band + Keychain + Flush Tabs */}
+          <div className="hero-centerpiece">
+            <div className="centered-starburst-wrap" aria-hidden="true">
               <img
                 src="/figma/starburst.png"
                 alt=""
-                className="figma-starburst-img"
+                className="centered-starburst-img"
                 draggable={false}
               />
             </div>
 
-            <div
-              className="figma-notebook-stage"
-              ref={notebookStageRef}
-              role="button"
-              tabIndex={0}
-              aria-label="Open Chloe's notebook"
-              onClick={() => triggerOpen('about')}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  triggerOpen('about');
-                }
-              }}
-            >
-              <div className="figma-notebook-peek" aria-hidden="true" />
+            <div className="closed-journal-with-tabs">
+              <nav className="cover-index-tabs" aria-label="Open journal to section">
+                {JOURNAL_TABS.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    className={`cover-index-tab tab-${tab.color}`}
+                    onClick={() => triggerOpen(tab.id)}
+                    title={`Open ${tab.label}`}
+                  >
+                    <span className="cover-tab-label">{tab.label.toLowerCase()}</span>
+                  </button>
+                ))}
+              </nav>
 
-              <div className="figma-notebook-front">
-                <img
-                  src="/figma/notebook-cover.png"
-                  alt="Chloe's floral leather notebook"
-                  className="figma-notebook-img"
-                  draggable={false}
-                />
+              <div
+                className="figma-notebook-stage"
+                ref={notebookStageRef}
+                role="button"
+                tabIndex={0}
+                aria-label="Open Chloe's notebook"
+                onClick={() => triggerOpen('about')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    triggerOpen('about');
+                  }
+                }}
+              >
+                <div className="figma-notebook-peek" aria-hidden="true" />
 
-                {stickers.map((sticker) => {
-                  const isDragging = draggingId === sticker.id;
-                  return (
-                    <div
-                      key={sticker.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Drag ${sticker.alt}`}
-                      className={`figma-sticker ${isDragging ? 'is-dragging' : ''}`}
-                      style={{
-                        left: `${sticker.x}px`,
-                        top: `${sticker.y}px`,
-                        width: `${sticker.width}px`,
-                        height: `${sticker.height}px`,
-                        zIndex: sticker.z,
-                        transform: `rotate(${sticker.rotate}deg) scale(${
-                          isDragging ? 1.07 : 1
-                        })`,
-                      }}
-                      onPointerDown={(e) => handleStickerPointerDown(e, sticker)}
-                      onPointerMove={handleStickerPointerMove}
-                      onPointerUp={handleStickerPointerUp}
-                      onPointerCancel={handleStickerPointerUp}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <img
-                        src={sticker.src}
-                        alt={sticker.alt}
-                        draggable={false}
-                      />
-                    </div>
-                  );
-                })}
+                <div className="figma-notebook-front">
+                  <img
+                    src="/figma/notebook-cover.png"
+                    alt="Chloe's floral leather notebook"
+                    className="figma-notebook-img"
+                    draggable={false}
+                  />
+
+                  <div className="journal-elastic-band" aria-hidden="true" />
+
+                  <button
+                    type="button"
+                    className={`bear-keychain-anchor ${charmWiggle ? 'is-wiggling' : ''}`}
+                    onClick={handleCharmClick}
+                    aria-label="Wiggle crocheted bear keychain"
+                    title="handmade crochet bear keychain ✿"
+                  >
+                    <img
+                      src="/assets/bear-keychain.png"
+                      alt="Crocheted pink bear keychain"
+                      className="bear-keychain-img"
+                      draggable={false}
+                    />
+                  </button>
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Right Flank — aligned with right edge of header & chloai bar */}
+          <div className="hero-flank hero-flank-right">
+            <span className="hero-name-word hero-name-italic">chua</span>
+            <p className="hero-sub-caption">
+              information engineering &amp; media
+            </p>
           </div>
         </section>
 
         <ChloaiBar showChips />
       </div>
+
+      <WashiFooter />
     </div>
   );
 }

@@ -1,27 +1,37 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   Award,
+  Camera,
   Check,
   Copy,
   Disc3,
+  FastForward,
   Github,
+  Image as ImageIcon,
   Instagram,
   Linkedin,
   Mail,
   Music2,
+  Pause,
+  Play,
+  Rewind,
   Search,
 } from 'lucide-react';
 import {
+  ABOUT_PHOTO,
   CERTIFICATIONS,
   COMMUNITY,
   EDUCATION,
   EXPERIENCE,
   FAV_SONGS,
+  NOTE_CARDS,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
   WIP_PROJECTS,
+  WORK_ENTRIES,
 } from '../data/portfolio';
 
 const CATEGORIES = ['All', 'Engineering', 'Design', 'Crafts'];
@@ -45,12 +55,532 @@ const BUJO_SYMBOL = {
   done: '✓',
 };
 
-const INK_SWATCHES = [
-  { name: 'Blush Pink', swatch: 'var(--pink-bg)', border: 'var(--pink-border)', role: 'Design & Crafts' },
-  { name: 'Matcha Green', swatch: 'var(--green-bg)', border: 'var(--green-border)', role: 'Engineering' },
-  { name: 'Butter Yellow', swatch: 'var(--yellow-bg)', border: 'var(--yellow-border)', role: 'Margin Notes' },
-  { name: 'Espresso Brown', swatch: 'var(--brown-bg)', border: 'var(--brown-border)', role: 'Ink & Cover' },
-];
+function renderHighlightedText(text) {
+  const parts = String(text).split(/(==[^=]+==)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('==') && part.endsWith('==')) {
+      return (
+        <span key={idx} className="work-kw">
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+function SelflessMusicCard() {
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  return (
+    <div className="music-player-card">
+      <div className="music-cover-wrap">
+        <img
+          src="/assets/strokes-abnormal.jpg"
+          alt="The New Abnormal — The Strokes"
+          className="music-cover-art"
+          draggable={false}
+        />
+      </div>
+
+      <div className="music-title-row">
+        <div className="music-meta">
+          <div className="music-song-title">Selfless</div>
+          <div className="music-song-artist">The Strokes</div>
+        </div>
+        <div
+          className={`music-wave-bars ${isPlaying ? 'is-playing' : ''}`}
+          aria-hidden="true"
+        >
+          <span />
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+
+      <div className="music-scrubber">
+        <div className="music-progress-track">
+          <div className="music-progress-fill" />
+        </div>
+        <div className="music-time-row">
+          <span>1:03</span>
+          <span>-2:39</span>
+        </div>
+      </div>
+
+      <div className="music-controls">
+        <button
+          type="button"
+          className="music-ctrl-btn"
+          aria-label="Rewind"
+          onClick={() => setIsPlaying(true)}
+        >
+          <Rewind size={15} fill="currentColor" />
+        </button>
+        <button
+          type="button"
+          className="music-ctrl-btn music-ctrl-main"
+          aria-label={isPlaying ? 'Pause' : 'Play'}
+          onClick={() => setIsPlaying((prev) => !prev)}
+        >
+          {isPlaying ? (
+            <Pause size={17} fill="currentColor" />
+          ) : (
+            <Play size={17} fill="currentColor" />
+          )}
+        </button>
+        <button
+          type="button"
+          className="music-ctrl-btn"
+          aria-label="Fast forward"
+          onClick={() => setIsPlaying(true)}
+        >
+          <FastForward size={15} fill="currentColor" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PageTwoAboutRight({ todos, onToggleTodo }) {
+  const pageRef = useRef(null);
+  const [items, setItems] = useState({
+    hangyodon: { x: 320, y: 8, z: 9 },
+    sticky: { x: 248, y: 488, z: 10 },
+  });
+  const [draggingKey, setDraggingKey] = useState(null);
+  const dragRef = useRef(null);
+
+  const handleDragDown = (e, key) => {
+    e.stopPropagation();
+    const maxZ = Math.max(items.hangyodon.z, items.sticky.z, 9);
+    setItems((prev) => ({
+      ...prev,
+      [key]: { ...prev[key], z: maxZ + 1 },
+    }));
+    setDraggingKey(key);
+    dragRef.current = {
+      key,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: items[key].x,
+      origY: items[key].y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleDragMove = (e) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    const bounds = pageRef.current?.getBoundingClientRect();
+    const scrollBox = pageRef.current?.parentElement;
+    const availW = bounds ? bounds.width : 440;
+    const availH = Math.max(
+      bounds ? bounds.height : 560,
+      scrollBox ? scrollBox.clientHeight - 24 : 560
+    );
+    const maxX = Math.max(220, availW - 100);
+    const maxY = Math.max(480, availH - 70);
+
+    setItems((prev) => ({
+      ...prev,
+      [drag.key]: {
+        ...prev[drag.key],
+        x: Math.max(-14, Math.min(maxX, drag.origX + dx)),
+        y: Math.max(-14, Math.min(maxY, drag.origY + dy)),
+      },
+    }));
+  };
+
+  const handleDragUp = (e) => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDraggingKey(null);
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  return (
+    <div className="spread-content page2-about-right" ref={pageRef}>
+      {/* Top: Interactive Ruled To-Do Index Card */}
+      <div className="todo-index-card page2-todo-top">
+        <div className="todo-card-header">to do:</div>
+        <ul className="todo-list">
+          {todos.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className={`todo-item-btn ${item.done ? 'is-done' : ''}`}
+                onClick={() => onToggleTodo(item.id)}
+                aria-pressed={item.done}
+              >
+                <span className="todo-checkbox" aria-hidden="true">
+                  {item.done && <Check size={11} strokeWidth={3} />}
+                </span>
+                <span className="todo-text">{item.text}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom: Bigger Paperclipped Stacked Logo Frames (left) + Overlapping Selfless Music Card (right) */}
+      <div className="page2-bottom-overlap">
+        <div className="logo-clip-section">
+          <div className="paperclip-stack" tabIndex={0}>
+            {/* Metallic Star Paperclip holding both frames together */}
+            <svg
+              width="46"
+              height="66"
+              viewBox="0 0 46 66"
+              className="star-paperclip-svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M23 4 L27.5 14 L38.5 15.2 L30.2 22.8 L32.4 33.6 L23 28.2 L13.6 33.6 L15.8 22.8 L7.5 15.2 L18.5 14 Z"
+                fill="none"
+                stroke="#9a8d82"
+                strokeWidth="2.4"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M17 29 L17 54 C17 60 29 60 29 54 L29 27"
+                fill="none"
+                stroke="#9a8d82"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+            </svg>
+
+            {/* Back tilted frame: Parents' bedframe (pops to front on hover!) */}
+            <figure className="stacked-frame stacked-frame-back">
+              <div className="bedframe-photo-frame">
+                <img
+                  src="/assets/bedframe.jpg"
+                  alt="My parents' swirl metal bedframe"
+                  draggable={false}
+                />
+              </div>
+            </figure>
+
+            {/* Front tilted frame: Chloe's swirl logo */}
+            <div className="stacked-frame stacked-frame-front">
+              <img
+                src="/assets/chloe-logo.png"
+                alt="Chloe Chua swirl logo"
+                className="stacked-logo-img"
+                draggable={false}
+              />
+            </div>
+          </div>
+
+          <p className="logo-origin-typed logo-clip-caption">
+            this logo is inspired by my parents&apos; bedframe that I played
+            with all the time as a kid!
+          </p>
+        </div>
+
+        {/* Music Player Card overlapping bottom-right of to-do card */}
+        <div className="page2-music-overlap">
+          <SelflessMusicCard />
+        </div>
+      </div>
+
+      {/* Bigger, Draggable Hangyodon Sticker on Page 2 */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Drag Hangyodon sticker"
+        className={`page2-hangyodon-draggable ${
+          draggingKey === 'hangyodon' ? 'is-dragging' : ''
+        }`}
+        style={{
+          left: `${items.hangyodon.x}px`,
+          top: `${items.hangyodon.y}px`,
+          zIndex: items.hangyodon.z,
+        }}
+        onPointerDown={(e) => handleDragDown(e, 'hangyodon')}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragUp}
+        onPointerCancel={handleDragUp}
+      >
+        <img
+          src="/assets/hangyodon-sticker.png"
+          alt="Hangyodon sticker"
+          draggable={false}
+        />
+      </div>
+
+      {/* Movable Yellow Sticky Note on Page 2 */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Drag yellow sticky note: use the tabs or arrow keys to flip!"
+        className={`yellow-sticky-note yellow-sticky-compact page1-draggable ${
+          draggingKey === 'sticky' ? 'is-dragging' : ''
+        }`}
+        style={{
+          left: `${items.sticky.x}px`,
+          top: `${items.sticky.y}px`,
+          zIndex: items.sticky.z,
+        }}
+        onPointerDown={(e) => handleDragDown(e, 'sticky')}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragUp}
+        onPointerCancel={handleDragUp}
+      >
+        <p>use the tabs or arrow keys to flip!</p>
+      </div>
+    </div>
+  );
+}
+
+function PageOneAboutLeft() {
+  return (
+    <div className="spread-content page1-scrapbook">
+      {/* 1. Centered, bigger Korea Polaroid at the top */}
+      <div className="page1-polaroid-top">
+        <figure className="instax-polaroid page1-polaroid-hero">
+          <img
+            src="/assets/grid-washi.png"
+            alt=""
+            aria-hidden="true"
+            className="instax-washi-img"
+            draggable={false}
+          />
+          <div className="instax-window">
+            {ABOUT_PHOTO.photoUrl ? (
+              <img src={ABOUT_PHOTO.photoUrl} alt={ABOUT_PHOTO.caption} />
+            ) : (
+              <div className="polaroid-placeholder">
+                <Camera size={22} strokeWidth={1.5} />
+                <span>korea photo here ✿</span>
+              </div>
+            )}
+          </div>
+          <figcaption className="instax-caption">
+            {ABOUT_PHOTO.caption}
+          </figcaption>
+        </figure>
+      </div>
+
+      {/* 2. Centered, bigger handwritten "hi, i'm chloe!" BELOW the Polaroid */}
+      <div className="page1-hi-header page1-hi-centered">
+        <img
+          src="/assets/hi-im-chloe.png"
+          alt="hi, i'm chloe!"
+          className="page1-hi-img page1-hi-below"
+          draggable={false}
+        />
+      </div>
+
+      {/* 3. Typed intro text */}
+      <div className="about-bio page1-typed-bio">
+        {PROFILE.bio.map((paragraph, idx) => (
+          <p key={idx}>{paragraph}</p>
+        ))}
+      </div>
+
+      {/* 4. Cursive sign-off */}
+      <div className="about-signoff" aria-label="Signed Chloe">
+        <span className="signoff-dash">—</span>
+        <span className="signoff-cursive-crop">
+          <img src="/figma/logo-chloe.png" alt="chloe" draggable={false} />
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PageThreeWorkLeft({ activeWork, setSelectedWorkId }) {
+  const pageRef = useRef(null);
+  const [items, setItems] = useState({
+    sticky: { x: 18, y: 416, z: 22 },
+    smiski: { x: 242, y: 392, z: 23 },
+  });
+  const [draggingKey, setDraggingKey] = useState(null);
+  const dragRef = useRef(null);
+  const topZRef = useRef(26);
+
+  const handleDragDown = (e, key) => {
+    e.preventDefault();
+    e.stopPropagation();
+    topZRef.current += 1;
+    const nextZ = topZRef.current;
+    setDraggingKey(key);
+    setItems((prev) => ({
+      ...prev,
+      [key]: { ...prev[key], z: nextZ },
+    }));
+    dragRef.current = {
+      key,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: items[key].x,
+      origY: items[key].y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleDragMove = (e) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    const bounds = pageRef.current?.getBoundingClientRect();
+    const scrollBox = pageRef.current?.parentElement;
+    const availW = bounds ? bounds.width : 440;
+    const availH = Math.max(
+      bounds ? bounds.height : 560,
+      scrollBox ? scrollBox.clientHeight - 24 : 560
+    );
+    const maxX = Math.max(220, availW - 100);
+    const maxY = Math.max(460, availH - 70);
+
+    setItems((prev) => ({
+      ...prev,
+      [drag.key]: {
+        ...prev[drag.key],
+        x: Math.max(-14, Math.min(maxX, drag.origX + dx)),
+        y: Math.max(-14, Math.min(maxY, drag.origY + dy)),
+      },
+    }));
+  };
+
+  const handleDragUp = (e) => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setDraggingKey(null);
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  return (
+    <div className="spread-content work-index-page" ref={pageRef}>
+      <div className="work-handwritten-heading">
+        <img
+          src="/assets/experience-title.png"
+          alt="Experience"
+          className="work-experience-title-img"
+          draggable={false}
+        />
+      </div>
+      <p className="page-subtitle work-page-subtitle">
+        internships, industry experience &amp; field notes
+      </p>
+
+      <div className="archive-index-list work-index-list">
+        {WORK_ENTRIES.map((entry) => {
+          const isSelected = entry.id === activeWork?.id;
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              className={`archive-row-card work-row-card ${
+                entry.comingSoon ? 'work-card-coming-soon' : ''
+              } ${isSelected ? 'is-selected' : ''}`}
+              onClick={() => setSelectedWorkId(entry.id)}
+            >
+              <div className="work-card-top">
+                <span className="archive-index">{entry.index}</span>
+                <span className="status-dot-pill">
+                  {entry.comingSoon ? '○' : '•'} {entry.status}
+                </span>
+                <span
+                  className={`page-section-pill ${
+                    entry.comingSoon ? 'pill-yellow' : 'pill-green'
+                  }`}
+                  style={{ marginLeft: 'auto' }}
+                >
+                  {entry.comingSoon ? 'Future' : entry.category}
+                </span>
+              </div>
+
+              <div className="work-card-title-row">
+                {entry.logo && (
+                  <img
+                    src={entry.logo}
+                    alt=""
+                    aria-hidden="true"
+                    className="work-card-logo"
+                    draggable={false}
+                  />
+                )}
+                <div className="work-card-title-text">
+                  <h2 className="archive-card-title">{entry.company}</h2>
+                  <p className="archive-card-subtitle">
+                    {entry.role} · {entry.period}
+                  </p>
+                </div>
+              </div>
+
+              {!entry.comingSoon && entry.tags.length > 0 && (
+                <div className="work-card-mini-tags">
+                  {entry.tags.slice(0, 4).map((tag) => (
+                    <span key={tag} className="tag-chip work-mini-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Draggable Pink Sticky Note: note to self */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Drag sticky note: note to self: find another internship before graduating"
+        className={`yellow-sticky-note work-left-sticky page1-draggable ${
+          draggingKey === 'sticky' ? 'is-dragging' : ''
+        }`}
+        style={{
+          left: `${items.sticky.x}px`,
+          top: `${items.sticky.y}px`,
+          zIndex: items.sticky.z,
+        }}
+        onPointerDown={(e) => handleDragDown(e, 'sticky')}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragUp}
+        onPointerCancel={handleDragUp}
+      >
+        <p>note to self: find another internship before graduating 🙏</p>
+      </div>
+
+      {/* Draggable Smiski Laptop Sticker */}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-label="Drag Smiski laptop sticker"
+        className={`work-smiski-draggable ${
+          draggingKey === 'smiski' ? 'is-dragging' : ''
+        }`}
+        style={{
+          left: `${items.smiski.x}px`,
+          top: `${items.smiski.y}px`,
+          zIndex: items.smiski.z,
+        }}
+        onPointerDown={(e) => handleDragDown(e, 'smiski')}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragUp}
+        onPointerCancel={handleDragUp}
+      >
+        <img
+          src="/assets/smiski-laptop.png"
+          alt="Smiski working on a laptop sticker"
+          draggable={false}
+        />
+      </div>
+    </div>
+  );
+}
 
 export default function SpreadContent({
   tabId,
@@ -61,8 +591,13 @@ export default function SpreadContent({
   setArchiveQuery,
   selectedProjectId,
   setSelectedProjectId,
+  selectedWorkId,
+  setSelectedWorkId,
+  onOpenCaseStudy,
   selectedSongId,
   setSelectedSongId,
+  todos,
+  onToggleTodo,
   copiedEmail,
   onCopyEmail,
 }) {
@@ -86,6 +621,9 @@ export default function SpreadContent({
     filteredProjects[0] ||
     PROJECTS[0];
 
+  const activeWork =
+    WORK_ENTRIES.find((w) => w.id === selectedWorkId) || WORK_ENTRIES[0];
+
   const currentSong =
     FAV_SONGS.find((s) => s.id === selectedSongId) || FAV_SONGS[0];
 
@@ -94,78 +632,16 @@ export default function SpreadContent({
   // =========================================================================
   if (tabId === 'about') {
     if (side === 'left') {
-      return (
-        <div className="spread-content">
-          <span className="about-greeting">hello, welcome to my notebook!</span>
-          <h1 className="page-title">{PROFILE.name}</h1>
-          <p className="page-subtitle">{PROFILE.tagline}</p>
-
-          <div className="about-bio">
-            {PROFILE.bio.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </div>
-
-          <div className="margin-note-box" style={{ marginTop: 24 }}>
-            note: use the color-coded index tabs on the right edge (or ← / → keys)
-            to flip through the pages of this notebook.
-          </div>
-
-          <p
-            className="handwritten"
-            style={{
-              fontSize: 24,
-              color: 'var(--pink-ink)',
-              marginTop: 22,
-              marginBottom: 0,
-            }}
-          >
-            — {PROFILE.firstName} ✿
-          </p>
-        </div>
-      );
+      return <PageOneAboutLeft />;
     }
 
-    return (
-      <div className="spread-content">
-        <aside className="index-card washi-tape" style={{ marginBottom: 24 }}>
-          <h2 className="index-card-title">quick index card</h2>
-          <ul className="fact-list">
-            {PROFILE.quickFacts.map((fact) => (
-              <li className="fact-item" key={fact.label}>
-                <span className="fact-label">{fact.label}</span>
-                <span className="fact-value">{fact.value}</span>
-              </li>
-            ))}
-          </ul>
-        </aside>
-
-        <h3 className="section-heading">Ink &amp; Tab Swatches</h3>
-        <div className="swatch-grid">
-          {INK_SWATCHES.map((s) => (
-            <div key={s.name} className="swatch-card">
-              <span
-                className="swatch-dot"
-                style={{
-                  backgroundColor: s.swatch,
-                  borderColor: s.border,
-                }}
-              />
-              <div>
-                <div className="swatch-name">{s.name}</div>
-                <div className="swatch-role">{s.role}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <PageTwoAboutRight todos={todos} onToggleTodo={onToggleTodo} />;
   }
 
   // =========================================================================
-  // 02 ARCHIVE
+  // PLAY (PROJECT ARCHIVE)
   // =========================================================================
-  if (tabId === 'archive') {
+  if (tabId === 'play') {
     if (side === 'left') {
       return (
         <div className="spread-content">
@@ -196,17 +672,6 @@ export default function SpreadContent({
                 );
               })}
             </div>
-
-            <div className="archive-search">
-              <Search size={13} className="archive-search-icon" />
-              <input
-                type="text"
-                placeholder="Search archive..."
-                value={archiveQuery}
-                onChange={(e) => setArchiveQuery(e.target.value)}
-                aria-label="Search project archive"
-              />
-            </div>
           </div>
 
           {filteredProjects.length === 0 ? (
@@ -226,26 +691,36 @@ export default function SpreadContent({
                     className={`archive-row-card ${isSelected ? 'is-selected' : ''}`}
                     onClick={() => setSelectedProjectId(project.id)}
                   >
-                    <div className="archive-card-top">
-                      <span className="archive-index">
-                        {project.index} · {project.year}
-                      </span>
-                      <span
-                        className={`page-section-pill ${
-                          CATEGORY_PILL[project.category] || 'pill-brown'
-                        }`}
+                    <div className="archive-row-layout">
+                      {/* Visual thumbnail placeholder */}
+                      <div
+                        className={`archive-mini-thumb thumb-${project.category.toLowerCase()}`}
+                        aria-hidden="true"
                       >
-                        {project.category}
-                      </span>
-                    </div>
-                    <h2 className="archive-card-title">{project.title}</h2>
-                    <p className="archive-card-subtitle">{project.subtitle}</p>
-                    <div className="tag-row" style={{ marginTop: 4 }}>
-                      {project.tags.slice(0, 3).map((tag) => (
-                        <span key={tag} className="tag-chip">
-                          {tag}
-                        </span>
-                      ))}
+                        {project.thumbnail ? (
+                          <img src={project.thumbnail} alt="" />
+                        ) : (
+                          <>
+                            <ImageIcon size={16} strokeWidth={1.6} />
+                            <span>{project.index}</span>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="archive-row-body">
+                        <div className="archive-card-top">
+                          <span className="status-dot-pill">• {project.status}</span>
+                          <span
+                            className={`page-section-pill ${
+                              CATEGORY_PILL[project.category] || 'pill-brown'
+                            }`}
+                          >
+                            {project.category}
+                          </span>
+                        </div>
+                        <h2 className="archive-card-title">{project.title}</h2>
+                        <p className="archive-card-subtitle">{project.subtitle}</p>
+                      </div>
                     </div>
                   </button>
                 );
@@ -256,18 +731,32 @@ export default function SpreadContent({
       );
     }
 
-    // Right page: Full Entry Sheet for selected project
+    // Right page: Full Entry Sheet for selected project + Read Case Study CTA
     return (
       <div className="spread-content">
         {activeProject && (
           <div className="entry-sheet washi-tape washi-green">
+            {/* Preview Banner Placeholder */}
+            <div
+              className={`entry-preview-banner thumb-${activeProject.category.toLowerCase()}`}
+            >
+              {activeProject.thumbnail ? (
+                <img src={activeProject.thumbnail} alt={activeProject.title} />
+              ) : (
+                <div className="thumb-placeholder-inner">
+                  <ImageIcon size={20} strokeWidth={1.6} />
+                  <span>{activeProject.title} — preview placeholder</span>
+                </div>
+              )}
+            </div>
+
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 flexWrap: 'wrap',
                 gap: 8,
-                marginBottom: 10,
+                marginBottom: 8,
               }}
             >
               <span className="archive-index">{activeProject.index}</span>
@@ -278,18 +767,18 @@ export default function SpreadContent({
               >
                 {activeProject.category}
               </span>
-              <span className="archive-index">{activeProject.period}</span>
+              <span className="status-dot-pill">• {activeProject.status}</span>
               <span className="archive-index" style={{ marginLeft: 'auto' }}>
-                {activeProject.status}
+                {activeProject.period}
               </span>
             </div>
 
-            <h2 className="page-title" style={{ fontSize: 28, marginBottom: 4 }}>
+            <h2 className="page-title" style={{ fontSize: 30, marginBottom: 2 }}>
               {activeProject.title}
             </h2>
             <p
               style={{
-                margin: '0 0 14px',
+                margin: '0 0 12px',
                 fontSize: 13.5,
                 color: 'var(--ink-soft)',
               }}
@@ -297,13 +786,13 @@ export default function SpreadContent({
               {activeProject.role} · {activeProject.subtitle}
             </p>
 
-            <p style={{ fontSize: 14, lineHeight: 1.65, margin: '0 0 16px' }}>
+            <p style={{ fontSize: 13.8, lineHeight: 1.6, margin: '0 0 14px' }}>
               {activeProject.summary}
             </p>
 
             <h3 className="section-heading">Key Notes &amp; Highlights</h3>
             <ul className="modal-highlights">
-              {activeProject.highlights.map((item, idx) => (
+              {activeProject.highlights.slice(0, 3).map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
@@ -316,22 +805,29 @@ export default function SpreadContent({
               ))}
             </div>
 
-            {activeProject.links?.length > 0 && (
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                {activeProject.links.map((link) => (
-                  <a
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ink-btn ink-btn-ghost"
-                    style={{ padding: '6px 12px', fontSize: 12.5 }}
-                  >
-                    {link.label} <ArrowUpRight size={13} />
-                  </a>
-                ))}
-              </div>
-            )}
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="read-case-btn"
+                onClick={() => onOpenCaseStudy(activeProject.id)}
+              >
+                Read full case study
+                <ArrowRight size={14} />
+              </button>
+
+              {activeProject.links?.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ink-btn ink-btn-ghost"
+                  style={{ padding: '7px 12px', fontSize: 12.5 }}
+                >
+                  {link.label} <ArrowUpRight size={13} />
+                </a>
+              ))}
+            </div>
 
             {activeProject.note && (
               <div className="margin-note-box">
@@ -345,131 +841,102 @@ export default function SpreadContent({
   }
 
   // =========================================================================
-  // 03 RESUME
+  // WORK (SCALABLE INTERNSHIPS & EXPERIENCE LOG)
   // =========================================================================
-  if (tabId === 'resume') {
+  if (tabId === 'work') {
     if (side === 'left') {
       return (
-        <div className="spread-content">
-          <h1 className="page-title">Experience</h1>
-          <p className="page-subtitle">internships, roles &amp; university</p>
-
-          <h2 className="section-heading">Work Experience</h2>
-          <div className="timeline-list">
-            {EXPERIENCE.map((item) => (
-              <article
-                key={item.company}
-                className={`timeline-card accent-${item.accent}`}
-              >
-                <h3 className="timeline-role">{item.role}</h3>
-                <div className="timeline-meta">
-                  <strong>{item.company}</strong>
-                  <span className="timeline-period">{item.period}</span>
-                </div>
-                <ul className="timeline-bullets">
-                  {item.bullets.map((b, idx) => (
-                    <li key={idx}>{b}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-
-          <h2 className="section-heading">Education</h2>
-          <div className="timeline-list" style={{ marginBottom: 0 }}>
-            {EDUCATION.map((edu) => (
-              <article key={edu.school} className="timeline-card accent-pink">
-                <h3 className="timeline-role">{edu.degree}</h3>
-                <div className="timeline-meta">
-                  <strong>{edu.school}</strong>
-                  <span className="timeline-period">{edu.period}</span>
-                </div>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: 13,
-                    lineHeight: 1.55,
-                    color: 'var(--ink-soft)',
-                  }}
-                >
-                  {edu.details}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
+        <PageThreeWorkLeft
+          activeWork={activeWork}
+          setSelectedWorkId={setSelectedWorkId}
+        />
       );
     }
 
+    // Right page: Selected Work Entry Sheet (or Coming Soon placeholder)
     return (
-      <div className="spread-content">
-        <h2 className="section-heading">Certifications</h2>
-        <ul className="cert-list">
-          {CERTIFICATIONS.map((cert) => (
-            <li key={cert} className="cert-item">
-              <Award
-                size={15}
-                style={{
-                  color: 'var(--green-ink)',
-                  flexShrink: 0,
-                  marginTop: 2,
-                }}
-              />
-              <span>{cert}</span>
-            </li>
-          ))}
-        </ul>
-
-        <h2 className="section-heading">Toolkit &amp; Skills</h2>
-        {SKILL_GROUPS.map((group) => (
-          <div key={group.label} className="skill-group">
-            <div className="skill-group-label">{group.label}</div>
-            <div className="tag-row">
-              {group.items.map((skill) => (
-                <span
-                  key={skill}
-                  className={`page-section-pill ${
-                    SKILL_PILL_CLASS[group.color] || 'pill-brown'
-                  }`}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        <h2 className="section-heading" style={{ marginTop: 22 }}>
-          Community Service
-        </h2>
-        <div className="timeline-list" style={{ marginBottom: 0 }}>
-          {COMMUNITY.map((item) => (
-            <article key={item.title} className="timeline-card">
-              <h3 className="timeline-role" style={{ fontSize: 16 }}>
-                {item.title}
-              </h3>
-              <div className="timeline-meta">
-                <span className="timeline-period">{item.period}</span>
-              </div>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 12.8,
-                  lineHeight: 1.5,
-                  color: 'var(--ink-soft)',
-                }}
+      <div className="spread-content work-detail-page">
+        {activeWork && (
+          <div
+            className={`entry-sheet washi-tape washi-yellow work-entry-sheet ${
+              activeWork.comingSoon ? 'work-coming-soon-sheet' : ''
+            }`}
+          >
+            <div className="work-sheet-meta">
+              <span className="archive-index">{activeWork.index}</span>
+              <span
+                className={`page-section-pill ${
+                  activeWork.comingSoon ? 'pill-yellow' : 'pill-green'
+                }`}
               >
-                {item.summary}
-              </p>
-            </article>
-          ))}
-        </div>
+                {activeWork.comingSoon ? 'Coming Soon' : activeWork.category}
+              </span>
+              {!activeWork.comingSoon && (
+                <span className="status-dot-pill">• {activeWork.status}</span>
+              )}
+              <span className="archive-index" style={{ marginLeft: 'auto' }}>
+                {activeWork.period}
+              </span>
+            </div>
+
+            <div className="work-sheet-header-row">
+              {activeWork.logo && (
+                <img
+                  src={activeWork.logo}
+                  alt={`${activeWork.company} logo`}
+                  className="work-sheet-logo"
+                  draggable={false}
+                />
+              )}
+              <div>
+                <h2 className="page-title work-sheet-title">
+                  {activeWork.company}
+                </h2>
+                <p className="work-sheet-role">{activeWork.role}</p>
+              </div>
+            </div>
+
+            <p className="work-sheet-summary">{activeWork.summary}</p>
+
+            {!activeWork.comingSoon && activeWork.highlights.length > 0 && (
+              <>
+                <h3 className="section-heading work-sheet-heading">
+                  What I Worked On
+                </h3>
+                <ul className="modal-highlights work-sheet-highlights">
+                  {activeWork.highlights.map((item, idx) => (
+                    <li key={idx}>{renderHighlightedText(item)}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {activeWork.tags.length > 0 && (
+              <div className="tag-row work-sheet-tags">
+                {activeWork.tags.map((tag) => (
+                  <span key={tag} className="tag-chip work-pink-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {activeWork.takeaway && (
+              <div className="work-takeaway-sticky">
+                <span className="work-takeaway-sticky-label">
+                  {activeWork.comingSoon ? 'note' : 'biggest takeaway'}
+                </span>
+                <p>{activeWork.takeaway}</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     );
   }
 
   // =========================================================================
-  // 04 EXTRAS
+  // 04 EXTRAS / PLAY (WIP Tracker + Fav Songs)
   // =========================================================================
   if (tabId === 'extras') {
     if (side === 'left') {
