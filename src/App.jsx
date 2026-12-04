@@ -222,6 +222,13 @@ export default function App() {
         return;
       }
 
+      if (caseStudyProjectId) {
+        if (e.key === 'Escape') {
+          setCaseStudyProjectId(null);
+        }
+        return;
+      }
+
       const currentIdx = TABS.findIndex(
         (t) => t.id === (flipState ? flipState.toId : activeTabId)
       );
@@ -243,7 +250,7 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, activeTabId, flipState, flipToTab, handleCloseNotebook]);
+  }, [isOpen, caseStudyProjectId, activeTabId, flipState, flipToTab, handleCloseNotebook]);
 
   const sharedSpreadProps = {
     archiveCategory,

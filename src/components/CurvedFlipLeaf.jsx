@@ -92,21 +92,25 @@ export default function CurvedFlipLeaf({
             logging: false,
             foreignObjectRendering: false,
             onclone: (clonedDoc, clonedEl) => {
-              // 1. Preserve object-fit: cover images (html2canvas otherwise stretches them!)
+              // 1. Preserve object-fit: cover & contain images (html2canvas otherwise stretches them!)
               const origImgs = el.querySelectorAll('img');
               const clonedImgs = clonedEl.querySelectorAll('img');
               clonedImgs.forEach((cImg, idx) => {
                 const oImg = origImgs[idx];
                 if (!oImg) return;
                 const cs = window.getComputedStyle(oImg);
-                if (cs.objectFit === 'cover') {
+                if (cs.objectFit === 'cover' || cs.objectFit === 'contain') {
                   const div = clonedDoc.createElement('div');
                   div.className = cImg.className;
                   div.style.width = cs.width;
                   div.style.height = cs.height;
+                  div.style.maxWidth = cs.maxWidth;
+                  div.style.maxHeight = cs.maxHeight;
+                  div.style.flexShrink = cs.flexShrink;
+                  div.style.margin = cs.margin;
                   div.style.borderRadius = cs.borderRadius;
                   div.style.backgroundImage = `url("${oImg.currentSrc || oImg.src}")`;
-                  div.style.backgroundSize = 'cover';
+                  div.style.backgroundSize = cs.objectFit;
                   div.style.backgroundPosition = cs.objectPosition || 'center center';
                   div.style.backgroundRepeat = 'no-repeat';
                   div.style.display = 'block';

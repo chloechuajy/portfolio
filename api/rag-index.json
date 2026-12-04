@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T17:47:22.496Z",
+  "generatedAt": "2026-12-04T12:58:41.850Z",
   "embeddingModel": null,
-  "chunkCount": 16,
+  "chunkCount": 19,
   "chunks": [
     {
       "id": "portfolio-profile",
@@ -32,32 +32,53 @@
       "text": "Role: Service Crew at Mexican Food Corp. Pte Ltd (Jun 2024 – Sep 2024)\nKey contributions & responsibilities:\n- Trained 2 new staff members and supported smooth operations during high-volume service hours.\n- Managed cashiering and floor operations simultaneously while resolving customer issues with care."
     },
     {
-      "id": "portfolio-project-deciwise",
-      "source": "Project · DeciWise",
+      "id": "portfolio-project-this-portfolio",
+      "source": "Project · This Portfolio",
       "category": "Project",
-      "title": "DeciWise — Full-Stack AI Simulation Platform",
-      "text": "Project: DeciWise (Full-Stack AI Simulation Platform)\nCategory: Engineering | Period: Aug 2025 – Nov 2025 | Role: Backend Engineer | Status: Shipped\nSummary: An AI-powered simulation platform designed to help users explore scenarios and sharpen their decision-making through branching analytical profiles.\nHighlights:\n- Designed a flexible MongoDB schema to store complex nested decision nodes and user analytical profiles.\n- Built backend APIs powering the Admin Dashboard, Report Interface, and User Authentication.\n- Implemented robust API validation and error handling for reliable frontend–backend sync during asynchronous AI generation.\n- Validated end-to-end integration and endpoint reliability with Postman test suites.\nTech & Tags: Node.js, MongoDB, REST APIs, AI Integration, Postman\nPersonal note: Learned a ton about handling async AI responses gracefully without breaking nested state."
+      "title": "This Portfolio — Interactive 3D Notebook & Project Archive",
+      "text": "Project: This Portfolio (Interactive 3D Notebook & Project Archive)\nCategory: Tech | Period: Dec 2026 | Role: Design Engineer · Solo Build | Status: Shipped\nSummary: A tactile, journal-inspired portfolio built in React + Three.js featuring real-time WebGL 3D curved page turns, draggable scrapbook stickers, and custom editorial case studies.\nHighlights:\n- Engineered a custom Three.js WebGL 42×12 curved page-turn mesh with live html2canvas page textures and two-stage flip audio.\n- Built an interactive 3D cover opening/closing transition, peelable page corners, keyboard navigation, and freely draggable stickers & sticky notes.\n- Designed and coded a cohesive 100vh spread architecture with handwritten headings, custom transparent cutouts, and embedded case study readers.\nTech & Tags: React, Vite, Three.js, WebGL, CSS 3D, Figma\nPersonal note: You’re literally flipping through this project right now (˶ˆᗜˆ˵) — thanks for exploring my notebook!"
+    },
+    {
+      "id": "portfolio-project-chloai",
+      "source": "Project · chloai",
+      "category": "Project",
+      "title": "chloai — Hybrid RAG Portfolio Assistant (BM25 + Gemini)",
+      "text": "Project: chloai (Hybrid RAG Portfolio Assistant (BM25 + Gemini))\nCategory: AI | Period: Dec 2026 | Role: AI Engineer · Solo Build | Status: Shipped\nSummary: A lightweight Retrieval-Augmented Generation (RAG) chatbot embedded right below my notebook so visitors and recruiters can ask anything about my work, projects, and background.\nHighlights:\n- Built an automated build-time indexing pipeline (scripts/build-rag-index.mjs) chunking portfolio data, experience logs, and case studies into api/rag-index.json.\n- Implemented hybrid retrieval combining BM25 lexical scoring with Gemini vector embeddings so answers stay grounded even without a heavy vector DB.\n- Deployed as a serverless Vercel API route (/api/chat) with strict grounding instructions to prevent hallucinations and keep responses warm and concise.\nTech & Tags: RAG, Gemini API, BM25, Node.js, Serverless, Vercel\nPersonal note: Try asking chloai anything in the bar right below this notebook!"
     },
     {
       "id": "portfolio-project-clamstank",
-      "source": "Project · ClamsTank",
+      "source": "Project · clamstank",
       "category": "Project",
-      "title": "ClamsTank — Crochet Brand, Craft Log & UX Case Study",
-      "text": "Project: ClamsTank (Crochet Brand, Craft Log & UX Case Study)\nCategory: Crafts | Period: 2026 – Present | Role: Maker & Designer | Status: In Progress\nSummary: My personal crochet account turned digital case study — documenting handmade pieces, visual branding, pattern experiments, and storytelling.\nHighlights:\n- Exploring how tactile craft storytelling translates into a warm, editorial web experience.\n- Developing cohesive visual identity, photography direction, and color palettes for handmade drops.\n- Documenting stitch experiments, yarn pairings, and behind-the-scenes making processes.\nTech & Tags: Crochet, Brand Identity, Case Study, UI/UX, Figma\nPersonal note: My favorite overlap between physical making and digital design."
+      "title": "clamstank — Rebranding My Crochet Account",
+      "text": "Project: clamstank (Rebranding My Crochet Account)\nCategory: Design | Period: Nov 2026 | Role: Brand & Visual Designer · Procreate, Figma | Status: Completed\nSummary: Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!\nHighlights:\n- Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.\n- Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!\n- Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.\nTech & Tags: Brand Identity, Procreate, Figma, Illustration, Visual Direction\nPersonal note: clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!"
     },
     {
-      "id": "portfolio-project-rag-assistant",
-      "source": "Project · Internal RAG Knowledge Chatbot",
+      "id": "portfolio-project-medical-vqa",
+      "source": "Project · Medical VQA — X-Ray AI",
       "category": "Project",
-      "title": "Internal RAG Knowledge Chatbot — Enterprise Retrieval-Augmented Generation Prototype",
-      "text": "Project: Internal RAG Knowledge Chatbot (Enterprise Retrieval-Augmented Generation Prototype)\nCategory: Engineering | Period: Jan 2026 – Jun 2026 | Role: Sales & AI Solutions Intern @ Vector Infotech | Status: Shipped\nSummary: Contributed to an internal RAG chatbot prototype enabling fast organisational knowledge retrieval across technical and business documents.\nHighlights:\n- Worked directly with Python-based AI source code to support retrieval-augmented generation workflows.\n- Supported API integration, endpoint testing via Postman, and containerisation with Docker.\n- Translated complex AI architecture into clear client-facing technical proposals and solution decks.\nTech & Tags: Python, RAG, Docker, Postman, APIs\nPersonal note: Bridged client conversations with real hands-on Python & Docker implementation."
+      "title": "Medical VQA — X-Ray AI — Multimodal Radiograph Understanding with Grounding & Verification",
+      "text": "Project: Medical VQA — X-Ray AI (Multimodal Radiograph Understanding with Grounding & Verification)\nCategory: AI | Period: Aug 2026 – Nov 2026 | Role: AI / ML Engineer · NTU IE4422 | Status: Completed\nSummary: A multimodal X-ray VQA system pairing LoRA fine-tuned Qwen2.5-VL-3B specialists with YOLO + ConvNeXt grounding and a PPO verification critic.\nHighlights:\n- Fine-tuned Qwen2.5-VL-3B via LoRA on DENTEX & MSK X-rays — raising dental accuracy from 20.3% to 62.9% (vs. LLaVA-Med 35.5%).\n- Paired VLMs with YOLOv8m (0.955 mAP@0.50), YOLO11s, and ConvNeXt-Tiny to ground bounding boxes in anatomical evidence.\n- Built a PPO critic (Accept / Reground / Reroute / Abstain) lifting accuracy from 58.4% to 82.4% and cutting hallucinations to 1.3%.\nTech & Tags: Qwen2.5-VL, LoRA, PPO / RL, YOLO, ConvNeXt, PyTorch\nPersonal note: Built for NTU IE4422 Multimodal Large Language Models — huge thanks to our stakeholder Dr. Arvind Channarayapatna Srinivasa (A*STAR), instructor Dr. Supraja, and my Group 4 teammates Lucia, Dylan, Menujaa, Sriya, and Sharmayn!"
     },
     {
-      "id": "portfolio-project-greenology-apex",
-      "source": "Project · Greenology × Apex Harmony",
+      "id": "portfolio-project-ntu-stars",
+      "source": "Project · NTU STARS Case Study",
       "category": "Project",
-      "title": "Greenology × Apex Harmony — Therapeutic Plant Environment Design",
-      "text": "Project: Greenology × Apex Harmony (Therapeutic Plant Environment Design)\nCategory: Design | Period: Feb 2021 – Jun 2021 | Role: Design Researcher | Status: Archived\nSummary: A collaborative human-centered design project creating a sensory plant environment to support cognitive stimulation and well-being for dementia residents.\nHighlights:\n- Collaborated in a 21-person team to design an accessible, calming biophilic space.\n- Researched 4 plant varieties for sensory and cognitive benefits, validated with Greenology experts.\n- Synthesized market research and expert feedback into actionable spatial design recommendations.\nTech & Tags: Design Research, Human-Centered Design, Biophilic Space\nPersonal note: Early project that sparked my love for empathetic, research-backed design."
+      "title": "NTU STARS Case Study — Course Registration UX Redesign · DV2008",
+      "text": "Project: NTU STARS Case Study (Course Registration UX Redesign · DV2008)\nCategory: Design | Period: Aug 2026 – Nov 2026 | Role: UI/UX Designer · NTU DV2008 | Status: Completed\nSummary: Redesigning NTU’s STARS course registration planner around how students actually compare indexes, spot timetable clashes, and read course info.\nHighlights:\n- Surveyed 46 NTU students via affinity mapping — 57% found checking timetable fit hardest and only 22% found STARS efficient.\n- Designed hover index previews (dashed PREVIEW tiles), instant CLASH states, and split-screen course details with no tab-switching.\n- Refined the visual system with NTU Navy & Red, calm status colors, and Lato typography; both usability testers preferred it over original STARS.\nTech & Tags: Figma, UI/UX Design, User Research, Prototyping, Usability Testing\nPersonal note: Built for NTU DV2008 — huge thanks to my groupmates Hau Zhi Yuan, Yong Hui Qi, and Thong Shi Ting, our DV2008 lecturer and classmates, and the 46 NTU students who shared their feedback!"
+    },
+    {
+      "id": "portfolio-project-deciwise",
+      "source": "Project · DeciWise",
+      "category": "Project",
+      "title": "DeciWise — AI-Powered Leadership & Crisis Simulation Platform",
+      "text": "Project: DeciWise (AI-Powered Leadership & Crisis Simulation Platform)\nCategory: Tech | Period: Aug 2025 – Nov 2025 | Role: Backend Engineer · NTU DIP08 | Status: Shipped\nSummary: An AI-powered crisis simulation platform where trainers prompt branching scenarios (GPT-4o mini + Gemini 2.5 Flash) and evaluate trainees via psychology-backed analytical reports.\nHighlights:\n- Designed and set up the MongoDB database schema storing nested scenario nodes, trainee playthroughs, user accounts, and analytics.\n- Built Python Flask backend APIs powering User Authentication, the Admin Dashboard, and the Scenario/Playthrough Interface.\n- Engineered the Backend Analytic Engine & Report Interface capturing decision time and 5 psychological dimensions for downloadable PDF reports.\nTech & Tags: Python, Flask, MongoDB, React, GPT-4o mini, Gemini, Postman\nPersonal note: Built for NTU IM3180 Design & Innovation Project — huge thanks to our supervisor, Assoc. Prof. Andy Khong Wai Hoong, and my DIP08 groupmates Yee Ann, Wei Feng, Hui Qi, Zhi Yu, Sriya, and Zixuan for building this together!"
+    },
+    {
+      "id": "portfolio-project-mushmellow",
+      "source": "Project · mushmellow",
+      "category": "Project",
+      "title": "mushmellow — 3D Product Redesign of the IKEA TJINGA Clock",
+      "text": "Project: mushmellow (3D Product Redesign of the IKEA TJINGA Clock)\nCategory: Design | Period: Aug 2025 – Nov 2025 | Role: Industrial & 3D Designer · NTU DA3000 | Status: Completed\nSummary: Deconstructing and reimagining the IKEA TJINGA alarm clock in 3D CAD — from syntactic, pragmatic & semantic analysis to a soft, mushroom-inspired bedside clock.\nHighlights:\n- Disassembled and modeled every internal component of the IKEA TJINGA clock in 3D CAD for a full exploded Syntactic Analysis.\n- Conducted Pragmatic (ergonomics) and Semantic (context, form, spirit) audits, followed by 6 progressive 3D form deformations.\n- Designed mushmellow — a butter-yellow & baby-pink mushroom silhouette crafted as a comforting, safe bedside companion.\nTech & Tags: 3D Modeling, Autodesk Inventor, Product Design, Ergonomics, Industrial Design\nPersonal note: Built for NTU DA3000 — loved taking a simple IKEA clock apart piece by piece and turning it into something soft and joyful!"
     },
     {
       "id": "portfolio-skills",

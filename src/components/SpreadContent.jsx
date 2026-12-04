@@ -34,12 +34,18 @@ import {
   WORK_ENTRIES,
 } from '../data/portfolio';
 
-const CATEGORIES = ['All', 'Engineering', 'Design', 'Crafts'];
+const CATEGORIES = ['All', 'Tech', 'AI', 'Design'];
 
 const CATEGORY_PILL = {
-  Engineering: 'pill-green',
+  Tech: 'pill-green',
+  AI: 'pill-yellow',
   Design: 'pill-pink',
-  Crafts: 'pill-yellow',
+};
+
+const THUMB_CLASS = {
+  Tech: 'thumb-engineering',
+  AI: 'thumb-crafts',
+  Design: 'thumb-design',
 };
 
 const SKILL_PILL_CLASS = {
@@ -645,8 +651,15 @@ export default function SpreadContent({
     if (side === 'left') {
       return (
         <div className="spread-content">
-          <h1 className="page-title">Project Archive</h1>
-          <p className="page-subtitle">
+          <div className="work-handwritten-heading">
+            <img
+              src="/assets/projects-title.png"
+              alt="Projects"
+              className="projects-title-img"
+              draggable={false}
+            />
+          </div>
+          <p className="page-subtitle work-page-subtitle">
             things I&apos;ve coded, designed, and crafted
           </p>
 
@@ -684,6 +697,7 @@ export default function SpreadContent({
             <div className="archive-index-list">
               {filteredProjects.map((project) => {
                 const isSelected = project.id === activeProject?.id;
+                const thumbTone = THUMB_CLASS[project.category] || 'thumb-engineering';
                 return (
                   <button
                     key={project.id}
@@ -692,13 +706,15 @@ export default function SpreadContent({
                     onClick={() => setSelectedProjectId(project.id)}
                   >
                     <div className="archive-row-layout">
-                      {/* Visual thumbnail placeholder */}
+                      {/* Visual thumbnail / logo */}
                       <div
-                        className={`archive-mini-thumb thumb-${project.category.toLowerCase()}`}
+                        className={`archive-mini-thumb ${
+                          project.isLogoThumbnail ? 'is-logo-thumb' : thumbTone
+                        }`}
                         aria-hidden="true"
                       >
                         {project.thumbnail ? (
-                          <img src={project.thumbnail} alt="" />
+                          <img src={project.thumbnail} alt="" draggable={false} />
                         ) : (
                           <>
                             <ImageIcon size={16} strokeWidth={1.6} />
@@ -709,7 +725,7 @@ export default function SpreadContent({
 
                       <div className="archive-row-body">
                         <div className="archive-card-top">
-                          <span className="status-dot-pill">• {project.status}</span>
+                          <span className="archive-index">{project.index}</span>
                           <span
                             className={`page-section-pill ${
                               CATEGORY_PILL[project.category] || 'pill-brown'
@@ -732,16 +748,49 @@ export default function SpreadContent({
     }
 
     // Right page: Full Entry Sheet for selected project + Read Case Study CTA
+    const activeThumbTone = activeProject
+      ? THUMB_CLASS[activeProject.category] || 'thumb-engineering'
+      : 'thumb-engineering';
+
+    const bannerSrc = activeProject?.banner || activeProject?.thumbnail;
+    const isLogoBanner =
+      activeProject?.isLogoBanner !== undefined
+        ? activeProject.isLogoBanner
+        : activeProject?.isLogoThumbnail;
+
     return (
       <div className="spread-content">
         {activeProject && (
-          <div className="entry-sheet washi-tape washi-green">
-            {/* Preview Banner Placeholder */}
+          <div className="entry-sheet washi-tape washi-green project-entry-sheet">
+            {/* Preview Banner */}
             <div
-              className={`entry-preview-banner thumb-${activeProject.category.toLowerCase()}`}
+              className={`entry-preview-banner project-preview-banner ${
+                activeProject.id === 'ntu-stars' ? 'is-stars-banner' : ''
+              } ${
+                activeProject.bannerPair
+                  ? 'is-pair-banner'
+                  : isLogoBanner
+                  ? 'is-logo-thumb'
+                  : activeThumbTone
+              }`}
             >
-              {activeProject.thumbnail ? (
-                <img src={activeProject.thumbnail} alt={activeProject.title} />
+              {activeProject.bannerPair ? (
+                <div className="project-banner-pair">
+                  {activeProject.bannerPair.map((src, idx) => (
+                    <img
+                      key={idx}
+                      src={src}
+                      alt={activeProject.title}
+                      draggable={false}
+                    />
+                  ))}
+                </div>
+              ) : bannerSrc ? (
+                <img
+                  src={bannerSrc}
+                  alt={activeProject.title}
+                  draggable={false}
+                />
               ) : (
                 <div className="thumb-placeholder-inner">
                   <ImageIcon size={20} strokeWidth={1.6} />
@@ -750,15 +799,7 @@ export default function SpreadContent({
               )}
             </div>
 
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 8,
-                marginBottom: 8,
-              }}
-            >
+            <div className="project-sheet-meta">
               <span className="archive-index">{activeProject.index}</span>
               <span
                 className={`page-section-pill ${
@@ -767,37 +808,30 @@ export default function SpreadContent({
               >
                 {activeProject.category}
               </span>
-              <span className="status-dot-pill">• {activeProject.status}</span>
               <span className="archive-index" style={{ marginLeft: 'auto' }}>
                 {activeProject.period}
               </span>
             </div>
 
-            <h2 className="page-title" style={{ fontSize: 30, marginBottom: 2 }}>
+            <h2 className="page-title project-sheet-title">
               {activeProject.title}
             </h2>
-            <p
-              style={{
-                margin: '0 0 12px',
-                fontSize: 13.5,
-                color: 'var(--ink-soft)',
-              }}
-            >
+            <p className="project-sheet-role">
               {activeProject.role} · {activeProject.subtitle}
             </p>
 
-            <p style={{ fontSize: 13.8, lineHeight: 1.6, margin: '0 0 14px' }}>
-              {activeProject.summary}
-            </p>
+            <p className="project-sheet-summary">{activeProject.summary}</p>
 
-            <h3 className="section-heading">Key Notes &amp; Highlights</h3>
-            <ul className="modal-highlights">
+            <h3 className="section-heading project-sheet-heading">
+              Key Notes &amp; Highlights
+            </h3>
+            <ul className="modal-highlights project-sheet-highlights">
               {activeProject.highlights.slice(0, 3).map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
 
-            <div className="tag-row" style={{ marginBottom: 14 }}>
+            <div className="tag-row project-sheet-tags">
               {activeProject.tags.map((tag) => (
                 <span key={tag} className="tag-chip">
                   {tag}
@@ -805,7 +839,7 @@ export default function SpreadContent({
               ))}
             </div>
 
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="project-sheet-actions">
               <button
                 type="button"
                 className="read-case-btn"
@@ -822,18 +856,12 @@ export default function SpreadContent({
                   target="_blank"
                   rel="noreferrer"
                   className="ink-btn ink-btn-ghost"
-                  style={{ padding: '7px 12px', fontSize: 12.5 }}
+                  style={{ padding: '7px 12px', fontSize: 12 }}
                 >
                   {link.label} <ArrowUpRight size={13} />
                 </a>
               ))}
             </div>
-
-            {activeProject.note && (
-              <div className="margin-note-box">
-                margin note: &ldquo;{activeProject.note}&rdquo;
-              </div>
-            )}
           </div>
         )}
       </div>

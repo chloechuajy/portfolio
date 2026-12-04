@@ -73,126 +73,343 @@ export const PROFILE = {
 
 // =============================================================================
 // PROJECT ARCHIVE
-// Categories: 'Engineering' | 'Design' | 'Crafts'
+// Categories: 'Tech' | 'AI' | 'Design'
 // Add a new object to the top of this array whenever you finish (or start!) a project.
 // =============================================================================
 export const PROJECTS = [
   {
-    id: 'deciwise',
+    id: 'this-portfolio',
     index: '#001',
-    title: 'DeciWise',
-    subtitle: 'Full-Stack AI Simulation Platform',
-    category: 'Engineering',
-    year: '2025',
-    period: 'Aug 2025 – Nov 2025',
-    role: 'Backend Engineer',
+    title: 'This Portfolio',
+    subtitle: 'Interactive 3D Notebook & Project Archive',
+    category: 'Tech',
+    year: '2026',
+    period: 'Dec 2026',
+    role: 'Design Engineer · Solo Build',
     status: 'Shipped',
     featured: true,
+    thumbnail: '/figma/notebook-cover.png',
+    isLogoThumbnail: true,
+    banner: '/figma/notebook-cover.png',
+    isLogoBanner: true,
     summary:
-      'An AI-powered simulation platform designed to help users explore scenarios and sharpen their decision-making through branching analytical profiles.',
+      'A tactile, journal-inspired portfolio built in React + Three.js featuring real-time WebGL 3D curved page turns, draggable scrapbook stickers, and custom editorial case studies.',
     highlights: [
-      'Designed a flexible MongoDB schema to store complex nested decision nodes and user analytical profiles.',
-      'Built backend APIs powering the Admin Dashboard, Report Interface, and User Authentication.',
-      'Implemented robust API validation and error handling for reliable frontend–backend sync during asynchronous AI generation.',
-      'Validated end-to-end integration and endpoint reliability with Postman test suites.',
+      'Engineered a custom Three.js WebGL 42×12 curved page-turn mesh with live html2canvas page textures and two-stage flip audio.',
+      'Built an interactive 3D cover opening/closing transition, peelable page corners, keyboard navigation, and freely draggable stickers & sticky notes.',
+      'Designed and coded a cohesive 100vh spread architecture with handwritten headings, custom transparent cutouts, and embedded case study readers.',
     ],
-    tags: ['Node.js', 'MongoDB', 'REST APIs', 'AI Integration', 'Postman'],
+    tags: ['React', 'Vite', 'Three.js', 'WebGL', 'CSS 3D', 'Figma'],
     links: [
-      { label: 'GitHub Repo', url: '#' },
+      { label: 'GitHub Repo', url: 'https://github.com/chloechuajy/portfolio' },
     ],
-    note: 'Learned a ton about handling async AI responses gracefully without breaking nested state.',
+    caseStudy: {
+      team: 'Solo Project',
+      problem:
+        'Standard grid portfolios felt a little too sterile for how I actually work. Since I love journaling in real life, I wanted my portfolio to feel like opening my actual technical notebook — complete with tactile page flips, handwritten headings, and stickers you can move around.',
+      myRoleSummary:
+        'Designed and built the entire site end-to-end — from Figma visual direction and custom Procreate lettering to React architecture and Three.js WebGL page-turn physics.',
+      contributions: [
+        {
+          title: 'Three.js WebGL Curved Page Turn',
+          detail:
+            'Built CurvedFlipLeaf.jsx using a 42×12 vertex mesh that bends dynamically along the spine, paired with html2canvas live texture capture, overflow canvas padding so the paper arcs freely, and two-stage flip audio.',
+        },
+        {
+          title: 'Interactive Scrapbook & Notebook UX',
+          detail:
+            'Implemented the 3D cover open/close animation, physical index tabs, peelable page corners, arrow-key flipping, interactive to-do card, music player, and pointer-draggable stickers & sticky notes.',
+        },
+        {
+          title: 'Editorial Case Study System',
+          detail:
+            'Structured all experience and project entries in a clean, scalable data layer (portfolio.js) powering single-page notebook spreads alongside full-screen case study readers.',
+        },
+      ],
+      challenges:
+        'Capturing live DOM pages into WebGL textures without flicker, font-weight shifts, or stretched images was the trickiest part — solved by gating frame-0 paint on texture readiness, preserving object-fit aspect ratios during cloning, and isolating per-page stacking contexts so draggable stickers stay beneath the turning leaf.',
+    },
+    note: 'You’re literally flipping through this project right now (˶ˆᗜˆ˵) — thanks for exploring my notebook!',
+  },
+  {
+    id: 'chloai',
+    index: '#002',
+    title: 'chloai',
+    subtitle: 'Hybrid RAG Portfolio Assistant (BM25 + Gemini)',
+    category: 'AI',
+    year: '2026',
+    period: 'Dec 2026',
+    role: 'AI Engineer · Solo Build',
+    status: 'Shipped',
+    featured: true,
+    thumbnail: '/figma/starburst.png',
+    isLogoThumbnail: true,
+    banner: '/figma/starburst.png',
+    isLogoBanner: true,
+    summary:
+      'A lightweight Retrieval-Augmented Generation (RAG) chatbot embedded right below my notebook so visitors and recruiters can ask anything about my work, projects, and background.',
+    highlights: [
+      'Built an automated build-time indexing pipeline (scripts/build-rag-index.mjs) chunking portfolio data, experience logs, and case studies into api/rag-index.json.',
+      'Implemented hybrid retrieval combining BM25 lexical scoring with Gemini vector embeddings so answers stay grounded even without a heavy vector DB.',
+      'Deployed as a serverless Vercel API route (/api/chat) with strict grounding instructions to prevent hallucinations and keep responses warm and concise.',
+    ],
+    tags: ['RAG', 'Gemini API', 'BM25', 'Node.js', 'Serverless', 'Vercel'],
+    links: [
+      { label: 'GitHub Repo', url: 'https://github.com/chloechuajy/portfolio/tree/main/api' },
+    ],
+    caseStudy: {
+      team: 'Solo Project',
+      problem:
+        'Recruiters and visitors often want quick, specific answers (“What did Chloe build at Vector InfoTech?” or “What’s her tech stack?”) without clicking through every single page. I wanted a fast, zero-hallucination assistant that actually knows my real projects.',
+      myRoleSummary:
+        'Built the end-to-end RAG pipeline — from build-time document chunking and hybrid search retrieval to the serverless chat endpoint and persistent notebook search bar.',
+      contributions: [
+        {
+          title: 'Automated Build-Time RAG Indexer',
+          detail:
+            'Wrote scripts/build-rag-index.mjs to parse portfolio.js, clamstank copy, and knowledge docs into structured JSON chunks on every build, optionally enriching chunks with Gemini embeddings.',
+        },
+        {
+          title: 'Hybrid BM25 + Vector Retrieval',
+          detail:
+            'Implemented a lightweight retrieval engine (api/_rag.js) combining BM25 keyword matching with cosine similarity when embeddings are available — zero external vector database overhead.',
+        },
+        {
+          title: 'Grounded Serverless Chat API',
+          detail:
+            'Built api/chat.js to inject top retrieved chunks into the prompt with strict grounding rules, paired with the persistent chloai bar and quick-prompt chips in the UI.',
+        },
+      ],
+      challenges:
+        'Keeping retrieval fast, cheap, and reliable in a static + serverless setup meant avoiding heavy managed vector databases. Pre-computing the JSON index at build time with a BM25 fallback guarantees chloai works smoothly both locally and on Vercel.',
+    },
+    note: 'Try asking chloai anything in the bar right below this notebook!',
   },
   {
     id: 'clamstank',
-    index: '#002',
-    title: 'ClamsTank',
-    subtitle: 'Crochet Brand, Craft Log & UX Case Study',
-    category: 'Crafts',
+    index: '#003',
+    title: 'clamstank',
+    subtitle: 'Rebranding My Crochet Account',
+    category: 'Design',
     year: '2026',
-    period: '2026 – Present',
-    role: 'Maker & Designer',
-    status: 'In Progress',
+    period: 'Nov 2026',
+    role: 'Brand & Visual Designer · Procreate, Figma',
+    status: 'Completed',
     featured: true,
+    thumbnail: '/assets/clamstank/logo-yellow-bg.jpg',
+    isLogoThumbnail: false,
+    banner: '/assets/clamstank/hero-phone-ig.png',
+    bannerPair: ['/assets/clamstank/mascot.png', '/assets/clamstank/wordmark-final.png'],
+    isLogoBanner: false,
     summary:
-      'My personal crochet account turned digital case study — documenting handmade pieces, visual branding, pattern experiments, and storytelling.',
+      'Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!',
     highlights: [
-      'Exploring how tactile craft storytelling translates into a warm, editorial web experience.',
-      'Developing cohesive visual identity, photography direction, and color palettes for handmade drops.',
-      'Documenting stitch experiments, yarn pairings, and behind-the-scenes making processes.',
+      'Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.',
+      'Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!',
+      'Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.',
     ],
-    tags: ['Crochet', 'Brand Identity', 'Case Study', 'UI/UX', 'Figma'],
+    tags: ['Brand Identity', 'Procreate', 'Figma', 'Illustration', 'Visual Direction'],
     links: [
-      { label: 'Case Study (WIP)', url: '#' },
+      { label: '@clamstank on IG', url: 'https://instagram.com/clamstank' },
     ],
-    note: 'My favorite overlap between physical making and digital design.',
+    caseStudy: {
+      layout: 'clamstank',
+    },
+    note: 'clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!',
   },
   {
-    id: 'rag-assistant',
-    index: '#003',
-    title: 'Internal RAG Knowledge Chatbot',
-    subtitle: 'Enterprise Retrieval-Augmented Generation Prototype',
-    category: 'Engineering',
+    id: 'medical-vqa',
+    index: '#004',
+    title: 'Medical VQA — X-Ray AI',
+    subtitle: 'Multimodal Radiograph Understanding with Grounding & Verification',
+    category: 'AI',
     year: '2026',
-    period: 'Jan 2026 – Jun 2026',
-    role: 'Sales & AI Solutions Intern @ Vector Infotech',
+    period: 'Aug 2026 – Nov 2026',
+    role: 'AI / ML Engineer · NTU IE4422',
+    status: 'Completed',
+    featured: true,
+    thumbnail: '/assets/medvqa-dental.png',
+    isLogoThumbnail: false,
+    banner: '/assets/medvqa-dental.png',
+    isLogoBanner: false,
+    summary:
+      'A multimodal X-ray VQA system pairing LoRA fine-tuned Qwen2.5-VL-3B specialists with YOLO + ConvNeXt grounding and a PPO verification critic.',
+    highlights: [
+      'Fine-tuned Qwen2.5-VL-3B via LoRA on DENTEX & MSK X-rays — raising dental accuracy from 20.3% to 62.9% (vs. LLaVA-Med 35.5%).',
+      'Paired VLMs with YOLOv8m (0.955 mAP@0.50), YOLO11s, and ConvNeXt-Tiny to ground bounding boxes in anatomical evidence.',
+      'Built a PPO critic (Accept / Reground / Reroute / Abstain) lifting accuracy from 58.4% to 82.4% and cutting hallucinations to 1.3%.',
+    ],
+    tags: ['Qwen2.5-VL', 'LoRA', 'PPO / RL', 'YOLO', 'ConvNeXt', 'PyTorch'],
+    links: [],
+    caseStudy: {
+      team: '6-member NTU EEE IE4422 Team (Group 4)',
+      problem:
+        'In after-hours emergency departments and general dental clinics, frontline clinicians often interpret radiographs without an on-site radiologist — unaided fracture sensitivity averages 64.8% and general dentists miss up to 61% of proximal caries. Existing detection models cannot answer follow-up questions, while general medical VLMs like LLaVA-Med can hallucinate without verifiable visual evidence.',
+      myRoleSummary:
+        'Working with our IE4422 team and industry stakeholder Dr. Arvind Channarayapatna Srinivasa (Lead Data Scientist, A*STAR), we designed, trained, and rigorously evaluated dual Dental and MSK multimodal pipelines plus an interactive prototype interface.',
+      contributions: [
+        {
+          title: 'Domain-Specific VLM Specialists (LoRA)',
+          detail:
+            'Fine-tuned Qwen2.5-VL-3B-Instruct with frozen vision encoder and LoRA adapters (r=16, α=32, 29.9M trainable params) on 1,389 DENTEX dental radiographs (3,578 test QA pairs) and 5,509 MSK radiographs (OrthoFrac-XR + FracAtlas).',
+        },
+        {
+          title: 'Visual Grounding & CV Verification Tools',
+          detail:
+            'Trained dedicated YOLOv8m (0.955 mAP@0.50 tooth numbering) and YOLO11s detectors alongside ConvNeXt-Tiny classifiers to cross-check and re-ground VLM bounding boxes against anatomical evidence.',
+        },
+        {
+          title: 'PPO Selective Verification Critic',
+          detail:
+            'Developed a Proximal Policy Optimisation critic selecting Accept, Reground, Reroute, or Abstain — raising dental accepted-answer accuracy from 58.4% to 82.4% (at 78.5% coverage), dropping missing-tooth hallucinations from 10.4% to 1.3%, and blocking 100% of blank/noise-image hallucinations.',
+        },
+      ],
+      gallery: [
+        {
+          src: '/assets/medvqa-arch.png',
+          caption:
+            'Overall System Architecture — Router dispatches radiographs to Dental or MSK Qwen2.5-VL + YOLO + ConvNeXt specialists, followed by a PPO verification critic.',
+        },
+        {
+          src: '/assets/medvqa-nearmiss.png',
+          caption:
+            'Visual Grounding Error Analysis — comparing expert annotation (green) vs. VLM prediction (red) highlighted why independent YOLO re-grounding is critical for clinical reliability.',
+        },
+      ],
+      challenges:
+        'While the Dental specialist showed large gains across accuracy, grounding, and hallucination reduction, the MSK specialist struggled with fracture sensitivity (28.57%) and localisation (0.212 mAP@0.50) due to high anatomical variability, class imbalance, and a frozen vision encoder. Blank-image and swapped-image stress tests also revealed that VLMs can still lean on question patterns — underscoring why independent visual verification and honest reporting of failure cases matter in clinical AI.',
+    },
+    note: 'Built for NTU IE4422 Multimodal Large Language Models — huge thanks to our stakeholder Dr. Arvind Channarayapatna Srinivasa (A*STAR), instructor Dr. Supraja, and my Group 4 teammates Lucia, Dylan, Menujaa, Sriya, and Sharmayn!',
+  },
+  {
+    id: 'ntu-stars',
+    index: '#005',
+    title: 'NTU STARS Case Study',
+    subtitle: 'Course Registration UX Redesign · DV2008',
+    category: 'Design',
+    year: '2026',
+    period: 'Aug 2026 – Nov 2026',
+    role: 'UI/UX Designer · NTU DV2008',
+    status: 'Completed',
+    featured: true,
+    thumbnail: '/assets/ntu-logo.png',
+    isLogoThumbnail: true,
+    banner: '/assets/ntu-stars-proto.png',
+    isLogoBanner: false,
+    summary:
+      'Redesigning NTU’s STARS course registration planner around how students actually compare indexes, spot timetable clashes, and read course info.',
+    highlights: [
+      'Surveyed 46 NTU students via affinity mapping — 57% found checking timetable fit hardest and only 22% found STARS efficient.',
+      'Designed hover index previews (dashed PREVIEW tiles), instant CLASH states, and split-screen course details with no tab-switching.',
+      'Refined the visual system with NTU Navy & Red, calm status colors, and Lato typography; both usability testers preferred it over original STARS.',
+    ],
+    tags: ['Figma', 'UI/UX Design', 'User Research', 'Prototyping', 'Usability Testing'],
+    links: [
+      {
+        label: 'Try Prototype',
+        url: 'https://www.figma.com/proto/vlVOymep4gLgiFkhgZhhlI/DA3000-A3-Submission?node-id=2-8145&p=f&t=c9gTRwjyNl7Ougu7-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+      },
+    ],
+    caseStudy: {
+      layout: 'ntu-stars',
+      team: '4-member NTU DV2008 Team',
+      prototypeUrl:
+        'https://www.figma.com/proto/vlVOymep4gLgiFkhgZhhlI/DA3000-A3-Submission?node-id=2-8145&p=f&t=c9gTRwjyNl7Ougu7-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
+      myRoleSummary:
+        'Analyzed the 46-student survey results and turned them into the key findings that set our direction. Created the low-fidelity prototypes for our concepts and the storyboard for the walkthrough idea. Defined the visual design choices (color & typography), co-built the split-screen pages with Zhi Yuan, and mapped the end-to-end user flow.',
+    },
+    note: 'Built for NTU DV2008 — huge thanks to my groupmates Hau Zhi Yuan, Yong Hui Qi, and Thong Shi Ting, our DV2008 lecturer and classmates, and the 46 NTU students who shared their feedback!',
+  },
+  {
+    id: 'deciwise',
+    index: '#006',
+    title: 'DeciWise',
+    subtitle: 'AI-Powered Leadership & Crisis Simulation Platform',
+    category: 'Tech',
+    year: '2025',
+    period: 'Aug 2025 – Nov 2025',
+    role: 'Backend Engineer · NTU DIP08',
     status: 'Shipped',
     featured: true,
+    thumbnail: '/assets/deciwise-logo.png',
+    logo: '/assets/deciwise-logo.png',
+    isLogoThumbnail: true,
+    banner: '/assets/deciwise-flowchart.png',
+    isLogoBanner: false,
     summary:
-      'Contributed to an internal RAG chatbot prototype enabling fast organisational knowledge retrieval across technical and business documents.',
+      'An AI-powered crisis simulation platform where trainers prompt branching scenarios (GPT-4o mini + Gemini 2.5 Flash) and evaluate trainees via psychology-backed analytical reports.',
     highlights: [
-      'Worked directly with Python-based AI source code to support retrieval-augmented generation workflows.',
-      'Supported API integration, endpoint testing via Postman, and containerisation with Docker.',
-      'Translated complex AI architecture into clear client-facing technical proposals and solution decks.',
+      'Designed and set up the MongoDB database schema storing nested scenario nodes, trainee playthroughs, user accounts, and analytics.',
+      'Built Python Flask backend APIs powering User Authentication, the Admin Dashboard, and the Scenario/Playthrough Interface.',
+      'Engineered the Backend Analytic Engine & Report Interface capturing decision time and 5 psychological dimensions for downloadable PDF reports.',
     ],
-    tags: ['Python', 'RAG', 'Docker', 'Postman', 'APIs'],
-    links: [],
-    note: 'Bridged client conversations with real hands-on Python & Docker implementation.',
+    tags: ['Python', 'Flask', 'MongoDB', 'React', 'GPT-4o mini', 'Gemini', 'Postman'],
+    links: [
+      { label: 'GitHub Repo', url: 'https://github.com/zywork82/dip08/tree/submission_branch' },
+    ],
+    caseStudy: {
+      team: '7-member NTU EEE DIP Team (Group DIP08)',
+      problem:
+        'Traditional leadership and crisis-management workshops are expensive, difficult to scale, and rely on static case studies with limited psychological grounding. Trainers needed a flexible way to author custom branching scenarios and measure how trainees actually make decisions under pressure — without spending weeks building simulations by hand.',
+      myRoleSummary:
+        'I served as Backend Engineer, owning the core data layer, authentication, server-side endpoints, and the behavioral analytics & reporting pipeline that turns raw trainee choices into structured psychological profiles.',
+      contributions: [
+        {
+          title: 'Database Architecture (MongoDB)',
+          detail:
+            'Designed and configured the document-based MongoDB schema across scenarios, nested scenarioNodes, users, and analytics collections to support dynamic branching decision trees.',
+        },
+        {
+          title: 'Analytic Engine & Report Backend',
+          detail:
+            'Built the backend logic capturing per-choice response times and scoring 5 psychological dimensions (Bias Profile, Risk Tolerance, Time vs. Relationship Orientation, Analytical Depth, Critical Thinking) for radar charts and downloadable PDF reports.',
+        },
+        {
+          title: 'Core Flask APIs & User Auth',
+          detail:
+            'Developed Python Flask endpoints powering Admin & Trainee authentication (with password hashing), the Admin Dashboard, and the Scenario/Playthrough interface, validated end-to-end with Postman.',
+        },
+      ],
+      video: {
+        eyebrow: '03 · Product Overview & Demo',
+        embedUrl:
+          'https://drive.google.com/file/d/1KROUhp7-8wuCEXKmAuyVntKh3ZdzwGTO/preview',
+        caption:
+          'DeciWise promo & product demo — showcasing how the platform works, from AI scenario generation and branching playthroughs to psychological profile reports.',
+      },
+      challenges:
+        'Early versions stored full base64 AI-generated images inside MongoDB documents, quickly hitting Atlas storage limits and slowing API calls. Moving generated images to temporary server-hosted URLs alongside client-side localforage caching kept payloads lightweight and made the demo smooth end-to-end.',
+    },
+    note: 'Built for NTU IM3180 Design & Innovation Project — huge thanks to our supervisor, Assoc. Prof. Andy Khong Wai Hoong, and my DIP08 groupmates Yee Ann, Wei Feng, Hui Qi, Zhi Yu, Sriya, and Zixuan for building this together!',
   },
   {
-    id: 'greenology-apex',
-    index: '#004',
-    title: 'Greenology × Apex Harmony',
-    subtitle: 'Therapeutic Plant Environment Design',
-    category: 'Design',
-    year: '2021',
-    period: 'Feb 2021 – Jun 2021',
-    role: 'Design Researcher',
-    status: 'Archived',
-    featured: false,
-    summary:
-      'A collaborative human-centered design project creating a sensory plant environment to support cognitive stimulation and well-being for dementia residents.',
-    highlights: [
-      'Collaborated in a 21-person team to design an accessible, calming biophilic space.',
-      'Researched 4 plant varieties for sensory and cognitive benefits, validated with Greenology experts.',
-      'Synthesized market research and expert feedback into actionable spatial design recommendations.',
-    ],
-    tags: ['Design Research', 'Human-Centered Design', 'Biophilic Space'],
-    links: [],
-    note: 'Early project that sparked my love for empathetic, research-backed design.',
-  },
-  {
-    id: 'ux-placeholder',
-    index: '#005',
-    title: 'Campus Companion App Redesign',
-    subtitle: 'UI/UX Design Study (Editable Template)',
+    id: 'mushmellow',
+    index: '#007',
+    title: 'mushmellow',
+    subtitle: '3D Product Redesign of the IKEA TJINGA Clock',
     category: 'Design',
     year: '2025',
-    period: '2025',
-    role: 'Product Designer',
-    status: 'Template',
-    featured: false,
+    period: 'Aug 2025 – Nov 2025',
+    role: 'Industrial & 3D Designer · NTU DA3000',
+    status: 'Completed',
+    featured: true,
+    thumbnail: '/assets/mushmellow/mushmellow-poster.png',
+    isLogoThumbnail: false,
+    banner: '/assets/mushmellow/mushmellow-board.png',
+    isLogoBanner: false,
     summary:
-      'Placeholder entry for your next UI/UX or Google UX Certificate case study — edit src/data/portfolio.js to swap in your own screens, findings, and Figma link.',
+      'Deconstructing and reimagining the IKEA TJINGA alarm clock in 3D CAD — from syntactic, pragmatic & semantic analysis to a soft, mushroom-inspired bedside clock.',
     highlights: [
-      'Conducted user interviews and usability testing to streamline everyday student workflows.',
-      'Created wireframes, interactive Figma prototypes, and a reusable component library.',
-      'Replace these bullets with your own design project details whenever you are ready!',
+      'Disassembled and modeled every internal component of the IKEA TJINGA clock in 3D CAD for a full exploded Syntactic Analysis.',
+      'Conducted Pragmatic (ergonomics) and Semantic (context, form, spirit) audits, followed by 6 progressive 3D form deformations.',
+      'Designed mushmellow — a butter-yellow & baby-pink mushroom silhouette crafted as a comforting, safe bedside companion.',
     ],
-    tags: ['Figma', 'UI/UX Design', 'Prototyping', 'User Research'],
-    links: [
-      { label: 'Figma Prototype', url: '#' },
-    ],
-    note: 'Tip: copy any object in src/data/portfolio.js to archive a new project in 30 seconds.',
+    tags: ['3D Modeling', 'Autodesk Inventor', 'Product Design', 'Ergonomics', 'Industrial Design'],
+    links: [],
+    caseStudy: {
+      layout: 'mushmellow',
+    },
+    note: 'Built for NTU DA3000 — loved taking a simple IKEA clock apart piece by piece and turning it into something soft and joyful!',
   },
 ];
 
