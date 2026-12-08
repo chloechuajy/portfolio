@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T11:51:01.910Z",
+  "generatedAt": "2026-12-08T11:55:04.181Z",
   "embeddingModel": null,
-  "chunkCount": 59,
+  "chunkCount": 58,
   "chunks": [
     {
       "id": "portfolio-profile",
@@ -142,13 +142,6 @@
       "category": "Extras",
       "title": "What Chloe's Currently Working On",
       "text": "currently.txt:\n- final year IEM @ NTU (graduating 2027)\n- building my project archive & FYP\n- exploring AI/RAG + human-centered UX\n\nafter-hours.txt:\n- crocheting plushies for @clamstank\n- curating cozy coding playlists\n- hunting for good matcha & stationery\n\nWork-in-progress tracker:\n- ClamsTank crochet case study (Crafts & Design, in-progress, 65%): Photographing yarn textures & writing up the brand story.\n- This notebook project archive (Code & Design, in-progress, 85%): Filling in past school & personal projects one page at a time.\n- Next crochet pattern experiment (Crafts, exploring, 25%): Testing pastel pink + sage green colorwork swatches.\n- Refresh resume & GitHub READMEs (Career, exploring, 40%): Cleaning up repos and adding screenshots from DeciWise.\n\nPhoto memory: summer exchange in korea!"
-    },
-    {
-      "id": "portfolio-songs",
-      "source": "Fav Songs",
-      "category": "Extras",
-      "title": "Chloe's Favorite Songs on Repeat",
-      "text": "Chloe's favorite songs on repeat:\n- \"Selfless\" by The Strokes (all-time favorite): The guitar riff & vocals hit every single time — forever on repeat.\n- \"Glue Song\" by beabadoobee (cozy crochet afternoon): Soft, sweet, and instant calm while sketching or stitching.\n- \"From The Start\" by Laufey (late-night Figma sessions): Bossa nova warmth that makes debugging feel way less stressful.\n- \"Japanese Denim\" by Daniel Caesar (rainy Singapore bus rides): Timeless comfort track — always on repeat.\n- \"Super Shy\" by NewJeans (coding sprint energy): Instant tempo boost when shipping features before a deadline."
     },
     {
       "id": "editorial-ntu-stars-0",

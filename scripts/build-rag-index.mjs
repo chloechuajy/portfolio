@@ -129,7 +129,6 @@ async function extractPortfolioChunks() {
     CERTIFICATIONS = [],
     SKILL_GROUPS = [],
     WIP_PROJECTS = [],
-    FAV_SONGS = [],
     NOTE_CARDS = [],
     ABOUT_PHOTO,
   } = data;
@@ -316,21 +315,6 @@ async function extractPortfolioChunks() {
       ]
         .filter(Boolean)
         .join('\n\n'),
-    });
-  }
-
-  if (FAV_SONGS.length) {
-    chunks.push({
-      id: 'portfolio-songs',
-      source: 'Fav Songs',
-      category: 'Extras',
-      title: "Chloe's Favorite Songs on Repeat",
-      text: [
-        "Chloe's favorite songs on repeat:",
-        ...FAV_SONGS.map(
-          (s) => `- "${s.title}" by ${s.artist} (${s.mood}): ${s.note}`
-        ),
-      ].join('\n'),
     });
   }
 
