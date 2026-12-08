@@ -3836,8 +3836,6 @@ button {
   height: auto;
   width: 100%;
   max-width: 1180px;
-  max-height: 820px;
-  margin: auto 0;
   padding: 14px 28px 12px;
   display: flex;
   flex-direction: column;
@@ -4034,6 +4032,8 @@ button {
 /* Open Notebook Tabs: physically tucked underneath the right edge of .open-book-cover */
 .open-notebook-assembly {
   padding-right: 44px;
+  max-height: 660px;
+  margin: auto 0;
 }
 
 .open-book-cover {

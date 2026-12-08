@@ -203,8 +203,10 @@ export default function App() {
     const shellWidth = Math.min(1180, vw);
     const openLeft = (vw - shellWidth) / 2 + 28;
     const openWidth = shellWidth - 56 - 44;
-    const openTop = 14 + 54 + 10;
-    const openHeight = vh - openTop - 10 - 57 - 12 - 28;
+    const availTop = 14 + 54 + 10;
+    const availHeight = vh - availTop - 10 - 57 - 12 - 28;
+    const openHeight = Math.min(660, availHeight);
+    const openTop = availTop + (availHeight - openHeight) / 2;
 
     const rect = lastCoverRectRef.current || {
       left: (vw - 300) / 2,
@@ -383,8 +385,10 @@ export default function App() {
     const shellWidth = Math.min(1180, vw);
     const openLeft = (vw - shellWidth) / 2 + 28;
     const openWidth = shellWidth - 56 - 44;
-    const openTop = 14 + 54 + 10;
-    const openHeight = vh - openTop - 10 - 57 - 12 - 28;
+    const availTop = 14 + 54 + 10;
+    const availHeight = vh - availTop - 10 - 57 - 12 - 28;
+    const openHeight = Math.min(660, availHeight);
+    const openTop = availTop + (availHeight - openHeight) / 2;
 
     const targetSpineX = openLeft + openWidth / 2;
     const targetCenterY = openTop + openHeight / 2;
