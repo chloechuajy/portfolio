@@ -7607,3 +7607,490 @@ button {
   line-height: 1.22;
   color: #5a4314;
 }
+
+/* ==========================================================================
+   IPAD & MOBILE RESPONSIVE COMPATIBILITY
+   ========================================================================== */
+
+@supports (height: 100dvh) {
+  .figma-landing,
+  .open-stage {
+    height: 100dvh;
+  }
+}
+
+/* Tier 1: iPad Landscape (901px – 1120px, e.g. 1024x768) — keep 2-page spread */
+@media (max-width: 1120px) {
+  .figma-shell {
+    padding: 16px 20px 12px;
+  }
+
+  .open-shell {
+    padding: 12px 18px 10px;
+    gap: 8px;
+  }
+
+  .centered-hero {
+    gap: clamp(20px, 3vw, 44px);
+  }
+
+  .hero-name-word {
+    font-size: clamp(64px, 7.6vw, 100px);
+  }
+
+  .spread-page {
+    padding: 20px 22px 10px;
+  }
+
+  .spread-page-left {
+    padding-right: 26px;
+  }
+
+  .spread-page-right {
+    padding-left: 26px;
+  }
+
+  .contact-letter-body {
+    font-size: 16px;
+  }
+
+  .contact-wave-img {
+    width: 205px;
+  }
+
+  .contact-ranchu-stamp {
+    width: 128px;
+  }
+
+  .contact-links-page {
+    padding-bottom: 115px;
+  }
+}
+
+/* Tier 2: iPad Portrait & Tablets (<= 900px, e.g. 768x1024) — stacked notebook */
+@media (max-width: 900px) {
+  .figma-landing,
+  .open-stage {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: flex-start;
+  }
+
+  .figma-shell {
+    flex: 1 0 auto;
+    padding: 16px 20px 18px;
+    gap: 18px;
+    justify-content: space-between;
+  }
+
+  .open-shell {
+    flex: 1 0 auto;
+    padding: 12px 18px 18px;
+    gap: 14px;
+  }
+
+  /* Landing cover: single centered vertical stack */
+  .centered-hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    justify-items: center;
+    padding: 6px 0;
+  }
+
+  .hero-flank-left,
+  .hero-flank-right {
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+
+  .hero-name-word {
+    font-size: clamp(56px, 11vw, 84px);
+    line-height: 0.92;
+  }
+
+  .hero-centerpiece {
+    margin: 4px 0;
+  }
+
+  .centered-starburst-wrap {
+    width: min(360px, 84vw);
+    height: min(360px, 84vw);
+  }
+
+  .closed-journal-with-tabs {
+    transform: none;
+  }
+
+  .figma-notebook-stage {
+    width: min(260px, 64vw);
+  }
+
+  .figma-chips {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Open notebook: horizontal index tabs on top, pages stacked cleanly */
+  .open-notebook-assembly {
+    flex: none;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    flex-direction: column;
+    padding-right: 0;
+    gap: 0;
+  }
+
+  .index-tabs {
+    position: static;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 8px;
+    margin-bottom: -2px;
+    z-index: 4;
+  }
+
+  .index-tab {
+    flex: 1 1 0;
+    max-width: 132px;
+    width: auto;
+    height: auto;
+    min-height: 38px;
+    flex-direction: row;
+    justify-content: center;
+    border: 1.5px solid var(--tab-border);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 7px 10px;
+    transform: translateY(3px);
+  }
+
+  .index-tab.is-active {
+    transform: translateY(0);
+  }
+
+  .index-tab-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 16px;
+  }
+
+  .open-book-cover {
+    flex: none;
+    height: auto;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  .open-leather-clasp,
+  .book-spine-gutter,
+  .page-corner-peel {
+    display: none;
+  }
+
+  .spread-book {
+    flex: none;
+    flex-direction: column;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .spread-half {
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .spread-half-left {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .spread-half-right {
+    border-radius: 0 0 10px 10px;
+    border-top: 1.5px dashed var(--rule-color);
+  }
+
+  .spread-page,
+  .spread-page-left,
+  .spread-page-right {
+    height: auto;
+    padding: 22px 24px 14px;
+  }
+
+  .spread-scroll {
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .page-footer {
+    margin-top: 18px;
+  }
+
+  /* Page 2 (About Right): keep draggable items cleanly in flow on touch devices */
+  .page2-about-right {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .page2-todo-top {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .page2-bottom-overlap {
+    width: 100%;
+    max-width: 440px;
+    margin-top: 4px;
+  }
+
+  .page2-hangyodon-draggable,
+  .page2-about-right .yellow-sticky-compact {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 4px auto;
+  }
+
+  /* Page 3 (Work Left): keep sticky note & Smiski cleanly below cards */
+  .work-left-page {
+    min-height: auto !important;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-left-sticky,
+  .work-smiski-draggable {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    margin: 14px auto 4px;
+  }
+
+  /* Page 5 & 6 (Projects) */
+  .project-entry-sheet {
+    height: auto;
+  }
+
+  /* Page 7 & 8 (Contact) */
+  .contact-letter-page {
+    min-height: auto;
+    padding: 18px 8px 10px;
+  }
+
+  .contact-links-page {
+    min-height: auto;
+    padding: 20px 8px 16px;
+    gap: 22px;
+  }
+
+  /* Chloai bar & popover */
+  .chloai-panel {
+    max-height: 50vh;
+  }
+
+  /* Case study modal: responsive grids & spacing */
+  .case-study-paper {
+    padding: 26px 22px 44px;
+  }
+
+  .stars-grid-2,
+  .stars-refinements-grid,
+  .stars-quotes-grid,
+  .cs-metrics-grid,
+  .clam-grid-2,
+  .clam-brand-grid,
+  .clam-deliverables-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .stars-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Tier 3: Mobile Phones (<= 560px, e.g. iPhone 390x844) */
+@media (max-width: 560px) {
+  .figma-shell {
+    padding: 12px 14px 14px;
+    gap: 14px;
+  }
+
+  .open-shell {
+    padding: 10px 12px 14px;
+    gap: 10px;
+  }
+
+  .figma-header {
+    gap: 10px;
+  }
+
+  .custom-logo-img {
+    height: 36px;
+  }
+
+  .editorial-nav {
+    gap: 14px;
+  }
+
+  .editorial-nav-link {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .email-copy-popover {
+    right: -52px;
+    max-width: calc(100vw - 24px);
+    padding: 7px 9px 7px 10px;
+    gap: 8px;
+  }
+
+  .email-copy-address {
+    font-size: 12px;
+  }
+
+  .hero-name-word {
+    font-size: clamp(46px, 13.5vw, 62px);
+  }
+
+  .hero-sub-caption {
+    font-size: 13px;
+  }
+
+  .centered-starburst-wrap {
+    width: min(300px, 84vw);
+    height: min(300px, 84vw);
+  }
+
+  .figma-notebook-stage {
+    width: min(215px, 60vw);
+  }
+
+  .cover-index-tab {
+    padding: 6px 5px;
+  }
+
+  .cover-tab-label {
+    font-size: 13.5px;
+  }
+
+  .index-tabs {
+    gap: 4px;
+    padding: 0 4px;
+  }
+
+  .index-tab {
+    padding: 6px 6px;
+    min-height: 34px;
+  }
+
+  .index-tab-label {
+    font-size: 14.5px;
+  }
+
+  .open-book-cover {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .spread-page,
+  .spread-page-left,
+  .spread-page-right {
+    padding: 18px 16px 12px;
+  }
+
+  /* About page 1 & 2 on phone */
+  .page2-bottom-overlap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .page2-music-overlap {
+    position: static !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+
+  /* Work & Projects headers on phone */
+  .work-handwritten-title {
+    height: 48px;
+  }
+
+  .projects-handwritten-title {
+    height: 58px;
+  }
+
+  .archive-row-inner {
+    gap: 10px;
+  }
+
+  .archive-thumb {
+    width: 58px;
+    height: 58px;
+  }
+
+  /* Contact page 7 & 8 on phone */
+  .contact-dear-img {
+    height: 46px;
+  }
+
+  .contact-letter-body {
+    font-size: 15.5px;
+    line-height: 1.72;
+  }
+
+  .contact-signoff-img {
+    height: 36px;
+  }
+
+  .contact-wave-img {
+    width: 195px;
+  }
+
+  .contact-ranchu-stamp {
+    width: 122px;
+  }
+
+  /* Chloai bar & chips on phone */
+  .figma-chloai-bar {
+    padding: 6px 8px 6px 12px;
+  }
+
+  .figma-chloai-input {
+    font-size: 12.5px;
+    min-width: 0;
+  }
+
+  .figma-chip {
+    font-size: 11.5px;
+    padding: 5px 10px;
+  }
+
+  /* Case study modal on phone */
+  .case-study-paper {
+    padding: 20px 16px 36px;
+  }
+
+  .stars-stats-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

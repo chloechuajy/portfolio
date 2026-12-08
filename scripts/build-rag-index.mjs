@@ -2,13 +2,10 @@
 /**
  * chloai RAG Ingestion & Indexing Script
  *
- * Indexes:
- *   1. src/data/portfolio.js (profile, projects, experience, education, skills, extras)
- *   2. ../clamstank/index.html (ClamsTank crochet rebrand case study, if present)
+ * Completely rebuilds api/rag-index.json from scratch using:
+ *   1. src/data/portfolio.js (profile, work log, projects + full case studies, experience, education, skills, extras)
+ *   2. src/components/CaseStudyView.jsx (editorial case studies: NTU STARS, clamstank, mushmellow)
  *   3. knowledge/*.{pdf,md,txt} (PDF resume, FYP notes, custom Q&A; ignores README.md)
- *
- * Outputs:
- *   api/rag-index.json (chunks + optional Gemini embeddings)
  */
 
 import fs from 'node:fs/promises';
@@ -20,11 +17,11 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const KNOWLEDGE_DIR = path.join(ROOT, 'knowledge');
-const CLAMSTANK_HTML = path.resolve(ROOT, '..', 'clamstank', 'index.html');
+const CASE_STUDY_JSX = path.join(ROOT, 'src', 'components', 'CaseStudyView.jsx');
 const OUTPUT_FILE = path.join(ROOT, 'api', 'rag-index.json');
 
 // ---------------------------------------------------------------------------
-// Load .env.local / .env (no external dotenv dependency needed)
+// Load .env.local / .env
 // ---------------------------------------------------------------------------
 async function loadEnvFiles() {
   for (const filename of ['.env.local', '.env']) {
@@ -54,10 +51,14 @@ async function loadEnvFiles() {
   }
 }
 
+function cleanHighlightMarkup(str) {
+  return String(str || '').replace(/==([^=]+)==/g, '$1');
+}
+
 // ---------------------------------------------------------------------------
 // Text chunking (paragraph/sentence aware with overlap)
 // ---------------------------------------------------------------------------
-function chunkText(text, { maxChars = 700, overlap = 120 } = {}) {
+function chunkText(text, { maxChars = 750, overlap = 120 } = {}) {
   const cleaned = text.replace(/\r\n/g, '\n').replace(/[ \t]+/g, ' ').trim();
   if (!cleaned) return [];
   if (cleaned.length <= maxChars) return [cleaned];
@@ -86,7 +87,6 @@ function chunkText(text, { maxChars = 700, overlap = 120 } = {}) {
     if (para.length <= maxChars) {
       current = current ? `${current}\n\n${para}` : para;
     } else {
-      // Split long paragraph by sentences
       const sentences = para.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [para];
       for (const sentence of sentences) {
         const s = sentence.trim();
@@ -99,7 +99,6 @@ function chunkText(text, { maxChars = 700, overlap = 120 } = {}) {
             flushCurrent();
             current = tail ? `${tail} ${s}` : s;
           } else {
-            // Hard split extremely long sentence
             for (let i = 0; i < s.length; i += maxChars - overlap) {
               chunks.push(s.slice(i, i + maxChars).trim());
             }
@@ -116,13 +115,14 @@ function chunkText(text, { maxChars = 700, overlap = 120 } = {}) {
 // Source 1: src/data/portfolio.js
 // ---------------------------------------------------------------------------
 async function extractPortfolioChunks() {
-  const portfolioUrl = pathToFileURL(path.join(ROOT, 'src', 'data', 'portfolio.js')).href;
+  const portfolioUrl = `${pathToFileURL(path.join(ROOT, 'src', 'data', 'portfolio.js')).href}?t=${Date.now()}`;
   const data = await import(portfolioUrl);
   const chunks = [];
 
   const {
     PROFILE,
     PROJECTS = [],
+    WORK_ENTRIES = [],
     EDUCATION = [],
     EXPERIENCE = [],
     COMMUNITY = [],
@@ -147,7 +147,7 @@ async function extractPortfolioChunks() {
         `Name: ${PROFILE.name} (handle: ${PROFILE.handle})`,
         `Tagline: ${PROFILE.tagline}`,
         `Role: ${PROFILE.role} at ${PROFILE.school} (${PROFILE.location})`,
-        `Contact: Email ${PROFILE.email}, GitHub ${PROFILE.github}, Instagram ${PROFILE.instagram}`,
+        `Contact: Email ${PROFILE.email}, GitHub ${PROFILE.github}, LinkedIn ${PROFILE.linkedin}, Instagram ${PROFILE.instagram}`,
         '',
         ...(PROFILE.bio || []),
         '',
@@ -173,13 +173,44 @@ async function extractPortfolioChunks() {
     });
   }
 
+  // Work Log (detailed internship/role entries)
+  for (const work of WORK_ENTRIES) {
+    if (work.comingSoon) continue;
+    const text = [
+      `Role: ${work.role} at ${work.company} (${work.period}, ${work.category})`,
+      `Summary: ${cleanHighlightMarkup(work.summary)}`,
+      'Highlights:',
+      ...(work.highlights || []).map((h) => `- ${cleanHighlightMarkup(h)}`),
+      work.tags?.length ? `Tech & Areas: ${work.tags.join(', ')}` : '',
+      work.takeaway ? `Takeaway: ${work.takeaway}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    chunks.push({
+      id: `portfolio-work-${work.id}`,
+      source: `Experience · ${work.company}`,
+      category: 'Experience',
+      title: `${work.role} at ${work.company}`,
+      text,
+    });
+  }
+
+  // Experience list (skip duplicates already covered in WORK_ENTRIES if same company prefix)
+  const workCompanies = new Set(
+    WORK_ENTRIES.filter((w) => !w.comingSoon).map((w) =>
+      w.company.toLowerCase().replace(/[^a-z0-9]/g, '')
+    )
+  );
   for (let i = 0; i < EXPERIENCE.length; i++) {
     const exp = EXPERIENCE[i];
+    const norm = exp.company.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const isOverlap = [...workCompanies].some((wc) => norm.includes(wc) || wc.includes(norm));
     chunks.push({
       id: `portfolio-exp-${i}`,
       source: `Experience · ${exp.company}`,
       category: 'Experience',
-      title: `${exp.role} at ${exp.company}`,
+      title: `${exp.role} at ${exp.company}${isOverlap ? ' (Details)' : ''}`,
       text: [
         `Role: ${exp.role} at ${exp.company} (${exp.period})`,
         'Key contributions & responsibilities:',
@@ -188,25 +219,59 @@ async function extractPortfolioChunks() {
     });
   }
 
+  // Projects + full embedded case studies
   for (const proj of PROJECTS) {
     if (proj.status === 'Template') continue;
+
+    const overviewText = [
+      `Project: ${proj.title} (${proj.subtitle})`,
+      `Category: ${proj.category} | Period: ${proj.period} | Role: ${proj.role} | Status: ${proj.status}`,
+      `Summary: ${proj.summary}`,
+      'Highlights:',
+      ...(proj.highlights || []).map((h) => `- ${h}`),
+      `Tech & Tags: ${(proj.tags || []).join(', ')}`,
+      proj.links?.length
+        ? `Links: ${proj.links.map((l) => `${l.label} (${l.url})`).join(', ')}`
+        : '',
+      proj.note ? `Personal note: ${proj.note}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
     chunks.push({
       id: `portfolio-project-${proj.id}`,
       source: `Project · ${proj.title}`,
       category: 'Project',
       title: `${proj.title} — ${proj.subtitle}`,
-      text: [
-        `Project: ${proj.title} (${proj.subtitle})`,
-        `Category: ${proj.category} | Period: ${proj.period} | Role: ${proj.role} | Status: ${proj.status}`,
-        `Summary: ${proj.summary}`,
-        'Highlights:',
-        ...(proj.highlights || []).map((h) => `- ${h}`),
-        `Tech & Tags: ${(proj.tags || []).join(', ')}`,
-        proj.note ? `Personal note: ${proj.note}` : '',
+      text: overviewText,
+    });
+
+    const cs = proj.caseStudy;
+    if (cs && (cs.problem || cs.myRoleSummary || cs.contributions?.length || cs.challenges)) {
+      const csText = [
+        `${proj.title} — Detailed Case Study`,
+        cs.team ? `Team: ${cs.team}` : '',
+        cs.problem ? `Problem: ${cs.problem}` : '',
+        cs.myRoleSummary ? `Chloe's Role: ${cs.myRoleSummary}` : '',
+        cs.contributions?.length
+          ? `Contributions:\n${cs.contributions.map((c) => `- ${c.title}: ${c.detail}`).join('\n')}`
+          : '',
+        cs.challenges ? `Challenges & Learnings: ${cs.challenges}` : '',
       ]
         .filter(Boolean)
-        .join('\n'),
-    });
+        .join('\n\n');
+
+      const csPieces = chunkText(csText, { maxChars: 800, overlap: 120 });
+      csPieces.forEach((piece, idx) => {
+        chunks.push({
+          id: `portfolio-project-${proj.id}-cs-${idx}`,
+          source: `Case Study · ${proj.title}`,
+          category: 'Case Study',
+          title: `${proj.title} Case Study (Part ${idx + 1})`,
+          text: piece,
+        });
+      });
+    }
   }
 
   if (SKILL_GROUPS.length) {
@@ -273,50 +338,77 @@ async function extractPortfolioChunks() {
 }
 
 // ---------------------------------------------------------------------------
-// Source 2: ../clamstank/index.html
+// Source 2: Editorial case studies inside src/components/CaseStudyView.jsx
 // ---------------------------------------------------------------------------
-function stripHtml(html) {
-  return html
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<\/(p|div|h1|h2|h3|li|section|figcaption)>/gi, '\n')
+function stripJsxToText(jsx) {
+  return jsx
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, ' ')
+    .replace(/\{[^}]*\}/g, ' ')
+    .replace(/<\/(p|div|h1|h2|h3|li|section|figcaption|blockquote|cite)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/&apos;/g, "'")
+    .replace(/&ldquo;|&rdquo;|&quot;/g, '"')
     .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
     .replace(/&nbsp;/g, ' ')
-    .replace(/&#39;/g, "'")
-    .replace(/&quot;/g, '"')
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
 
-async function extractClamstankChunks() {
+async function extractCaseStudyJsxChunks() {
+  const chunks = [];
+  let src = '';
   try {
-    const html = await fs.readFile(CLAMSTANK_HTML, 'utf8');
-    const mainMatch = html.match(/<main>([\s\S]*?)<\/main>/i);
-    const body = mainMatch ? mainMatch[1] : html;
-    const sections = [...body.matchAll(/<section[^>]*>([\s\S]*?)<\/section>/gi)];
-
-    const rawSections = sections
-      .map((m) => stripHtml(m[1]))
-      .filter((t) => t.length > 40);
-
-    const fullText = rawSections.join('\n\n');
-    const pieces = chunkText(fullText, { maxChars: 700, overlap: 100 });
-
-    return pieces.map((text, idx) => ({
-      id: `clamstank-${idx}`,
-      source: 'ClamsTank Case Study',
-      category: 'Case Study',
-      title: `ClamsTank Crochet Rebrand (Part ${idx + 1})`,
-      text: `ClamsTank (@clamstank) crochet brand rebrand case study:\n${text}`,
-    }));
+    src = await fs.readFile(CASE_STUDY_JSX, 'utf8');
   } catch {
-    return [];
+    return chunks;
   }
+
+  const layouts = [
+    {
+      key: 'ntu-stars',
+      marker: "project.caseStudy?.layout === 'ntu-stars'",
+      nextMarker: "project.caseStudy?.layout === 'clamstank'",
+      source: 'Case Study · NTU STARS',
+      prefix: 'NTU STARS Course Registration UX Redesign (DV2008) Case Study:\n',
+    },
+    {
+      key: 'clamstank',
+      marker: "project.caseStudy?.layout === 'clamstank'",
+      nextMarker: "project.caseStudy?.layout === 'mushmellow'",
+      source: 'Case Study · clamstank',
+      prefix: 'clamstank (@clamstank) Crochet Account Rebrand Case Study:\n',
+    },
+    {
+      key: 'mushmellow',
+      marker: "project.caseStudy?.layout === 'mushmellow'",
+      nextMarker: '{/* Section: TL;DR */}',
+      source: 'Case Study · mushmellow',
+      prefix: 'mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\n',
+    },
+  ];
+
+  for (const layout of layouts) {
+    const start = src.indexOf(layout.marker);
+    const end = src.indexOf(layout.nextMarker, start + 1);
+    if (start === -1 || end === -1) continue;
+
+    const block = src.slice(start + layout.marker.length, end);
+    const cleaned = stripJsxToText(block);
+    const pieces = chunkText(cleaned, { maxChars: 750, overlap: 100 });
+
+    pieces.forEach((piece, idx) => {
+      chunks.push({
+        id: `editorial-${layout.key}-${idx}`,
+        source: layout.source,
+        category: 'Case Study',
+        title: `${layout.source} (Part ${idx + 1})`,
+        text: `${layout.prefix}${piece}`,
+      });
+    });
+  }
+
+  return chunks;
 }
 
 // ---------------------------------------------------------------------------
@@ -388,7 +480,6 @@ async function embedTexts(texts, apiKey) {
   for (const model of models) {
     try {
       const embeddings = [];
-      // Batch in groups of 20
       const batchSize = 20;
       for (let i = 0; i < texts.length; i += batchSize) {
         const batch = texts.slice(i, i + batchSize);
@@ -430,13 +521,13 @@ async function embedTexts(texts, apiKey) {
 async function main() {
   await loadEnvFiles();
 
-  const [portfolioChunks, clamstankChunks, docChunks] = await Promise.all([
+  const [portfolioChunks, editorialChunks, docChunks] = await Promise.all([
     extractPortfolioChunks(),
-    extractClamstankChunks(),
+    extractCaseStudyJsxChunks(),
     extractKnowledgeFiles(),
   ]);
 
-  const allChunks = [...portfolioChunks, ...clamstankChunks, ...docChunks];
+  const allChunks = [...portfolioChunks, ...editorialChunks, ...docChunks];
 
   let embeddingModel = null;
   const apiKey = process.env.GEMINI_API_KEY;
@@ -450,7 +541,6 @@ async function main() {
       );
       embeddingModel = result.model;
       allChunks.forEach((chunk, i) => {
-        // Round to 5 decimals to keep rag-index.json compact
         chunk.embedding = result.embeddings[i].map((v) => Math.round(v * 1e5) / 1e5);
       });
       console.log(`[rag:index] Embedded ${allChunks.length} chunks using ${embeddingModel}.`);
@@ -459,7 +549,7 @@ async function main() {
     }
   } else {
     console.log(
-      '[rag:index] GEMINI_API_KEY not set — building BM25 index without vector embeddings. Add GEMINI_API_KEY to .env.local and re-run "npm run rag:index" for hybrid vector + BM25 search.'
+      '[rag:index] GEMINI_API_KEY not set — building BM25 index without vector embeddings.'
     );
   }
 
@@ -474,7 +564,7 @@ async function main() {
   await fs.writeFile(OUTPUT_FILE, JSON.stringify(payload, null, 2), 'utf8');
 
   console.log(
-    `[rag:index] Wrote ${allChunks.length} chunks (${portfolioChunks.length} portfolio, ${clamstankChunks.length} clamstank, ${docChunks.length} knowledge docs) -> api/rag-index.json`
+    `[rag:index] Wrote ${allChunks.length} chunks (${portfolioChunks.length} portfolio, ${editorialChunks.length} editorial case studies, ${docChunks.length} knowledge docs) -> api/rag-index.json`
   );
 }
 

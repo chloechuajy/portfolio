@@ -163,6 +163,15 @@ export default function App() {
       const targetIdx = TABS.findIndex((t) => t.id === targetId);
       if (targetIdx === -1) return;
 
+      // On tablet portrait & mobile (stacked single-column layout), switch tabs cleanly without 2-page WebGL curl
+      if (window.innerWidth <= 900) {
+        playStartFlipSound();
+        setFlipState(null);
+        setActiveTabId(targetId);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
       if (flipState) {
         setActiveTabId(currentId);
       }
@@ -170,7 +179,7 @@ export default function App() {
       const direction = targetIdx > currentIdx ? 'next' : 'prev';
       setFlipState({ fromId: currentId, toId: targetId, direction, ready: false });
     },
-    [activeTabId, flipState]
+    [activeTabId, flipState, playStartFlipSound]
   );
 
   const handleFlipReady = useCallback(() => {
@@ -197,6 +206,13 @@ export default function App() {
     playStartFlipSound();
     setFlipState(null);
     setCaseStudyProjectId(null);
+
+    // On tablet portrait & mobile (stacked single-column layout), close directly without 2-page horizontal zoom
+    if (window.innerWidth <= 900) {
+      setIsOpen(false);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
 
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -368,8 +384,9 @@ export default function App() {
       // Ignore history errors in restricted contexts
     }
 
-    if (!rect || rect.width === 0) {
+    if (!rect || rect.width === 0 || window.innerWidth <= 900) {
       setIsOpen(true);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
 

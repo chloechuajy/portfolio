@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T08:44:27.663Z",
+  "generatedAt": "2026-12-08T11:46:12.553Z",
   "embeddingModel": null,
-  "chunkCount": 16,
+  "chunkCount": 45,
   "chunks": [
     {
       "id": "portfolio-profile",
       "source": "About Chloe",
       "category": "Profile",
       "title": "Chloe Chua — Bio & Contact",
-      "text": "Name: Chloe Chua (handle: chloeechuajy)\nTagline: Somewhere between design, code, and crafts.\nRole: Information Engineering & Media Student at Nanyang Technological University, Singapore (Singapore)\nContact: Email chloeechuajy@gmail.com, GitHub https://github.com/chloechuajy, Instagram https://instagram.com/clamstank\n\nI'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).\nThis notebook is an archive of my journey at NTU and beyond! I chose a notebook layout because I love journaling myself — and it felt only right since this is kind of my technical journal? Hope you have fun exploring!\n\nQuick Facts:\n- Studying: B.Eng Information Engineering & Media @ NTU\n- Graduating: June 2027\n- Currently: Building my project archive & crocheting @clamstank\n- Interests: AI/RAG systems, UI/UX, crochet, good playlists"
+      "text": "Name: Chloe Chua (handle: chloeechuajy)\nTagline: Somewhere between design, code, and crafts.\nRole: Information Engineering & Media Student at Nanyang Technological University, Singapore (Singapore)\nContact: Email chloeechuajy@gmail.com, GitHub https://github.com/chloechuajy, LinkedIn https://www.linkedin.com/in/chloe-chua-b63016253, Instagram https://instagram.com/clamstank\n\nI'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).\nThis notebook is an archive of my journey at NTU and beyond! I chose a notebook layout because I love journaling myself — and it felt only right since this is kind of my technical journal? Hope you have fun exploring!\n\nQuick Facts:\n- Studying: B.Eng Information Engineering & Media @ NTU\n- Graduating: June 2027\n- Currently: Building my project archive & crocheting @clamstank\n- Interests: AI/RAG systems, UI/UX, crochet, good playlists"
     },
     {
       "id": "portfolio-education",
@@ -18,10 +18,17 @@
       "text": "Bachelor of Engineering in Information Engineering and Media at Nanyang Technological University, Singapore (Aug 2023 – Jun 2027). Relevant areas: Software Development · Data Analytics · Machine Learning · UI/UX Design\n\nCertifications: Google Data Analytics Professional Certificate, Google UX Design Professional Certificate."
     },
     {
+      "id": "portfolio-work-vector-infotech",
+      "source": "Experience · Vector InfoTech",
+      "category": "Experience",
+      "title": "Sales & AI Solutions Intern at Vector InfoTech",
+      "text": "Role: Sales & AI Solutions Intern at Vector InfoTech (Jan 2026 – Jun 2026, Internship)\nSummary: Six-month Professional Internship bridging commercial pre-sales and hands-on AI solutions — working directly with clients while building internal prototypes.\nHighlights:\n- Supported end-to-end pre-sales & client pitches — joining client meetings, uncovering pain points, and preparing quotations, proposals & tender submissions.\n- Translated AI, cybersecurity, and digital twin solutions into clear business value, and supported Singapore grant proposals (EDG, ECI, IMDA, PSG).\n- Built an AI workflow automation POC from scratch using n8n + Ollama to classify Gmail threads, extract action items, and auto-generate team to-do lists.\n- Tested an OpenSearch RAG chatbot pipeline (Docker & Postman) and migrated the company’s financial vault from AWS to on-premise FastAPI.\nTech & Areas: Pre-Sales, OpenSearch RAG, Grants & Tenders, n8n, Ollama, Client Pitches, FastAPI, Docker\nTakeaway: getting to meet so many people and getting experience from both the technical and commercial side"
+    },
+    {
       "id": "portfolio-exp-0",
       "source": "Experience · Vector Infotech Pte. Ltd",
       "category": "Experience",
-      "title": "Sales and AI Solutions Intern at Vector Infotech Pte. Ltd",
+      "title": "Sales and AI Solutions Intern at Vector Infotech Pte. Ltd (Details)",
       "text": "Role: Sales and AI Solutions Intern at Vector Infotech Pte. Ltd (Jan 2026 – Jun 2026)\nKey contributions & responsibilities:\n- Supported end-to-end pre-sales activities including client meetings, requirements gathering, technical proposals, quotations, presentations, and tender submissions.\n- Engaged with clients to uncover business pain points and communicate tailored AI and digital technology solutions.\n- Contributed to an internal RAG chatbot prototype for organisational knowledge retrieval.\n- Worked with Python-based AI source code, supporting API integration, endpoint testing (Postman), and Docker containerisation.\n- Refreshed technical and marketing collateral to translate AI capabilities for business stakeholders."
     },
     {
@@ -33,31 +40,87 @@
     },
     {
       "id": "portfolio-project-medical-vqa",
-      "source": "Project · Medical VQA — X-Ray AI",
+      "source": "Project · OrthoVQA",
       "category": "Project",
-      "title": "Medical VQA — X-Ray AI — Multimodal Radiograph Understanding with Grounding & Verification",
-      "text": "Project: Medical VQA — X-Ray AI (Multimodal Radiograph Understanding with Grounding & Verification)\nCategory: AI & Tech | Period: Aug 2026 – Nov 2026 | Role: AI / ML Engineer · NTU IE4422 | Status: Completed\nSummary: A multimodal X-ray VQA system pairing LoRA fine-tuned Qwen2.5-VL-3B specialists with YOLO + ConvNeXt grounding and a PPO verification critic.\nHighlights:\n- Fine-tuned Qwen2.5-VL-3B via LoRA on DENTEX & MSK X-rays — raising dental accuracy from 20.3% to 62.9% (vs. LLaVA-Med 35.5%).\n- Paired VLMs with YOLOv8m (0.955 mAP@0.50), YOLO11s, and ConvNeXt-Tiny to ground bounding boxes in anatomical evidence.\n- Built a PPO critic (Accept / Reground / Reroute / Abstain) lifting accuracy from 58.4% to 82.4% and cutting hallucinations to 1.3%.\nTech & Tags: Qwen2.5-VL, LoRA, PPO / RL, YOLO, ConvNeXt, PyTorch\nPersonal note: Built for NTU IE4422 Multimodal Large Language Models — huge thanks to our stakeholder Dr. Arvind Channarayapatna Srinivasa (A*STAR), instructor Dr. Supraja, and my Group 4 teammates Lucia, Dylan, Menujaa, Sriya, and Sharmayn!"
+      "title": "OrthoVQA — Multimodal X-Ray AI with Grounding & Selective Verification",
+      "text": "Project: OrthoVQA (Multimodal X-Ray AI with Grounding & Selective Verification)\nCategory: AI & Tech | Period: Sep 2026 – Nov 2026 | Role: AI / ML Engineer · NTU IE4422 | Status: Completed\nSummary: A multimodal X-ray VQA system pairing LoRA fine-tuned Qwen2.5-VL-3B specialists with YOLO + ConvNeXt grounding and a PPO verification critic.\nHighlights:\n- Fine-tuned Qwen2.5-VL-3B via LoRA on DENTEX & MSK X-rays — raising dental accuracy from 20.3% to 62.9% (vs. LLaVA-Med 35.5%).\n- Paired VLMs with YOLOv8m (0.955 mAP@0.50), YOLO11s, and ConvNeXt-Tiny to ground bounding boxes in anatomical evidence.\n- Built a PPO critic (Accept / Reground / Reroute / Abstain) lifting accuracy from 58.4% to 82.4% and cutting hallucinations to 1.3%.\nTech & Tags: Qwen2.5-VL, LoRA, PPO / RL, YOLO, ConvNeXt, PyTorch\nPersonal note: Built for NTU IE4422 Multimodal Large Language Models — huge thanks to our stakeholder Dr. Arvind Channarayapatna Srinivasa (A*STAR), instructor Dr. Supraja, and my Group 4 teammates Lucia, Dylan, Menujaa, Sriya, and Sharmayn!"
+    },
+    {
+      "id": "portfolio-project-medical-vqa-cs-0",
+      "source": "Case Study · OrthoVQA",
+      "category": "Case Study",
+      "title": "OrthoVQA Case Study (Part 1)",
+      "text": "OrthoVQA — Detailed Case Study\n\nTeam: 6-member NTU EEE IE4422 Team (Group 4)\n\nProblem: In after-hours emergency departments and general dental clinics, frontline clinicians often interpret radiographs without an on-site radiologist — unaided fracture sensitivity averages 64.8% and general dentists miss up to 61% of proximal caries. Existing detection models cannot answer follow-up questions, while general medical VLMs like LLaVA-Med can hallucinate without verifiable visual evidence.\n\nChloe's Role: Working with our IE4422 team and industry stakeholder Dr. Arvind Channarayapatna Srinivasa (Lead Data Scientist, A*STAR), we designed, trained, and rigorously evaluated dual Dental and MSK multimodal pipelines plus an interactive prototype interface."
+    },
+    {
+      "id": "portfolio-project-medical-vqa-cs-1",
+      "source": "Case Study · OrthoVQA",
+      "category": "Case Study",
+      "title": "OrthoVQA Case Study (Part 2)",
+      "text": "ned, trained, and rigorously evaluated dual Dental and MSK multimodal pipelines plus an interactive prototype interface. Contributions:\n- Domain-Specific VLM Specialists (LoRA): Fine-tuned Qwen2. 5-VL-3B-Instruct with frozen vision encoder and LoRA adapters (r=16, α=32, 29. 9M trainable params) on 1,389 DENTEX dental radiographs (3,578 test QA pairs) and 5,509 MSK radiographs (OrthoFrac-XR + FracAtlas). - Visual Grounding & CV Verification Tools: Trained dedicated YOLOv8m (0. 955 mAP@0. 50 tooth numbering) and YOLO11s detectors alongside ConvNeXt-Tiny classifiers to cross-check and re-ground VLM bounding boxes against anatomical evidence."
+    },
+    {
+      "id": "portfolio-project-medical-vqa-cs-2",
+      "source": "Case Study · OrthoVQA",
+      "category": "Case Study",
+      "title": "OrthoVQA Case Study (Part 3)",
+      "text": "tectors alongside ConvNeXt-Tiny classifiers to cross-check and re-ground VLM bounding boxes against anatomical evidence. - PPO Selective Verification Critic: Developed a Proximal Policy Optimisation critic selecting Accept, Reground, Reroute, or Abstain — raising dental accepted-answer accuracy from 58. 4% to 82. 4% (at 78. 5% coverage), dropping missing-tooth hallucinations from 10. 4% to 1. 3%, and blocking 100% of blank/noise-image hallucinations."
+    },
+    {
+      "id": "portfolio-project-medical-vqa-cs-3",
+      "source": "Case Study · OrthoVQA",
+      "category": "Case Study",
+      "title": "OrthoVQA Case Study (Part 4)",
+      "text": "age), dropping missing-tooth hallucinations from 10. 4% to 1. 3%, and blocking 100% of blank/noise-image hallucinations.\n\nChallenges & Learnings: While the Dental specialist showed large gains across accuracy, grounding, and hallucination reduction, the MSK specialist struggled with fracture sensitivity (28.57%) and localisation (0.212 mAP@0.50) due to high anatomical variability, class imbalance, and a frozen vision encoder. Blank-image and swapped-image stress tests also revealed that VLMs can still lean on question patterns — underscoring why independent visual verification and honest reporting of failure cases matter in clinical AI."
     },
     {
       "id": "portfolio-project-ntu-stars",
       "source": "Project · NTU STARS Case Study",
       "category": "Project",
       "title": "NTU STARS Case Study — Course Registration UX Redesign · DV2008",
-      "text": "Project: NTU STARS Case Study (Course Registration UX Redesign · DV2008)\nCategory: Design | Period: Aug 2026 – Nov 2026 | Role: UI/UX Designer · NTU DV2008 | Status: Completed\nSummary: Redesigning NTU’s STARS course registration planner around how students actually compare indexes, spot timetable clashes, and read course info.\nHighlights:\n- Surveyed 46 NTU students via affinity mapping — 57% found checking timetable fit hardest and only 22% found STARS efficient.\n- Designed hover index previews (dashed PREVIEW tiles), instant CLASH states, and split-screen course details with no tab-switching.\n- Refined the visual system with NTU Navy & Red, calm status colors, and Lato typography; both usability testers preferred it over original STARS.\nTech & Tags: Figma, UI/UX Design, User Research, Prototyping, Usability Testing\nPersonal note: Built for NTU DV2008 — huge thanks to my groupmates Hau Zhi Yuan, Yong Hui Qi, and Thong Shi Ting, our DV2008 lecturer and classmates, and the 46 NTU students who shared their feedback!"
+      "text": "Project: NTU STARS Case Study (Course Registration UX Redesign · DV2008)\nCategory: Design | Period: Aug 2026 – Nov 2026 | Role: UI/UX Designer · NTU DV2008 | Status: Completed\nSummary: Redesigning NTU’s STARS course registration planner around how students actually compare indexes, spot timetable clashes, and read course info.\nHighlights:\n- Surveyed 46 NTU students via affinity mapping — 57% found checking timetable fit hardest and only 22% found STARS efficient.\n- Designed hover index previews (dashed PREVIEW tiles), instant CLASH states, and split-screen course details with no tab-switching.\n- Refined the visual system with NTU Navy & Red, calm status colors, and Lato typography; both usability testers preferred it over original STARS.\nTech & Tags: Figma, UI/UX Design, User Research, Prototyping, Usability Testing\nLinks: Try Prototype (https://www.figma.com/proto/vlVOymep4gLgiFkhgZhhlI/DA3000-A3-Submission?node-id=2-8145&p=f&t=c9gTRwjyNl7Ougu7-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1)\nPersonal note: Built for NTU DV2008 — huge thanks to my groupmates Hau Zhi Yuan, Yong Hui Qi, and Thong Shi Ting, our DV2008 lecturer and classmates, and the 46 NTU students who shared their feedback!"
+    },
+    {
+      "id": "portfolio-project-ntu-stars-cs-0",
+      "source": "Case Study · NTU STARS Case Study",
+      "category": "Case Study",
+      "title": "NTU STARS Case Study Case Study (Part 1)",
+      "text": "NTU STARS Case Study — Detailed Case Study\n\nTeam: 4-member NTU DV2008 Team\n\nChloe's Role: Analyzed the 46-student survey results and turned them into the key findings that set our direction. Created the low-fidelity prototypes for our concepts and the storyboard for the walkthrough idea. Defined the visual design choices (color & typography), co-built the split-screen pages with Zhi Yuan, and mapped the end-to-end user flow."
     },
     {
       "id": "portfolio-project-deciwise",
       "source": "Project · DeciWise",
       "category": "Project",
       "title": "DeciWise — AI-Powered Leadership & Crisis Simulation Platform",
-      "text": "Project: DeciWise (AI-Powered Leadership & Crisis Simulation Platform)\nCategory: AI & Tech | Period: Aug 2025 – Nov 2025 | Role: Backend Engineer · NTU DIP08 | Status: Shipped\nSummary: An AI-powered crisis simulation platform where trainers prompt branching scenarios (GPT-4o mini + Gemini 2.5 Flash) and evaluate trainees via psychology-backed analytical reports.\nHighlights:\n- Designed and set up the MongoDB database schema storing nested scenario nodes, trainee playthroughs, user accounts, and analytics.\n- Built Python Flask backend APIs powering User Authentication, the Admin Dashboard, and the Scenario/Playthrough Interface.\n- Engineered the Backend Analytic Engine & Report Interface capturing decision time and 5 psychological dimensions for downloadable PDF reports.\nTech & Tags: Python, Flask, MongoDB, React, GPT-4o mini, Gemini, Postman\nPersonal note: Built for NTU IM3180 Design & Innovation Project — huge thanks to our supervisor, Assoc. Prof. Andy Khong Wai Hoong, and my DIP08 groupmates Yee Ann, Wei Feng, Hui Qi, Zhi Yu, Sriya, and Zixuan for building this together!"
+      "text": "Project: DeciWise (AI-Powered Leadership & Crisis Simulation Platform)\nCategory: AI & Tech | Period: Aug 2025 – Nov 2025 | Role: Backend Engineer · NTU DIP08 | Status: Shipped\nSummary: An AI-powered crisis simulation platform where trainers prompt branching scenarios (GPT-4o mini + Gemini 2.5 Flash) and evaluate trainees via psychology-backed analytical reports.\nHighlights:\n- Designed and set up the MongoDB database schema storing nested scenario nodes, trainee playthroughs, user accounts, and analytics.\n- Built Python Flask backend APIs powering User Authentication, the Admin Dashboard, and the Scenario/Playthrough Interface.\n- Engineered the Backend Analytic Engine & Report Interface capturing decision time and 5 psychological dimensions for downloadable PDF reports.\nTech & Tags: Python, Flask, MongoDB, React, GPT-4o mini, Gemini, Postman\nLinks: GitHub Repo (https://github.com/zywork82/dip08/tree/submission_branch)\nPersonal note: Built for NTU IM3180 Design & Innovation Project — huge thanks to our supervisor, Assoc. Prof. Andy Khong Wai Hoong, and my DIP08 groupmates Yee Ann, Wei Feng, Hui Qi, Zhi Yu, Sriya, and Zixuan for building this together!"
+    },
+    {
+      "id": "portfolio-project-deciwise-cs-0",
+      "source": "Case Study · DeciWise",
+      "category": "Case Study",
+      "title": "DeciWise Case Study (Part 1)",
+      "text": "DeciWise — Detailed Case Study\n\nTeam: 7-member NTU EEE DIP Team (Group DIP08)\n\nProblem: Traditional leadership and crisis-management workshops are expensive, difficult to scale, and rely on static case studies with limited psychological grounding. Trainers needed a flexible way to author custom branching scenarios and measure how trainees actually make decisions under pressure — without spending weeks building simulations by hand.\n\nChloe's Role: I served as Backend Engineer, owning the core data layer, authentication, server-side endpoints, and the behavioral analytics & reporting pipeline that turns raw trainee choices into structured psychological profiles."
+    },
+    {
+      "id": "portfolio-project-deciwise-cs-1",
+      "source": "Case Study · DeciWise",
+      "category": "Case Study",
+      "title": "DeciWise Case Study (Part 2)",
+      "text": "and the behavioral analytics & reporting pipeline that turns raw trainee choices into structured psychological profiles.\n\nContributions:\n- Database Architecture (MongoDB): Designed and configured the document-based MongoDB schema across scenarios, nested scenarioNodes, users, and analytics collections to support dynamic branching decision trees.\n- Analytic Engine & Report Backend: Built the backend logic capturing per-choice response times and scoring 5 psychological dimensions (Bias Profile, Risk Tolerance, Time vs. Relationship Orientation, Analytical Depth, Critical Thinking) for radar charts and downloadable PDF reports.\n- Core Flask APIs & User Auth: Developed Python Flask endpoints powering Admin & Trainee authentication (with password hashing), the Admin Dashboard, and the Scenario/Playthrough interface, validated end-to-end with Postman."
+    },
+    {
+      "id": "portfolio-project-deciwise-cs-2",
+      "source": "Case Study · DeciWise",
+      "category": "Case Study",
+      "title": "DeciWise Case Study (Part 3)",
+      "text": "(with password hashing), the Admin Dashboard, and the Scenario/Playthrough interface, validated end-to-end with Postman.\n\nChallenges & Learnings: Early versions stored full base64 AI-generated images inside MongoDB documents, quickly hitting Atlas storage limits and slowing API calls. Moving generated images to temporary server-hosted URLs alongside client-side localforage caching kept payloads lightweight and made the demo smooth end-to-end."
     },
     {
       "id": "portfolio-project-clamstank",
       "source": "Project · clamstank",
       "category": "Project",
       "title": "clamstank — Rebranding My Crochet Account",
-      "text": "Project: clamstank (Rebranding My Crochet Account)\nCategory: Design | Period: Nov 2026 | Role: Brand & Visual Designer · Procreate, Figma | Status: Completed\nSummary: Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!\nHighlights:\n- Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.\n- Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!\n- Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.\nTech & Tags: Brand Identity, Procreate, Figma, Illustration, Visual Direction\nPersonal note: clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!"
+      "text": "Project: clamstank (Rebranding My Crochet Account)\nCategory: Design | Period: Nov 2026 | Role: Brand & Visual Designer · Procreate, Figma | Status: Completed\nSummary: Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!\nHighlights:\n- Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.\n- Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!\n- Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.\nTech & Tags: Brand Identity, Procreate, Figma, Illustration, Visual Direction\nLinks: @clamstank on IG (https://instagram.com/clamstank)\nPersonal note: clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!"
     },
     {
       "id": "portfolio-skills",
@@ -88,32 +151,172 @@
       "text": "Chloe's favorite songs on repeat:\n- \"Selfless\" by The Strokes (all-time favorite): The guitar riff & vocals hit every single time — forever on repeat.\n- \"Glue Song\" by beabadoobee (cozy crochet afternoon): Soft, sweet, and instant calm while sketching or stitching.\n- \"From The Start\" by Laufey (late-night Figma sessions): Bossa nova warmth that makes debugging feel way less stressful.\n- \"Japanese Denim\" by Daniel Caesar (rainy Singapore bus rides): Timeless comfort track — always on repeat.\n- \"Super Shy\" by NewJeans (coding sprint energy): Instant tempo boost when shipping features before a deadline."
     },
     {
-      "id": "clamstank-0",
-      "source": "ClamsTank Case Study",
+      "id": "editorial-ntu-stars-0",
+      "source": "Case Study · NTU STARS",
       "category": "Case Study",
-      "title": "ClamsTank Crochet Rebrand (Part 1)",
-      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\nrebranding \n my crochet account\n\nBy Chloe | Nov 2026 | Procreate, Figma\n\nthe problem\n\nclamstank started as a place to post my crochet work, just for fun. Through it I made new friends who loved the same things I did, and I posted consistently. That lasted until the end of 2025, when I started an internship and then went on a summer exchange, and I stopped posting completely. Posting had already started to feel like a chore before then, but I kept going anyway. After all of that, I just couldn’t bring myself to come back.\n\nIt didn’t feel like me anymore.\n\nthe direction\n\nvibe: cozy, playful, authentic\n\nhave a consistent mood throughout my posts, and have more authentic (less staged setup)"
+      "title": "Case Study · NTU STARS (Part 1)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\n? 'case-hero-stars' : ''\n } $ `}\n >\n \n src= \n alt= \n draggable= \n />\n ))}\n\n) : project.banner || project.thumbnail ? (\n \n ) : (\n \n \n — Hero Preview \n \n placeholder banner · swap in a screenshot or mockup anytime\n\n)}\n\nalt= \n className=\"case-logo-heading-img\"\n draggable= \n />\n\n) : (\n\n)}\n\nclassName=\"tag-chip\">\n \n \n ))}\n\nThe Problem\n\nSTARS is how every NTU student plans their semester\n\nThe original STARS planner\n\nSTARS is NTU's course registration system. Each semester, students use it to find courses, compare class indexes, plan a timetable, and register within a short registration window."
     },
     {
-      "id": "clamstank-1",
-      "source": "ClamsTank Case Study",
+      "id": "editorial-ntu-stars-1",
+      "source": "Case Study · NTU STARS",
       "category": "Case Study",
-      "title": "ClamsTank Crochet Rebrand (Part 2)",
-      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n, authentic\n\nhave a consistent mood throughout my posts, and have more authentic (less staged setup)\n\nclamstank’s identity\n\nthe old combined logo was too busy at small sizes, so I split it into a wordmark, and a mascot\n\nclamstank’s identity\n\ndrew 15 thumbnails in black and white, keeping the moodboard in mind\n\nimproved the top 3:\n\nHas the most playful vibes, and it is big and clear which is good for small sizes\n\nhas crochet built into the letters\n\nCrochet hook in “l” in clam and “t” in stank. Added a yarn ball to cross the t to strengthen crochet motif\n\nthe mascot"
+      "title": "Case Study · NTU STARS (Part 2)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nd courses, compare class indexes, plan a timetable, and register within a short registration window.\n\nSTARS already holds the information students need — course details, prerequisites, and index timings. The problem is that it isn't organized around how students actually plan.\n\nStep 01 · Gathering Information\n\nWe surveyed 46 NTU students , then grouped their open-ended responses using affinity mapping to surface the biggest pain points.\n\n57% \n found checking timetable fit hardest\n\n22% \n find STARS efficient\n\n89% \n rely on STARS alone\n\n\"It would be helpful if we can see all the timeslots of a course instead of clicking through all indexes.\"\n — Year 3 NTU student"
     },
     {
-      "id": "clamstank-2",
-      "source": "ClamsTank Case Study",
+      "id": "editorial-ntu-stars-2",
+      "source": "Case Study · NTU STARS",
       "category": "Case Study",
-      "title": "ClamsTank Crochet Rebrand (Part 3)",
-      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n” in clam and “t” in stank. Added a yarn ball to cross the t to strengthen crochet motif\n\nthe mascot\n\nI kept the clam from the old brand because it's what people already recognised. It's running, with a yarn ball in its mouth and a green yarn “C” looped over it.\n\nNow it has one job: being the profile pic everywhere, plus stickers, highlight covers and reel intros. It still reads at 40px when the wordmark doesn't.\n\nMascot in profile circles at 110px and 40px\n\nthe system\n\nconsistent mood, inconsistent setup\n\n#F7EED9\n\n#EEABA4\n\n#DE746B\n\n#C6E08F\n\n#4A8A46\n\nPhoto do/don't grid: warm daylight on fabric with a pop of colour, vs the old ombre flatlays"
+      "title": "Case Study · NTU STARS (Part 3)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nan see all the timeslots of a course instead of clicking through all indexes.\"\n — Year 3 NTU student\n\n\"Expected it to be within STARS itself. Quite cumbersome to toggle between different tabs.\"\n — Year 4 NTU student\n\nHow Might We \n How might we simplify the navigation process to make it seamless?\n\nStep 02 · Exploring Directions\n\nWe split our brainstormed ideas into two directions — improving the planning stage vs. helping freshmen learn STARS — sketched 3 concepts as low-fidelity prototypes & a storyboard, and tested them with students.\n\nSelected ✓ \n Hover preview of indexes\n\nHovering over an index shows where it sits on the timetable with full details. Both students' favorite — just needed a visible hover cue."
     },
     {
-      "id": "clamstank-3",
-      "source": "ClamsTank Case Study",
+      "id": "editorial-ntu-stars-3",
+      "source": "Case Study · NTU STARS",
       "category": "Case Study",
-      "title": "ClamsTank Crochet Rebrand (Part 4)",
-      "text": "ClamsTank (@clamstank) crochet brand rebrand case study:\n4A8A46\n\nPhoto do/don't grid: warm daylight on fabric with a pop of colour, vs the old ombre flatlays\n\ndaylight, fabric, a pop of colour. the setup can change, the mood can't\n\nin use\n\nNew Instagram profile on a phone\n\nNew TikTok profile on a phone\n\nIG is the diary, TikTok is reels and process, Telegram is where I sell\n\nclamstank feels like mine again: a place to share what I'm making, messy bits included."
+      "title": "Case Study · NTU STARS (Part 4)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nsits on the timetable with full details. Both students' favorite — just needed a visible hover cue.\n\nSelected ✓ \n Split-view course info\n\nCourse details open right beside the planner so students never have to juggle multiple tabs to check prerequisites or AUs.\n\nDropped ✕ \n Interactive walkthrough\n\nStep-by-step on-page guide for freshmen — helpful, but seniors already teach juniors, so we focused on core planning friction.\n\n\"Yes the hover will help a lot… I used to have to write it out to compare.\"\n — Interviewee B, Year 4\n\nStep 03 · Design Choices\n\nKeeping NTU Navy & Red preserves trust and familiarity, paired with Action Blue for interactive focus, Fits Green for status, and a calm Page Grey background."
+    },
+    {
+      "id": "editorial-ntu-stars-4",
+      "source": "Case Study · NTU STARS",
+      "category": "Case Study",
+      "title": "Case Study · NTU STARS (Part 5)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nired with Action Blue for interactive focus, Fits Green for status, and a calm Page Grey background.\n\nTypography — Lato: We kept Lato because STARS already uses it, keeping the redesign immediately familiar while staying legible at compact timetable sizes.\n\nStep 04 · Refining the Design\n\nEach timetable state ( Chosen , Preview , Clash , Preview Clash ) uses a distinct border style and badge label so students can tell them apart even without relying on color alone.\n\n01 \n Previewing an index without choosing it\n\nProblem: Every index click reloads the page, forcing students to compare timings one by one.\n\nDesign: Hovering over an index previews it immediately as a dashed tile with a PREVIEW tag and subtle on-page hint."
+    },
+    {
+      "id": "editorial-ntu-stars-5",
+      "source": "Case Study · NTU STARS",
+      "category": "Case Study",
+      "title": "Case Study · NTU STARS (Part 6)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\ng over an index previews it immediately as a dashed tile with a PREVIEW tag and subtle on-page hint.\n\n02 \n Course details split screen\n\nProblem: Clicking a course opens a separate page, making students lose their place across tabs.\n\nDesign: Details open inline inside Course Selection in priority order: name, AUs, exam date & type, description, prerequisites, and indexes.\n\n03 \n Clashes detected at a glance\n\nProblem: Original STARS required clicking into every index to discover timetable clashes.\n\nDesign: Clashes are flagged before even previewing, with clear red outlines, backgrounds, and CLASH badges.\n\n04 \n Clearer course list with context\n\nProblem: Courses only showed as cryptic codes, making it easy to lose track."
+    },
+    {
+      "id": "editorial-ntu-stars-6",
+      "source": "Case Study · NTU STARS",
+      "category": "Case Study",
+      "title": "Case Study · NTU STARS (Part 7)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nurse list with context\n\nProblem: Courses only showed as cryptic codes, making it easy to lose track.\n\nDesign: Full course names sit beside codes alongside Major / Minor / BDE filter tags and exam dates right in the list.\n\nThe Final Design\n\nFinal redesigned NTU STARS interactive prototype — Course Selection & Planner with inline split-screen details, clash badges, and hover previews.\n\nClick here to try it out!\n\nUsability Testing & Reflections\n\nWe tested the prototype with 2 NTU students — both preferred our redesign over original STARS, while noting that bright green felt slightly too colorful and a red ✕ read like an error rather than a neutral remove button.\n\n\"I like that it tells me which slot fits my timetable.\"\n — Tester A"
+    },
+    {
+      "id": "editorial-ntu-stars-7",
+      "source": "Case Study · NTU STARS",
+      "category": "Case Study",
+      "title": "Case Study · NTU STARS (Part 8)",
+      "text": "NTU STARS Course Registration UX Redesign (DV2008) Case Study:\nr than a neutral remove button.\n\n\"I like that it tells me which slot fits my timetable.\"\n — Tester A\n\n\"At one glance, I can tell which indexes clash, and it saves a lot of time having to click one index then refresh.\"\n — Tester B\n\nResearch without bias: As STARS users ourselves, writing neutral survey questions and using affinity mapping kept us focused on real student pain points instead of our own assumptions.\n\nExplore before committing: Testing multiple directions early meant user feedback — not personal preference — decided what stayed.\n\nDesign for the audience: For stressed students during registration windows, a calm, familiar interface (NTU colors, Lato, clear status states) beats a flashy redesign.\n\n)}\n \n ) :"
+    },
+    {
+      "id": "editorial-clamstank-0",
+      "source": "Case Study · clamstank",
+      "category": "Case Study",
+      "title": "Case Study · clamstank (Part 1)",
+      "text": "clamstank (@clamstank) Crochet Account Rebrand Case Study:\n? (\n <>\n \n \n 01 · The Problem\n\nclamstank started as a place to post my crochet work, just for fun. Through it I made new friends who loved the same things I did, and I posted consistently. That lasted until the end of 2025, when I started an internship and then went on a summer exchange, and I stopped posting completely.\n\nPosting had already started to feel like a chore before then, but I kept going anyway. After all of that, I just couldn't bring myself to come back.\n\nIt didn't feel like me anymore.\n\nThe old @clamstank grid on mixed backgrounds\n\n02 · The Direction — cozy, playful, authentic\n\nGoal: keep a consistent mood throughout my posts, with a more authentic, less-staged setup — warm daylight, fabric, and a pop of colour."
+    },
+    {
+      "id": "editorial-clamstank-1",
+      "source": "Case Study · clamstank",
+      "category": "Case Study",
+      "title": "Case Study · clamstank (Part 2)",
+      "text": "clamstank (@clamstank) Crochet Account Rebrand Case Study:\nout my posts, with a more authentic, less-staged setup — warm daylight, fabric, and a pop of colour.\n\n,\n ,\n ,\n ,\n ,\n ].map((c) => (\n\n))}\n\n03 · Splitting the Identity\n\nThe old combined logo was too busy at small sizes, so I split it into a dedicated hand-lettered wordmark and a standalone clam mascot .\n\nBefore \n \n Combined emblem — hard to read at profile-pic scale\n\nAfter\n\nSeparate wordmark for headers + clam mascot for 40px avatars & stickers\n\n04 · Wordmark Exploration\n\nDrew 15 black-and-white thumbnails with the moodboard in mind, then refined the top 3\n\n01 · Bouncy\n\nMost playful vibes — big and clear at small sizes.\n\n02 · Yarn Letters\n\nBuilt crochet yarn balls directly into the letterforms.\n\n03 · Crochet Hook ★"
+    },
+    {
+      "id": "editorial-clamstank-2",
+      "source": "Case Study · clamstank",
+      "category": "Case Study",
+      "title": "Case Study · clamstank (Part 3)",
+      "text": "clamstank (@clamstank) Crochet Account Rebrand Case Study:\nes.\n\n02 · Yarn Letters\n\nBuilt crochet yarn balls directly into the letterforms.\n\n03 · Crochet Hook ★\n\nCrochet hook forms the \"l\" in clam and \"t\" in stank, with a yarn strand crossing the t.\n\n05 · The Mascot\n\nI kept the running clam from the old brand because it's what people already recognised — carrying a yarn ball in its mouth with a green yarn \"C\" looped over it!\n\n)}\n \n ) :"
+    },
+    {
+      "id": "editorial-mushmellow-0",
+      "source": "Case Study · mushmellow",
+      "category": "Case Study",
+      "title": "Case Study · mushmellow (Part 1)",
+      "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\n? (\n <>\n \n \n 01 · Pragmatic Analysis\n\nStarted by studying how people physically install, set, and interact with the IKEA TJINGA clock across comfort, ease of use, performance, safety, and aesthetics — surfacing ergonomic friction like small knobs obstructed by ridges, low dial legibility from a desk, and raised symbols that are hard to read.\n\nPragmatic Analysis — installation walkthrough and physical, cognitive, and organizational ergonomics.\n\n02 · Semantic Analysis\n\nExplored the clock's contexts of use, form analogies (Polaroid camera, smooth pebbles, rotary telephone, thermostat dial), and emotional spirit (calm focus, playful, warmth, and order) to understand how its rounded geometry communicates approachability."
+    },
+    {
+      "id": "editorial-mushmellow-1",
+      "source": "Case Study · mushmellow",
+      "category": "Case Study",
+      "title": "Case Study · mushmellow (Part 2)",
+      "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\nus, playful, warmth, and order) to understand how its rounded geometry communicates approachability.\n\nSemantic Analysis — Context, Form analogies, Spirit, and emotional advantages & trade-offs.\n\n03 · Syntactic Analysis\n\nDisassembled and modeled every internal component of the TJINGA clock (7.4 × 7.4 × 4.2 cm) in 3D CAD — mapping out the back casing, quartz mechanism, PCB chip, adjustment knobs, ABS hands, and polystyrene front cover alongside snap-fit joints and material trade-offs.\n\nSyntactic Analysis — full exploded 3D CAD breakdown of components, joints, and materials.\n\n04 · Deformation in Design"
+    },
+    {
+      "id": "editorial-mushmellow-2",
+      "source": "Case Study · mushmellow",
+      "category": "Case Study",
+      "title": "Case Study · mushmellow (Part 3)",
+      "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\ns — full exploded 3D CAD breakdown of components, joints, and materials.\n\n04 · Deformation in Design\n\nIterated through 6 progressive 3D-modeled deformations of the original TJINGA silhouette — stretching curvature, softening corners, and testing base proportions to see how far the form could evolve while staying recognizably calm and balanced.\n\nDeformation in Design — 6 progressive 3D variations exploring proportion, curvature, and base stability.\n\n05 · Final Design — mushmellow\n\nSoft · Cozy · Calm — made to bring joy into everyday spaces\n\nSpirit"
+    },
+    {
+      "id": "editorial-mushmellow-3",
+      "source": "Case Study · mushmellow",
+      "category": "Case Study",
+      "title": "Case Study · mushmellow (Part 4)",
+      "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\n05 · Final Design — mushmellow\n\nSoft · Cozy · Calm — made to bring joy into everyday spaces\n\nSpirit\n\nThe clock's core aura is whimsical, gentle, and comforting — driven by both its colours and form. A soft butter-yellow body paired with a baby-pink face removes the seriousness of an alarm clock and builds a warm, cottagecore vibe.\n\nForm Analogy\n\nIts chonky, rounded silhouette strongly resembles a mushroom, with a wide cap resting over a smaller base. The overhanging cap creates a subtle sense of shelter, echoing the safety and comfort of being under a roof or inside a home.\n\nContext · A 7-Year-Old Girl's Bedside Table"
+    },
+    {
+      "id": "editorial-mushmellow-4",
+      "source": "Case Study · mushmellow",
+      "category": "Case Study",
+      "title": "Case Study · mushmellow (Part 5)",
+      "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\nety and comfort of being under a roof or inside a home.\n\nContext · A 7-Year-Old Girl's Bedside Table\n\nPlaced on a bedside table for quick glances rather than precision time-reading, its visual softness lets it function as a comforting room companion — similar to a toy or figurine — with zero instructions or cognitive load.\n\nSyntactic Analysis\n\nThe mushroom cap and stalk form a stable vertical structure, with the circular dial seated symmetrically in the cap for easy scanning. Smooth plastic keeps it lightweight, durable, and child-safe with no sharp edges.\n\n,\n ,\n ,\n ].map((c) => (\n\n))}\n\n)}\n \n ) : (\n <>"
+    },
+    {
+      "id": "doc-resume-md-0",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 1)",
+      "text": "# Chloe Chua — Resume\n\n- **Email:** chloeechuajy@gmail.com\n- **Website:** chloechua.me\n\n## Education\n**Nanyang Technological University, Singapore** (Aug 2023 – Jun 2027)\nBachelor of Engineering in Information Engineering and Media"
+    },
+    {
+      "id": "doc-resume-md-1",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 2)",
+      "text": "Technological University, Singapore** (Aug 2023 – Jun 2027)\nBachelor of Engineering in Information Engineering and Media ## Work Experience\n### Vector Infotech Pte. Ltd — Sales and AI Solutions Intern (Jan 2026 – Jun 2026)\n- **AI Workflow Automation:** Built an internal AI automation POC from scratch using n8n and Ollama to classify Gmail threads, extract action items, and auto-generate team to-do lists. - **RAG & Backend Engineering:** Tested and debugged an OpenSearch RAG knowledge-retrieval pipeline using Docker and Postman, and migrated the company's financial vault from AWS to an on-premise FastAPI service."
+    },
+    {
+      "id": "doc-resume-md-2",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 3)",
+      "text": "pipeline using Docker and Postman, and migrated the company's financial vault from AWS to an on-premise FastAPI service. - **Client Discovery & Pre-Sales:** Partnered with commercial teams in client meetings to uncover business pain points and translate AI, cybersecurity, and digital twin capabilities into tailored technical proposals, quotations, and tender submissions. - **Grant & Stakeholder Enablement:** Supported Singapore enterprise grant proposals (EDG, ECI, IMDA, PSG) and refreshed product collateral to communicate technical AI solutions clearly to non-technical decision-makers."
+    },
+    {
+      "id": "doc-resume-md-3",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 4)",
+      "text": "A, PSG) and refreshed product collateral to communicate technical AI solutions clearly to non-technical decision-makers.\n\n## Projects\n### DeciWise | AI Leadership & Crisis Simulation Platform — Backend Engineer (Aug 2025 – Nov 2025)\n- Architected the Python Flask backend and MongoDB schema for a branching crisis-simulation platform powered by GPT-4o mini and Gemini 2.5 Flash, supporting Admin Dashboard, Authentication, and Playthrough flows.\n- Built the behavioral analytics and reporting engine tracking per-decision latency and scoring 5 psychological dimensions to generate radar charts and downloadable PDF trainee reports.\n- Resolved MongoDB Atlas storage and latency bottlenecks by moving base64 AI-generated images to server-hosted URLs with client-side localforage caching, keeping end-to-end API payloads lightweight."
+    },
+    {
+      "id": "doc-resume-md-4",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 5)",
+      "text": "enerated images to server-hosted URLs with client-side localforage caching, keeping end-to-end API payloads lightweight. ### OrthoVQA | Multimodal X-Ray AI — AI/ML Engineer (Sep 2026 – Nov 2026)\n- Built a multimodal clinical radiograph Q&A system with an interactive prototype in collaboration with an A*STAR industry stakeholder, addressing clinician hallucination risks in after-hours dental and MSK triage. - Fine-tuned Qwen2. 5-VL-3B specialists via LoRA (1,389 DENTEX + 5,509 MSK X-rays), lifting dental VQA accuracy from 20. 3% to 62. 9% (outperforming LLaVA-Med's 35. 5%), and grounded predictions with YOLOv8m (0. 955 mAP@0. 50), YOLO11s, and ConvNeXt-Tiny."
+    },
+    {
+      "id": "doc-resume-md-5",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 6)",
+      "text": "outperforming LLaVA-Med's 35. 5%), and grounded predictions with YOLOv8m (0. 955 mAP@0. 50), YOLO11s, and ConvNeXt-Tiny. - Designed a PPO selective verification critic (Accept / Reground / Reroute / Abstain) that raised accepted-answer accuracy from 58. 4% to 82. 4% (78. 5% coverage), cut missing-tooth hallucinations from 10. 4% to 1. 3%, and blocked 100% of blank/noise-image hallucinations."
+    },
+    {
+      "id": "doc-resume-md-6",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 7)",
+      "text": "coverage), cut missing-tooth hallucinations from 10. 4% to 1. 3%, and blocked 100% of blank/noise-image hallucinations.\n\n### NTU Stars UX Redesign — Product Designer (Aug 2026 – Nov 2026)\n- Conducted user research with 46 NTU students and synthesized findings via affinity mapping, uncovering that 57% struggled most with timetable fit and only 22% found the existing planner efficient.\n- Designed low-to-high fidelity Figma prototypes introducing hover index previews, instant clash indicators, and split-screen course details to eliminate tab-switching; validated via usability testing where testers unanimously preferred the redesign over legacy STARS."
+    },
+    {
+      "id": "doc-resume-md-7",
+      "source": "Note · resume",
+      "category": "Note",
+      "title": "resume (Chunk 8)",
+      "text": "inate tab-switching; validated via usability testing where testers unanimously preferred the redesign over legacy STARS.\n\n## Skills & Certifications\n- **Product & Design:** User Research, Affinity Mapping, Prototyping, Usability Testing, Pre-Sales, Figma, Adobe Illustrator\n- **AI & Data:** RAG (OpenSearch), LoRA Fine-Tuning, YOLO, n8n, Ollama, SQL\n- **Engineering & Tools:** Python, FastAPI, Flask, React, MongoDB, REST APIs, Docker, Postman, GitHub\n- **Certifications:** Google UX Design Professional Certificate · Google Data Analytics Professional Certificate"
     }
   ]
 }

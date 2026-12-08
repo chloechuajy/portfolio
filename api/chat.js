@@ -30,12 +30,20 @@ function buildFallbackReply(chunks, mode) {
   return `${lines}\n\n(Local ${mode.toUpperCase()} preview — add GEMINI_API_KEY in .env.local for full conversational Gemini answers.)`;
 }
 
-let cachedWorkingModel = null;
+// Persist discovered/working model across Vite HMR reloads & warm serverless invocations
+const getCachedModel = () => globalThis.__chloaiWorkingModel || null;
+const setCachedModel = (m) => {
+  globalThis.__chloaiWorkingModel = m;
+};
 
 async function discoverFlashModels(apiKey) {
+  if (Array.isArray(globalThis.__chloaiDiscoveredModels) && globalThis.__chloaiDiscoveredModels.length) {
+    return globalThis.__chloaiDiscoveredModels;
+  }
   try {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+      { signal: AbortSignal.timeout(8000) }
     );
     if (!res.ok) return [];
     const json = await res.json();
@@ -44,12 +52,15 @@ async function discoverFlashModels(apiKey) {
     );
     const clean = models
       .map((m) => m.name.replace(/^models\//, ''))
-      .filter((name) => /gemini/i.test(name) && !/embed|live|audio|image|tts|robotics/i.test(name));
+      .filter((name) => /gemini/i.test(name) && !/embed|live|audio|image|tts|robotics|thinking|pro/i.test(name));
 
-    // Put flash / flash-lite models first
-    const flash = clean.filter((n) => /flash/i.test(n));
+    // Fastest first: flash-lite -> flash -> rest
+    const flashLite = clean.filter((n) => /flash-lite/i.test(n));
+    const flash = clean.filter((n) => /flash/i.test(n) && !/flash-lite/i.test(n));
     const rest = clean.filter((n) => !/flash/i.test(n));
-    return [...flash, ...rest];
+    const ordered = [...flashLite, ...flash, ...rest];
+    globalThis.__chloaiDiscoveredModels = ordered;
+    return ordered;
   } catch {
     return [];
   }
@@ -58,37 +69,57 @@ async function discoverFlashModels(apiKey) {
 async function openGeminiStream({ apiKey, systemPrompt, geminiContents }) {
   const candidates = [
     process.env.GEMINI_CHAT_MODEL,
-    cachedWorkingModel,
-    'gemini-3.8-flash',
-    'gemini-3.5-flash-lite',
-    'gemini-3.5-flash',
+    getCachedModel(),
+    'gemini-2.5-flash-lite',
     'gemini-2.5-flash',
+    'gemini-2.0-flash-lite',
     'gemini-2.0-flash',
+    'gemini-3.5-flash-lite',
+    'gemini-3.8-flash',
   ].filter((m, idx, arr) => Boolean(m) && arr.indexOf(m) === idx);
 
-  const payload = JSON.stringify({
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: geminiContents,
-    generationConfig: {
-      temperature: 0.45,
-      maxOutputTokens: 600,
-    },
-  });
+  const makePayload = (disableThinking) =>
+    JSON.stringify({
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: geminiContents,
+      generationConfig: {
+        temperature: 0.45,
+        maxOutputTokens: 380,
+        ...(disableThinking ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+      },
+    });
+
+  const payloadFast = makePayload(true);
+  const payloadPlain = makePayload(false);
 
   let lastUpstream = null;
   let lastNetworkErr = null;
 
   const tryModel = async (model) => {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+    const t0 = Date.now();
     try {
-      const upstream = await fetch(url, {
+      // Disable hidden thinking tokens for near-instant time-to-first-token
+      let upstream = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: payload,
-        signal: AbortSignal.timeout(20000),
+        body: payloadFast,
+        signal: AbortSignal.timeout(12000),
       });
+
+      // If this model doesn't support thinkingConfig (400), retry without it
+      if (upstream.status === 400) {
+        upstream = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: payloadPlain,
+          signal: AbortSignal.timeout(12000),
+        });
+      }
+
       if (upstream.ok && upstream.body) {
-        cachedWorkingModel = model;
+        setCachedModel(model);
+        console.log(`[chloai] Streaming via "${model}" (${Date.now() - t0}ms to first byte)`);
         return upstream;
       }
       console.warn(`[chloai] Model "${model}" returned HTTP ${upstream.status}`);
@@ -191,7 +222,7 @@ export default async function handler(req, res) {
 
   try {
     const { chunks, sources, mode } = await retrieveChunks(retrievalQuery, {
-      topK: 5,
+      topK: 4,
       apiKey,
     });
 

@@ -58,7 +58,7 @@ export const PROFILE = {
   email: 'chloeechuajy@gmail.com',
   github: 'https://github.com/chloechuajy',
   linkedin: 'https://www.linkedin.com/in/chloe-chua-b63016253',
-  resumeUrl: 'https://drive.google.com/file/d/YOUR_RESUME_ID/view', // TODO: paste your Google Drive resume link
+  resumeUrl: '/assets/Chloe-Chua-Resume.pdf',
   instagram: 'https://instagram.com/clamstank', // optional: your crochet account!
   bio: [
     "I'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).",
@@ -81,11 +81,11 @@ export const PROJECTS = [
   {
     id: 'medical-vqa',
     index: '#001',
-    title: 'Medical VQA — X-Ray AI',
-    subtitle: 'Multimodal Radiograph Understanding with Grounding & Verification',
+    title: 'OrthoVQA',
+    subtitle: 'Multimodal X-Ray AI with Grounding & Selective Verification',
     category: 'AI & Tech',
     year: '2026',
-    period: 'Aug 2026 – Nov 2026',
+    period: 'Sep 2026 – Nov 2026',
     role: 'AI / ML Engineer · NTU IE4422',
     status: 'Completed',
     featured: true,
