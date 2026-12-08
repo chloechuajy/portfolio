@@ -18,6 +18,32 @@ const TABS = [
 const OPEN_ANIM_MS = 980;
 const CLOSE_ANIM_MS = 740;
 
+const PRELOAD_SPREAD_IMAGES = [
+  '/figma/notebook-cover.png',
+  '/figma/starburst.png',
+  '/figma/leather-texture.jpg',
+  '/assets/chloe-logo.png',
+  '/assets/bear-keychain.png',
+  '/assets/korea-exchange.jpg',
+  '/assets/hi-im-chloe.png',
+  '/assets/strokes-abnormal.jpg',
+  '/assets/bedframe.jpg',
+  '/assets/hangyodon-sticker.png',
+  '/assets/grid-washi.png',
+  '/assets/experience-title.png',
+  '/assets/vector-logo.png',
+  '/assets/smiski-laptop.png',
+  '/assets/projects-title.png',
+  '/assets/medvqa-dental.png',
+  '/assets/ntu-logo.png',
+  '/assets/deciwise-logo.png',
+  '/assets/clamstank/logo-yellow-bg.jpg',
+  '/assets/dear-visitor.png',
+  '/assets/love-chloe.png',
+  '/assets/hello-wave.gif',
+  '/assets/sg-ranchu-stamp.png',
+];
+
 export default function App() {
   const [isOpen, setIsOpen] = useState(false);
   const [openingAnim, setOpeningAnim] = useState(null);
@@ -61,7 +87,7 @@ export default function App() {
     root.style.setProperty('--font-mono', activeFonts.mono);
   }, []);
 
-  // Preload 3D FlipBook start-flip and end-flip sounds from iberezansky/flip-book-jquery
+  // Preload 3D FlipBook start-flip and end-flip sounds + core spread images so opening is instant
   useEffect(() => {
     const startAudio = new Audio('/assets/start-flip.mp3');
     startAudio.preload = 'auto';
@@ -72,6 +98,24 @@ export default function App() {
     endAudio.preload = 'auto';
     endAudio.volume = 0.72;
     endFlipAudioRef.current = endAudio;
+
+    const preloadImages = () => {
+      PRELOAD_SPREAD_IMAGES.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+      });
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(preloadImages, { timeout: 800 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(preloadImages, 200);
+    return () => clearTimeout(timer);
   }, []);
 
   const playAudioRef = useCallback((ref) => {
@@ -371,50 +415,20 @@ export default function App() {
 
   return (
     <div className="app-root theme-light">
-      {!isOpen ? (
-        <>
-          <FigmaLanding
-            onOpenNotebook={handleOpenNotebook}
-            isTransitioning={Boolean(openingAnim || closingAnim)}
-          />
+      {!isOpen && (
+        <FigmaLanding
+          onOpenNotebook={handleOpenNotebook}
+          isTransitioning={Boolean(openingAnim || closingAnim)}
+        />
+      )}
 
-          {(openingAnim || closingAnim) && (() => {
-            const anim = openingAnim || closingAnim;
-            const isClosing = Boolean(closingAnim);
-            return (
-              <div className="opening-stage-overlay" aria-hidden="true">
-                <div
-                  className={`opening-actor ${isClosing ? 'is-closing' : ''}`}
-                  style={{
-                    left: `${anim.left}px`,
-                    top: `${anim.top}px`,
-                    width: `${anim.width}px`,
-                    height: `${anim.height}px`,
-                    '--open-dx': `${anim.dx}px`,
-                    '--open-dy': `${anim.dy}px`,
-                    '--open-scale-x': anim.scaleX,
-                    '--open-scale-y': anim.scaleY,
-                  }}
-                >
-                  <div className="opening-right-page" />
-
-                  <div className={`opening-cover-leaf ${isClosing ? 'is-closing' : ''}`}>
-                    <div className="opening-cover-front">
-                      <img
-                        src="/figma/notebook-cover.png"
-                        alt=""
-                        className="figma-notebook-img"
-                      />
-                    </div>
-                    <div className="opening-cover-back" />
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-        </>
-      ) : (
-        <main className="open-stage open-stage-enter">
+      {(isOpen || openingAnim) && (
+        <main
+          className={`open-stage ${
+            openingAnim && !isOpen ? 'open-stage-prewarm' : ''
+          }`}
+          aria-hidden={Boolean(openingAnim && !isOpen)}
+        >
           <div className="open-shell">
             <SiteHeader
               onLogoClick={handleCloseNotebook}
@@ -532,6 +546,41 @@ export default function App() {
           )}
         </main>
       )}
+
+      {(openingAnim || closingAnim) && (() => {
+        const anim = openingAnim || closingAnim;
+        const isClosing = Boolean(closingAnim);
+        return (
+          <div className="opening-stage-overlay" aria-hidden="true">
+            <div
+              className={`opening-actor ${isClosing ? 'is-closing' : ''}`}
+              style={{
+                left: `${anim.left}px`,
+                top: `${anim.top}px`,
+                width: `${anim.width}px`,
+                height: `${anim.height}px`,
+                '--open-dx': `${anim.dx}px`,
+                '--open-dy': `${anim.dy}px`,
+                '--open-scale-x': anim.scaleX,
+                '--open-scale-y': anim.scaleY,
+              }}
+            >
+              <div className="opening-right-page" />
+
+              <div className={`opening-cover-leaf ${isClosing ? 'is-closing' : ''}`}>
+                <div className="opening-cover-front">
+                  <img
+                    src="/figma/notebook-cover.png"
+                    alt=""
+                    className="figma-notebook-img"
+                  />
+                </div>
+                <div className="opening-cover-back" />
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

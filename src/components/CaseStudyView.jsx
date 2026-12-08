@@ -3,14 +3,12 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Image as ImageIcon } from 'lucide-
 import { PROJECTS } from '../data/portfolio';
 
 const CATEGORY_PILL = {
-  Tech: 'pill-green',
-  AI: 'pill-yellow',
+  'AI & Tech': 'pill-green',
   Design: 'pill-pink',
 };
 
 const THUMB_CLASS = {
-  Tech: 'thumb-engineering',
-  AI: 'thumb-crafts',
+  'AI & Tech': 'thumb-engineering',
   Design: 'thumb-design',
 };
 

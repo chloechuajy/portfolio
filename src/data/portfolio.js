@@ -57,7 +57,8 @@ export const PROFILE = {
   location: 'Singapore',
   email: 'chloeechuajy@gmail.com',
   github: 'https://github.com/chloechuajy',
-  linkedin: 'https://linkedin.com/in/your-username', // TODO: replace with your LinkedIn URL
+  linkedin: 'https://www.linkedin.com/in/chloe-chua-b63016253',
+  resumeUrl: 'https://drive.google.com/file/d/YOUR_RESUME_ID/view', // TODO: paste your Google Drive resume link
   instagram: 'https://instagram.com/clamstank', // optional: your crochet account!
   bio: [
     "I'm an Information Engineering & Media undergrad at NTU who loves building at the intersection of software engineering and design (and also crafting... 😄).",
@@ -73,156 +74,16 @@ export const PROFILE = {
 
 // =============================================================================
 // PROJECT ARCHIVE
-// Categories: 'Tech' | 'AI' | 'Design'
+// Categories: 'AI & Tech' | 'Design'
 // Add a new object to the top of this array whenever you finish (or start!) a project.
 // =============================================================================
 export const PROJECTS = [
   {
-    id: 'this-portfolio',
-    index: '#001',
-    title: 'This Portfolio',
-    subtitle: 'Interactive 3D Notebook & Project Archive',
-    category: 'Tech',
-    year: '2026',
-    period: 'Dec 2026',
-    role: 'Design Engineer · Solo Build',
-    status: 'Shipped',
-    featured: true,
-    thumbnail: '/figma/notebook-cover.png',
-    isLogoThumbnail: true,
-    banner: '/figma/notebook-cover.png',
-    isLogoBanner: true,
-    summary:
-      'A tactile, journal-inspired portfolio built in React + Three.js featuring real-time WebGL 3D curved page turns, draggable scrapbook stickers, and custom editorial case studies.',
-    highlights: [
-      'Engineered a custom Three.js WebGL 42×12 curved page-turn mesh with live html2canvas page textures and two-stage flip audio.',
-      'Built an interactive 3D cover opening/closing transition, peelable page corners, keyboard navigation, and freely draggable stickers & sticky notes.',
-      'Designed and coded a cohesive 100vh spread architecture with handwritten headings, custom transparent cutouts, and embedded case study readers.',
-    ],
-    tags: ['React', 'Vite', 'Three.js', 'WebGL', 'CSS 3D', 'Figma'],
-    links: [
-      { label: 'GitHub Repo', url: 'https://github.com/chloechuajy/portfolio' },
-    ],
-    caseStudy: {
-      team: 'Solo Project',
-      problem:
-        'Standard grid portfolios felt a little too sterile for how I actually work. Since I love journaling in real life, I wanted my portfolio to feel like opening my actual technical notebook — complete with tactile page flips, handwritten headings, and stickers you can move around.',
-      myRoleSummary:
-        'Designed and built the entire site end-to-end — from Figma visual direction and custom Procreate lettering to React architecture and Three.js WebGL page-turn physics.',
-      contributions: [
-        {
-          title: 'Three.js WebGL Curved Page Turn',
-          detail:
-            'Built CurvedFlipLeaf.jsx using a 42×12 vertex mesh that bends dynamically along the spine, paired with html2canvas live texture capture, overflow canvas padding so the paper arcs freely, and two-stage flip audio.',
-        },
-        {
-          title: 'Interactive Scrapbook & Notebook UX',
-          detail:
-            'Implemented the 3D cover open/close animation, physical index tabs, peelable page corners, arrow-key flipping, interactive to-do card, music player, and pointer-draggable stickers & sticky notes.',
-        },
-        {
-          title: 'Editorial Case Study System',
-          detail:
-            'Structured all experience and project entries in a clean, scalable data layer (portfolio.js) powering single-page notebook spreads alongside full-screen case study readers.',
-        },
-      ],
-      challenges:
-        'Capturing live DOM pages into WebGL textures without flicker, font-weight shifts, or stretched images was the trickiest part — solved by gating frame-0 paint on texture readiness, preserving object-fit aspect ratios during cloning, and isolating per-page stacking contexts so draggable stickers stay beneath the turning leaf.',
-    },
-    note: 'You’re literally flipping through this project right now (˶ˆᗜˆ˵) — thanks for exploring my notebook!',
-  },
-  {
-    id: 'chloai',
-    index: '#002',
-    title: 'chloai',
-    subtitle: 'Hybrid RAG Portfolio Assistant (BM25 + Gemini)',
-    category: 'AI',
-    year: '2026',
-    period: 'Dec 2026',
-    role: 'AI Engineer · Solo Build',
-    status: 'Shipped',
-    featured: true,
-    thumbnail: '/figma/starburst.png',
-    isLogoThumbnail: true,
-    banner: '/figma/starburst.png',
-    isLogoBanner: true,
-    summary:
-      'A lightweight Retrieval-Augmented Generation (RAG) chatbot embedded right below my notebook so visitors and recruiters can ask anything about my work, projects, and background.',
-    highlights: [
-      'Built an automated build-time indexing pipeline (scripts/build-rag-index.mjs) chunking portfolio data, experience logs, and case studies into api/rag-index.json.',
-      'Implemented hybrid retrieval combining BM25 lexical scoring with Gemini vector embeddings so answers stay grounded even without a heavy vector DB.',
-      'Deployed as a serverless Vercel API route (/api/chat) with strict grounding instructions to prevent hallucinations and keep responses warm and concise.',
-    ],
-    tags: ['RAG', 'Gemini API', 'BM25', 'Node.js', 'Serverless', 'Vercel'],
-    links: [
-      { label: 'GitHub Repo', url: 'https://github.com/chloechuajy/portfolio/tree/main/api' },
-    ],
-    caseStudy: {
-      team: 'Solo Project',
-      problem:
-        'Recruiters and visitors often want quick, specific answers (“What did Chloe build at Vector InfoTech?” or “What’s her tech stack?”) without clicking through every single page. I wanted a fast, zero-hallucination assistant that actually knows my real projects.',
-      myRoleSummary:
-        'Built the end-to-end RAG pipeline — from build-time document chunking and hybrid search retrieval to the serverless chat endpoint and persistent notebook search bar.',
-      contributions: [
-        {
-          title: 'Automated Build-Time RAG Indexer',
-          detail:
-            'Wrote scripts/build-rag-index.mjs to parse portfolio.js, clamstank copy, and knowledge docs into structured JSON chunks on every build, optionally enriching chunks with Gemini embeddings.',
-        },
-        {
-          title: 'Hybrid BM25 + Vector Retrieval',
-          detail:
-            'Implemented a lightweight retrieval engine (api/_rag.js) combining BM25 keyword matching with cosine similarity when embeddings are available — zero external vector database overhead.',
-        },
-        {
-          title: 'Grounded Serverless Chat API',
-          detail:
-            'Built api/chat.js to inject top retrieved chunks into the prompt with strict grounding rules, paired with the persistent chloai bar and quick-prompt chips in the UI.',
-        },
-      ],
-      challenges:
-        'Keeping retrieval fast, cheap, and reliable in a static + serverless setup meant avoiding heavy managed vector databases. Pre-computing the JSON index at build time with a BM25 fallback guarantees chloai works smoothly both locally and on Vercel.',
-    },
-    note: 'Try asking chloai anything in the bar right below this notebook!',
-  },
-  {
-    id: 'clamstank',
-    index: '#003',
-    title: 'clamstank',
-    subtitle: 'Rebranding My Crochet Account',
-    category: 'Design',
-    year: '2026',
-    period: 'Nov 2026',
-    role: 'Brand & Visual Designer · Procreate, Figma',
-    status: 'Completed',
-    featured: true,
-    thumbnail: '/assets/clamstank/logo-yellow-bg.jpg',
-    isLogoThumbnail: false,
-    banner: '/assets/clamstank/hero-phone-ig.png',
-    bannerPair: ['/assets/clamstank/mascot.png', '/assets/clamstank/wordmark-final.png'],
-    isLogoBanner: false,
-    summary:
-      'Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!',
-    highlights: [
-      'Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.',
-      'Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!',
-      'Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.',
-    ],
-    tags: ['Brand Identity', 'Procreate', 'Figma', 'Illustration', 'Visual Direction'],
-    links: [
-      { label: '@clamstank on IG', url: 'https://instagram.com/clamstank' },
-    ],
-    caseStudy: {
-      layout: 'clamstank',
-    },
-    note: 'clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!',
-  },
-  {
     id: 'medical-vqa',
-    index: '#004',
+    index: '#001',
     title: 'Medical VQA — X-Ray AI',
     subtitle: 'Multimodal Radiograph Understanding with Grounding & Verification',
-    category: 'AI',
+    category: 'AI & Tech',
     year: '2026',
     period: 'Aug 2026 – Nov 2026',
     role: 'AI / ML Engineer · NTU IE4422',
@@ -283,7 +144,7 @@ export const PROJECTS = [
   },
   {
     id: 'ntu-stars',
-    index: '#005',
+    index: '#002',
     title: 'NTU STARS Case Study',
     subtitle: 'Course Registration UX Redesign · DV2008',
     category: 'Design',
@@ -322,10 +183,10 @@ export const PROJECTS = [
   },
   {
     id: 'deciwise',
-    index: '#006',
+    index: '#003',
     title: 'DeciWise',
     subtitle: 'AI-Powered Leadership & Crisis Simulation Platform',
-    category: 'Tech',
+    category: 'AI & Tech',
     year: '2025',
     period: 'Aug 2025 – Nov 2025',
     role: 'Backend Engineer · NTU DIP08',
@@ -383,33 +244,36 @@ export const PROJECTS = [
     note: 'Built for NTU IM3180 Design & Innovation Project — huge thanks to our supervisor, Assoc. Prof. Andy Khong Wai Hoong, and my DIP08 groupmates Yee Ann, Wei Feng, Hui Qi, Zhi Yu, Sriya, and Zixuan for building this together!',
   },
   {
-    id: 'mushmellow',
-    index: '#007',
-    title: 'mushmellow',
-    subtitle: '3D Product Redesign of the IKEA TJINGA Clock',
+    id: 'clamstank',
+    index: '#004',
+    title: 'clamstank',
+    subtitle: 'Rebranding My Crochet Account',
     category: 'Design',
-    year: '2025',
-    period: 'Aug 2025 – Nov 2025',
-    role: 'Industrial & 3D Designer · NTU DA3000',
+    year: '2026',
+    period: 'Nov 2026',
+    role: 'Brand & Visual Designer · Procreate, Figma',
     status: 'Completed',
     featured: true,
-    thumbnail: '/assets/mushmellow/mushmellow-poster.png',
+    thumbnail: '/assets/clamstank/logo-yellow-bg.jpg',
     isLogoThumbnail: false,
-    banner: '/assets/mushmellow/mushmellow-board.png',
+    banner: '/assets/clamstank/hero-phone-ig.png',
+    bannerPair: ['/assets/clamstank/mascot.png', '/assets/clamstank/wordmark-final.png'],
     isLogoBanner: false,
     summary:
-      'Deconstructing and reimagining the IKEA TJINGA alarm clock in 3D CAD — from syntactic, pragmatic & semantic analysis to a soft, mushroom-inspired bedside clock.',
+      'Rebranding my dormant crochet account @clamstank into a cozy, playful, and authentic space I actually want to come back to!',
     highlights: [
-      'Disassembled and modeled every internal component of the IKEA TJINGA clock in 3D CAD for a full exploded Syntactic Analysis.',
-      'Conducted Pragmatic (ergonomics) and Semantic (context, form, spirit) audits, followed by 6 progressive 3D form deformations.',
-      'Designed mushmellow — a butter-yellow & baby-pink mushroom silhouette crafted as a comforting, safe bedside companion.',
+      'Defined a warm, less-staged visual direction — cozy daylight, knit textures, and a 5-color cream, coral, and sage palette.',
+      'Split the busy legacy logo into a hand-lettered wordmark (with a crochet hook forming the l & t) and a standalone running clam mascot!',
+      'Iterated through 15 black-and-white wordmark thumbnails and 3 refined directions in Procreate & Figma.',
     ],
-    tags: ['3D Modeling', 'Autodesk Inventor', 'Product Design', 'Ergonomics', 'Industrial Design'],
-    links: [],
+    tags: ['Brand Identity', 'Procreate', 'Figma', 'Illustration', 'Visual Direction'],
+    links: [
+      { label: '@clamstank on IG', url: 'https://instagram.com/clamstank' },
+    ],
     caseStudy: {
-      layout: 'mushmellow',
+      layout: 'clamstank',
     },
-    note: 'Built for NTU DA3000 — loved taking a simple IKEA clock apart piece by piece and turning it into something soft and joyful!',
+    note: 'clamstank feels like mine again (˶ˆᗜˆ˵) — a place to share what I’m making, messy bits included!',
   },
 ];
 

@@ -34,17 +34,15 @@ import {
   WORK_ENTRIES,
 } from '../data/portfolio';
 
-const CATEGORIES = ['All', 'Tech', 'AI', 'Design'];
+const CATEGORIES = ['All', 'AI & Tech', 'Design'];
 
 const CATEGORY_PILL = {
-  Tech: 'pill-green',
-  AI: 'pill-yellow',
+  'AI & Tech': 'pill-green',
   Design: 'pill-pink',
 };
 
 const THUMB_CLASS = {
-  Tech: 'thumb-engineering',
-  AI: 'thumb-crafts',
+  'AI & Tech': 'thumb-engineering',
   Design: 'thumb-design',
 };
 
@@ -1095,52 +1093,117 @@ export default function SpreadContent({
   // =========================================================================
   if (side === 'left') {
     return (
-      <div className="spread-content">
-        <h1 className="page-title">Say Hello</h1>
-        <p className="page-subtitle">
-          always happy to chat about internships, design, code, or crochet
-        </p>
+      <div className="spread-content contact-letter-page">
+        <div className="contact-open-letter">
+          <img
+            src="/assets/dear-visitor.png"
+            alt="Dear Visitor,"
+            className="contact-dear-img"
+            draggable={false}
+          />
 
-        <div className="letter-card">
-          <h2
-            className="handwritten"
-            style={{ fontSize: 28, margin: '0 0 12px', color: 'var(--ink)' }}
-          >
-            dear visitor,
-          </h2>
-          <p
-            style={{
-              fontSize: 15,
-              lineHeight: 1.75,
-              color: 'var(--ink-soft)',
-              margin: '0 0 14px',
-            }}
-          >
+          <p className="contact-letter-body">
             Thanks for flipping all the way to the back of my notebook! Whether
-            you&apos;re reaching out about a software or UI/UX internship, a
-            creative collaboration, a song recommendation, or handmade crafts —
-            I&apos;d love to hear from you.
+            you&apos;re reaching out about a job, a creative collaboration, or
+            handmade crafts, I&apos;d love to hear from you! :)
           </p>
-          <p
-            className="handwritten"
-            style={{ fontSize: 25, margin: '20px 0 0', color: 'var(--pink-ink)' }}
-          >
-            — {PROFILE.firstName} ✿
-          </p>
+
+          <img
+            src="/assets/love-chloe.png"
+            alt="Love, Chloe"
+            className="contact-signoff-img"
+            draggable={false}
+          />
         </div>
+
+        <img
+          src="/assets/hello-wave.gif"
+          alt="A smiley face waving hello"
+          className="contact-wave-img"
+          draggable={false}
+        />
       </div>
     );
   }
 
   return (
-    <div className="spread-content">
-      <div className="postcard-single washi-tape">
-        <div className="stamp-box">
-          <span>SG</span>
-          <span style={{ fontSize: 15, margin: '2px 0' }}>✿</span>
-          <span>POST</span>
-        </div>
+    <PageEightContactRight
+      onCopyEmail={onCopyEmail}
+      copiedEmail={copiedEmail}
+    />
+  );
+}
 
+function PageEightContactRight({ onCopyEmail, copiedEmail }) {
+  const pageRef = useRef(null);
+  const stampRef = useRef(null);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragRef = useRef(null);
+
+  const handleDragDown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragging(true);
+    dragRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: offset.x,
+      origY: offset.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handleDragMove = (e) => {
+    const drag = dragRef.current;
+    if (!drag) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    const pageRect = pageRef.current?.getBoundingClientRect();
+    const maxX = pageRect ? Math.max(120, pageRect.width / 2 - 48) : 160;
+    const maxUp = pageRect ? Math.max(90, pageRect.height / 2 - 120) : 140;
+    const maxDown = pageRect ? Math.max(240, pageRect.height / 2 + 120) : 320;
+
+    setOffset({
+      x: Math.max(-maxX, Math.min(maxX, drag.origX + dx)),
+      y: Math.max(-maxUp, Math.min(maxDown, drag.origY + dy)),
+    });
+  };
+
+  const handleDragUp = (e) => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    setIsDragging(false);
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+  };
+
+  return (
+    <div ref={pageRef} className="spread-content contact-links-page">
+      <div
+        ref={stampRef}
+        className={`contact-ranchu-draggable ${isDragging ? 'is-dragging' : ''}`}
+        style={{
+          transform: `translate3d(${offset.x}px, ${offset.y}px, 0) rotate(${
+            isDragging ? 0 : 2.5
+          }deg) scale(${isDragging ? 1.05 : 1})`,
+        }}
+        onPointerDown={handleDragDown}
+        onPointerMove={handleDragMove}
+        onPointerUp={handleDragUp}
+        onPointerCancel={handleDragUp}
+        title="Drag me around!"
+      >
+        <img
+          src="/assets/sg-ranchu-stamp.png"
+          alt="Singapore Ranchu 1st Local postage stamp"
+          className="contact-ranchu-stamp"
+          draggable={false}
+        />
+      </div>
+
+      <div className="contact-links-body">
         <h2 className="section-heading">Find Me Online</h2>
 
         <div className="contact-link-list">
@@ -1193,21 +1256,6 @@ export default function SpreadContent({
             </span>
             <ArrowUpRight size={15} style={{ color: 'var(--ink-faint)' }} />
           </a>
-
-          {PROFILE.instagram && (
-            <a
-              href={PROFILE.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-link-row"
-            >
-              <span className="contact-link-left">
-                <Instagram size={16} />
-                <span>@clamstank (crochet)</span>
-              </span>
-              <ArrowUpRight size={15} style={{ color: 'var(--ink-faint)' }} />
-            </a>
-          )}
         </div>
       </div>
     </div>
