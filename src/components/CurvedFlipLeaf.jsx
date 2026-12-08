@@ -73,7 +73,9 @@ export default function CurvedFlipLeaf({
     backEl.style.width = `${PW}px`;
     backEl.style.height = `${PH}px`;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isTouchDevice =
+      typeof navigator !== 'undefined' && (navigator.maxTouchPoints || 0) > 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, isTouchDevice ? 1.5 : 2);
 
     // Use html2canvas (native 2D canvas ctx.fillText with live document.fonts, NOT SVG foreignObject)
     // so DM Sans, Instrument Serif, Gaegu, and DM Mono match the static pages weight-for-weight!
@@ -176,18 +178,28 @@ export default function CurvedFlipLeaf({
       frontTex.generateMipmaps = false;
       frontTex.minFilter = THREE.LinearFilter;
       frontTex.magFilter = THREE.LinearFilter;
+      frontTex.wrapS = THREE.ClampToEdgeWrapping;
+      frontTex.wrapT = THREE.ClampToEdgeWrapping;
+      frontTex.needsUpdate = true;
 
       backTex = new THREE.CanvasTexture(backCanvas);
       backTex.colorSpace = THREE.SRGBColorSpace;
       backTex.generateMipmaps = false;
       backTex.minFilter = THREE.LinearFilter;
       backTex.magFilter = THREE.LinearFilter;
-      backTex.wrapS = THREE.RepeatWrapping;
-      backTex.repeat.x = -1;
-      backTex.offset.x = 1;
+      backTex.wrapS = THREE.ClampToEdgeWrapping;
+      backTex.wrapT = THREE.ClampToEdgeWrapping;
+      backTex.needsUpdate = true;
 
       frontGeo = new THREE.PlaneGeometry(PW, PH, SEG_X, SEG_Y);
       backGeo = new THREE.PlaneGeometry(PW, PH, SEG_X, SEG_Y);
+
+      // Mirror back-page UVs in geometry instead of RepeatWrapping (NPOT RepeatWrapping renders solid black on iPadOS Safari WebGL!)
+      const backUv = backGeo.attributes.uv;
+      for (let i = 0; i < backUv.count; i++) {
+        backUv.setX(i, 1 - backUv.getX(i));
+      }
+      backUv.needsUpdate = true;
 
       frontMat = new THREE.MeshBasicMaterial({
         map: frontTex,
