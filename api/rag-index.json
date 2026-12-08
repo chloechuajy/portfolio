@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-08T11:46:12.553Z",
+  "generatedAt": "2026-12-08T11:51:01.910Z",
   "embeddingModel": null,
-  "chunkCount": 45,
+  "chunkCount": 59,
   "chunks": [
     {
       "id": "portfolio-profile",
@@ -261,6 +261,104 @@
       "category": "Case Study",
       "title": "Case Study · mushmellow (Part 5)",
       "text": "mushmellow 3D Clock Product Design (IKEA TJINGA Redesign) Case Study:\nety and comfort of being under a roof or inside a home.\n\nContext · A 7-Year-Old Girl's Bedside Table\n\nPlaced on a bedside table for quick glances rather than precision time-reading, its visual softness lets it function as a comforting room companion — similar to a toy or figurine — with zero instructions or cognitive load.\n\nSyntactic Analysis\n\nThe mushroom cap and stalk form a stable vertical structure, with the circular dial seated symmetrically in the cap for easy scanning. Smooth plastic keeps it lightweight, durable, and child-safe with no sharp edges.\n\n,\n ,\n ,\n ].map((c) => (\n\n))}\n\n)}\n \n ) : (\n <>"
+    },
+    {
+      "id": "doc-fyp-frogless-md-0",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 1)",
+      "text": "# Final Year Project (FYP) — Frogless: A Computable Data Model and Materials Calculator for Crochet & Amigurumi Patterns\n\n- **Student:** Chloe Chua (Chua Jia Ying, Chloe)\n- **App Name:** Frogless\n- **Supervisor:** Goh Wang Ling\n- **Project Type / Timeline:** NTU Final Year Project (FYP 2026 S1, Aug 2026 – May 2027)\n- **Tech Stack:** Flutter (Android & iOS), Supabase (PostgreSQL), 3D interactive stitch viewer"
+    },
+    {
+      "id": "doc-fyp-frogless-md-1",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 2)",
+      "text": "S1, Aug 2026 – May 2027)\n- **Tech Stack:** Flutter (Android & iOS), Supabase (PostgreSQL), 3D interactive stitch viewer\n\n## 1. Overview & Motivation\nCrochet is a fibre art using structured elements like stitches, rows, increases, and decreases that can be represented digitally as a graph of connected stitches. Most crochet patterns are shared as written text or hand-drawn charts, which computers cannot easily parse because they do not explicitly record how each stitch connects to the round below."
+    },
+    {
+      "id": "doc-fyp-frogless-md-2",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 3)",
+      "text": ", which computers cannot easily parse because they do not explicitly record how each stitch connects to the round below.\n\nWhile existing tools (Crochets, AmiLab, Crochet 3D, Knotly) can count stitches, visualize 3D shapes, or give rough yarn/size estimates, none publish experimental accuracy comparisons against real finished crocheted pieces. **Frogless** bridges this gap in two parts:\n1. **A computable data model and calculation engine** for round/amigurumi crochet patterns.\n2. **A cross-platform Flutter + Supabase mobile app (Frogless)** letting crafters build, validate, save, calculate, and view patterns in 3D, backed by measured calibration experiments."
+    },
+    {
+      "id": "doc-fyp-frogless-md-3",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 4)",
+      "text": "letting crafters build, validate, save, calculate, and view patterns in 3D, backed by measured calibration experiments.\n\n## 2. Aim, Research Questions & Objectives\n**Aim:** Represent crochet patterns in a computable form and test how accurately that representation predicts yarn use and finished physical size.\n\n**Research Questions:**\n1. How can a crochet pattern be represented in a form a computer can work with?\n2. What does a model need to know about a pattern and its materials to estimate yarn use and finished size?\n3. How close do those estimates come to real pieces crocheted under controlled conditions, and where are they furthest off?"
+    },
+    {
+      "id": "doc-fyp-frogless-md-4",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 5)",
+      "text": "How close do those estimates come to real pieces crocheted under controlled conditions, and where are they furthest off?\n\n**Objectives:**\n- Design a human- and machine-readable stitch-level data model and validation engine.\n- Develop yarn use and finished size estimation formulas calibrated with measured test swatches, then test predictions against 3–5 real crocheted pieces using relative RMS error.\n- Build the **Frogless** Flutter + Supabase app to demonstrate pattern building, cloud saving, validation, estimation, and 3D stitch inspection."
+    },
+    {
+      "id": "doc-fyp-frogless-md-5",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 6)",
+      "text": "Flutter + Supabase app to demonstrate pattern building, cloud saving, validation, estimation, and 3D stitch inspection.\n\n## 3. Scope & Features\n- **Main Features:** Sign-in and cloud saving, crochet calculator (stitch counts, yarn use, finished size), pattern checker pinpointing the exact round and stitch error, drag-and-drop stitch blocks, stitch-to-stitch linking, calibration experiment & accuracy testing. Scoped to amigurumi (worked in rounds) using single crochet (`sc`), half double crochet (`hdc`), and double crochet (`dc`).\n- **Good-to-Have:** Interactive 3D stitch view (drag to rotate, tap any stitch to inspect its type, what it works into, and what it holds up), showcase gallery for posting patterns, pattern export.\n- **Stretch Goals:** Multi-piece assembly guides, multiple colors, personal gauge support, flat pieces worked in rows."
+    },
+    {
+      "id": "doc-fyp-frogless-md-6",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 7)",
+      "text": ".\n- **Stretch Goals:** Multi-piece assembly guides, multiple colors, personal gauge support, flat pieces worked in rows.\n\n## 4. Data Model & Validation Engine\nStored in **PostgreSQL (Supabase)** as a relational hierarchy: `Pattern` → `Round` → `Stitch Block` → `Stitch Type`, paired with a `Stitch Calibration` table keyed by `(stitch_type, yarn_weight_category, hook_size_mm)`.\n- Each stitch block stores a stitch type and repeat count (e.g. `round 2: 6 sc` is stored as one record).\n- Each stitch type defines how many stitches it **uses** from the previous round and how many it **makes** for the next round:\n - `sc`, `hdc`, `dc`: uses 1, makes 1 (change 0)\n - `inc` (2 sc in one): uses 1, makes 2 (change +1)\n - `dec` (sc2tog): uses 2, makes 1 (change −1)\n - `sl st` (join only): uses 0, makes 0 (change 0)"
+    },
+    {
+      "id": "doc-fyp-frogless-md-7",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 8)",
+      "text": "1, makes 2 (change +1)\n - `dec` (sc2tog): uses 2, makes 1 (change −1)\n - `sl st` (join only): uses 0, makes 0 (change 0)\n\n**Validation Rules (7 rules):**\n1. Every round has blocks and every repeat count is at least 1.\n2. Rounds are numbered sequentially (1, 2, 3…) with no gaps or duplicates.\n3. Round 1 works into the magic ring (not checked against a round below).\n4. Each round uses the exact number of stitches the previous round made.\n5. Every round except the last makes at least 1 stitch.\n6. Any stated stitch count matches the calculated count (planned).\n7. Repeat groups are contiguous, exist, and are non-empty."
+    },
+    {
+      "id": "doc-fyp-frogless-md-8",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 9)",
+      "text": "y stated stitch count matches the calculated count (planned).\n7. Repeat groups are contiguous, exist, and are non-empty. ## 5. Yarn & Size Estimation Math\n- **Yarn Estimate:** Multiplies each block's repeat count by the measured yarn-per-stitch for that `(stitch_type, yarn_weight, hook_size)` and sums across the pattern. Standard deviations are summed directly (rather than scaled down) because individual crocheters tend to crochet consistently tightly or loosely across a whole piece. - **Size Estimate:** Models each round as a circle where circumference $C$ = sum of stitch widths and radius $r = C / (2\\pi)$. Finished width = $2 \\times \\max(r)$."
+    },
+    {
+      "id": "doc-fyp-frogless-md-9",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 10)",
+      "text": "circle where circumference $C$ = sum of stitch widths and radius $r = C / (2\\pi)$. Finished width = $2 \\times \\max(r)$. Each round's added vertical height is computed geometrically along the slope: $\\Delta z = \\sqrt{h^2 - (\\Delta r)^2}$, summed across all rounds for total height. Rounds where $\\Delta r > h$ add 0 height and are flagged with a warning."
+    },
+    {
+      "id": "doc-fyp-frogless-md-10",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 11)",
+      "text": "2}$, summed across all rounds for total height. Rounds where $\\Delta r > h$ add 0 height and are flagged with a warning.\n\n## 6. Calibration Experiment\n- Testing 3 stitch types (`sc`, `hdc`, `dc`) × 1 yarn weight (DK, weight 3) × 2 hook sizes (`3.0 mm`, `3.5 mm`) = 6 combinations × 3 swatches each = **18 calibration swatches** (each a 10-round tube of 18 stitches/round crocheted by Chloe from the same yarn ball).\n- Measurements per swatch: unravel 2 rounds to measure exact yarn length per stitch, double flat tube width ÷ 18 for stitch width, and tube height ÷ 10 for stitch height.\n- Progress at Interim Report: completed pilot swatches and 2 of 18 calibration swatches (C01 and C02), finishing remaining swatches over the semester break before running Semester 2 accuracy tests on 3–5 full amigurumi pieces."
+    },
+    {
+      "id": "doc-fyp-frogless-md-11",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 12)",
+      "text": "ishing remaining swatches over the semester break before running Semester 2 accuracy tests on 3–5 full amigurumi pieces. ## 7. The Frogless App & Prototype\n- Built in **Flutter + Supabase** for both Android and iOS. - Implemented so far: user sign-in, cloud-saved patterns, \"My Patterns\" list, pattern builder (name, hook size, yarn weight, rounds, stitch blocks, repeat counts, reordering, join type), and Results screen with stitch counts, estimates, and validation error reporting. - Prototype screens designed for the next iteration include:\n - Inline round error banners with one-tap fix suggestions (e. g. \"Round 9 works into 20 of 24 stitches. 4 left unworked. Set repeat to 6 / Show in 3D\")."
+    },
+    {
+      "id": "doc-fyp-frogless-md-12",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 13)",
+      "text": "h one-tap fix suggestions (e. g. \"Round 9 works into 20 of 24 stitches. 4 left unworked. Set repeat to 6 / Show in 3D\"). - Interactive **3D stitch view** (color-coded for `sc`, `inc`, `dec`, `unworked`) where users rotate and tap individual stitches to see which stitch it works into and whether anything is worked into it — replacing a static flat radial diagram. - Clean Estimates tab displaying total yarn (m), total stitches, estimated height (cm), and widest diameter (cm)."
+    },
+    {
+      "id": "doc-fyp-frogless-md-13",
+      "source": "Note · fyp frogless",
+      "category": "Note",
+      "title": "fyp frogless (Chunk 14)",
+      "text": "agram. - Clean Estimates tab displaying total yarn (m), total stitches, estimated height (cm), and widest diameter (cm).\n\n## 8. Semester 2 Plan\n- **Weeks 1–2:** Finish and measure 3–5 real test amigurumi pieces (yarn used, height, circumference at marked rounds, consistent stuffing).\n- **Weeks 3–4:** Compute per-piece errors and overall relative RMS error, compare with existing tools, and analyze error sources (tension, stuffing, joins, mixed-height rounds).\n- **Weeks 5–7:** Drag-and-drop builder polish, UI testing, showcase gallery, and interactive 3D rotate/tap-to-inspect stitch view.\n- **Weeks 8–13:** Final report and FYP presentation."
     },
     {
       "id": "doc-resume-md-0",

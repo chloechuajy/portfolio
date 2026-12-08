@@ -16,10 +16,11 @@ const STOPWORDS = new Set([
 ]);
 
 const SYNONYMS = {
-  fyp: ['final', 'year', 'project', 'ntu', 'deciwise'],
+  fyp: ['final', 'year', 'project', 'frogless', 'crochet', 'amigurumi', 'flutter', 'supabase'],
+  frogless: ['fyp', 'crochet', 'app', 'amigurumi', 'flutter', 'supabase', 'stitches'],
   intern: ['internship', 'vector', 'infotech', 'work', 'experience'],
   internship: ['intern', 'vector', 'infotech', 'work', 'experience'],
-  crochet: ['clamstank', 'yarn', 'craft', 'plushies', 'rebrand'],
+  crochet: ['clamstank', 'frogless', 'yarn', 'craft', 'plushies', 'rebrand', 'amigurumi'],
   stack: ['skills', 'tech', 'programming', 'tools'],
   music: ['songs', 'playlist', 'repeat', 'fav'],
   contact: ['email', 'github', 'instagram', 'reach', 'hire'],
