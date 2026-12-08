@@ -3836,6 +3836,8 @@ button {
   height: auto;
   width: 100%;
   max-width: 1180px;
+  max-height: 820px;
+  margin: auto 0;
   padding: 14px 28px 12px;
   display: flex;
   flex-direction: column;
